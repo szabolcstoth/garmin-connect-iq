@@ -22,6 +22,7 @@ class AftStationView extends WatchUi.WatchFace {
     private const BRIGHT = 0x00FF00;
     private const DARK_GREEN = 0x005500;
     private const RED = 0xFF0000;
+    private const DEEP_RED = 0xAA0000;
 
     private const DESIGN_SIZE = 260.0;
     private const RING_SEGMENTS = 16;
@@ -87,6 +88,7 @@ class AftStationView extends WatchUi.WatchFace {
 
         drawPanels(dc, lowBattery);
         drawZones(dc, Readings.currentZone());
+        drawStrikes(dc, Readings.moveStrikes(info.moveBarLevel));
     }
 
     // AMOLED watches may light only a few pixels while asleep, and not the
@@ -146,6 +148,17 @@ class AftStationView extends WatchUi.WatchFace {
             var color = lit ? (i % 2 == 0 ? DEEP_BLUE : GREEN) : NAVY;
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(px(74 + i * 23), px(212), px(20), px(9), px(3));
+        }
+    }
+
+    // The row stays empty until the watch asks the wearer to move.
+    private function drawStrikes(dc as Dc, strikes as Number) as Void {
+        if (strikes == 0) {
+            return;
+        }
+        for (var i = 0; i < 3; i++) {
+            dc.setColor(i < strikes ? DEEP_RED : NAVY, Graphics.COLOR_TRANSPARENT);
+            dc.fillRoundedRectangle(px(84 + i * 32), px(226), px(28), px(7), px(3));
         }
     }
 

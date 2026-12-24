@@ -38,6 +38,16 @@ function batteryArc(logger as Logger) as Boolean {
 }
 
 (:test)
+function moveStrikes(logger as Logger) as Boolean {
+    var expected = [0, 1, 2, 2, 3, 3] as Array<Number>;
+    Test.assertEqual(Readings.moveStrikes(null), 0);
+    for (var level = 0; level <= 5; level++) {
+        Test.assertEqual(Readings.moveStrikes(level), expected[level]);
+    }
+    return true;
+}
+
+(:test)
 function distances(logger as Logger) as Boolean {
     Test.assertEqual(Readings.formatDistance(null, false), "--");
     Test.assertEqual(Readings.formatDistance(1234000, false), "12.3");

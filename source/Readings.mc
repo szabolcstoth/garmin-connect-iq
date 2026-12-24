@@ -117,6 +117,11 @@ module Readings {
         return steps >= goal ? count : (steps.toFloat() * count / goal).toNumber();
     }
 
+    // Move bar levels 1-5 as one to three strikes: 1, 2-3 and 4-5.
+    function moveStrikes(level as Number?) as Number {
+        return level == null || level <= 0 ? 0 : level / 2 + 1;
+    }
+
     // Battery rounds up, so the arc is empty only at 0%.
     function batterySegments(percent as Number, count as Number) as Number {
         return (percent * count + 99) / 100;
