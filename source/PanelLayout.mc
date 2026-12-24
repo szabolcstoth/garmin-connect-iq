@@ -23,12 +23,12 @@ module PanelLayout {
     // Widest text of each reading or its label, on a 260 px screen.
     function textWidth(field as Number) as Number {
         switch (field) {
-            case Readings.FIELD_STEPS: return 62;
-            case Readings.FIELD_BATTERY: return 49;
-            case Readings.FIELD_CALORIES: return 50;
+            case Readings.FIELD_STEPS: return 61;
+            case Readings.FIELD_BATTERY: return 52;
+            case Readings.FIELD_CALORIES: return 49;
             case Readings.FIELD_DISTANCE: return 43;
-            case Readings.FIELD_FLOORS: return 44;
+            case Readings.FIELD_FLOORS: return 41;
         }
-        return 33;
+        return 36;
     }
 }

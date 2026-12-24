@@ -95,3 +95,16 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     }
     return ok;
 }
+
+(:test)
+function timeAndDateFitTheirFrames(logger as Logger) as Boolean {
+    var timeFont = WatchUi.loadResource(Rez.Fonts.Time) as WatchUi.FontResource;
+    var dateFont = WatchUi.loadResource(Rez.Fonts.Date) as WatchUi.FontResource;
+    var bitmap = Graphics.createBufferedBitmap({:width => 8, :height => 8}).get() as Graphics.BufferedBitmap;
+    var dc = bitmap.getDc();
+    var scale = System.getDeviceSettings().screenWidth / 260.0;
+    var time = dc.getTextWidthInPixels("00:00", timeFont);
+    var date = dc.getTextWidthInPixels("MON 28 MAY", dateFont);
+    logger.debug("time " + time + " of " + 206 * scale + ", date " + date + " of " + 122 * scale);
+    return time <= 190 * scale && date <= 106 * scale;
+}

@@ -1,15 +1,15 @@
-info face="console_time" size=-68 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
-common lineHeight=49 base=48 scaleW=512 scaleH=49 pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0
+info face="console_time" size=-44 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=38 base=37 scaleW=512 scaleH=38 pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0
 page id=0 file="console_time.png"
 chars count=11
-char id=48 x=0 y=0 width=39 height=49 xoffset=0 yoffset=0 xadvance=39 page=0 chnl=15
-char id=49 x=40 y=0 width=24 height=47 xoffset=0 yoffset=1 xadvance=24 page=0 chnl=15
-char id=50 x=65 y=0 width=36 height=48 xoffset=0 yoffset=0 xadvance=36 page=0 chnl=15
-char id=51 x=102 y=0 width=36 height=49 xoffset=0 yoffset=0 xadvance=36 page=0 chnl=15
-char id=52 x=139 y=0 width=38 height=47 xoffset=0 yoffset=1 xadvance=38 page=0 chnl=15
-char id=53 x=178 y=0 width=37 height=48 xoffset=0 yoffset=1 xadvance=37 page=0 chnl=15
-char id=54 x=216 y=0 width=39 height=49 xoffset=0 yoffset=0 xadvance=39 page=0 chnl=15
-char id=55 x=256 y=0 width=34 height=47 xoffset=0 yoffset=1 xadvance=34 page=0 chnl=15
-char id=56 x=291 y=0 width=40 height=49 xoffset=0 yoffset=0 xadvance=40 page=0 chnl=15
-char id=57 x=332 y=0 width=39 height=49 xoffset=0 yoffset=0 xadvance=39 page=0 chnl=15
-char id=58 x=372 y=0 width=18 height=34 xoffset=0 yoffset=14 xadvance=18 page=0 chnl=15
+char id=48 x=0 y=0 width=40 height=38 xoffset=2 yoffset=0 xadvance=43 page=0 chnl=15
+char id=49 x=41 y=0 width=33 height=36 xoffset=7 yoffset=1 xadvance=43 page=0 chnl=15
+char id=50 x=75 y=0 width=40 height=37 xoffset=2 yoffset=0 xadvance=43 page=0 chnl=15
+char id=51 x=116 y=0 width=40 height=38 xoffset=2 yoffset=0 xadvance=43 page=0 chnl=15
+char id=52 x=157 y=0 width=42 height=36 xoffset=2 yoffset=1 xadvance=46 page=0 chnl=15
+char id=53 x=200 y=0 width=39 height=37 xoffset=3 yoffset=1 xadvance=43 page=0 chnl=15
+char id=54 x=240 y=0 width=40 height=38 xoffset=2 yoffset=0 xadvance=43 page=0 chnl=15
+char id=55 x=281 y=0 width=41 height=36 xoffset=2 yoffset=1 xadvance=44 page=0 chnl=15
+char id=56 x=323 y=0 width=40 height=38 xoffset=2 yoffset=0 xadvance=43 page=0 chnl=15
+char id=57 x=364 y=0 width=40 height=38 xoffset=2 yoffset=0 xadvance=44 page=0 chnl=15
+char id=58 x=405 y=0 width=8 height=20 xoffset=2 yoffset=13 xadvance=11 page=0 chnl=15
