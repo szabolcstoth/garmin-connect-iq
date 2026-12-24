@@ -8,20 +8,24 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-// Layout D from design/concepts.html. Every coordinate is written for a
+// Layout D from design/concepts.html, in brighter colours because the mockup's
+// blues are too faint on a real MIP screen. Every coordinate is written for a
 // 260 px screen and scaled to the watch.
 class TosConsoleView extends WatchUi.WatchFace {
 
     // All of these are in the 64-colour palette of the MIP watches.
-    private const BLUE = 0x0055AA;
-    private const DEEP_BLUE = 0x0055FF;
     private const SKY = 0x55AAFF;
     private const NAVY = 0x000055;
-    private const CYAN = 0x55AAAA;
-    private const LIME = 0x55AA00;
+    private const CYAN = 0x55FFFF;
+    private const PALE_CYAN = 0xAAFFFF;
+    private const GREEN = 0x55FF00;
     private const BRIGHT = 0xAAFF55;
     private const DARK_GREEN = 0x005500;
     private const RED = 0xFF0000;
+
+    // Dimmed, for the always-on view of AMOLED watches.
+    private const DIM_CYAN = 0x55AAAA;
+    private const DIM_BLUE = 0x0055AA;
 
     private const DESIGN_SIZE = 260.0;
     private const RING_SEGMENTS = 16;
@@ -91,8 +95,8 @@ class TosConsoleView extends WatchUi.WatchFace {
     // same ones for long, so this moves a little every minute.
     private function drawAlwaysOn(dc as Dc) as Void {
         var shift = (System.getClockTime().min % 5 - 2) * 6;
-        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), CYAN);
-        drawText(dc, 130 + shift, 155 + shift, _valueFont, dateText(), BLUE);
+        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), DIM_CYAN);
+        drawText(dc, 130 + shift, 155 + shift, _valueFont, dateText(), DIM_BLUE);
     }
 
     // Steps climb the left side and battery the right, both from the bottom.
@@ -100,7 +104,7 @@ class TosConsoleView extends WatchUi.WatchFace {
             batteryColor as Number) as Void {
         dc.setPenWidth(px(12));
         for (var i = 0; i < RING_SEGMENTS; i++) {
-            drawSegment(dc, 191 + i * 10, i < steps ? LIME : DARK_GREEN);
+            drawSegment(dc, 191 + i * 10, i < steps ? GREEN : DARK_GREEN);
             drawSegment(dc, 161 - i * 10, i < battery ? batteryColor : NAVY);
         }
     }
@@ -131,8 +135,8 @@ class TosConsoleView extends WatchUi.WatchFace {
             } else if (field == Readings.FIELD_BODY_BATTERY) {
                 color = SKY;
             }
-            drawFrame(dc, left, 156, widths[i], 48, 13, BLUE);
-            drawText(dc, center, 169, _labelFont, Readings.label(field), CYAN);
+            drawFrame(dc, left, 156, widths[i], 48, 13, SKY);
+            drawText(dc, center, 169, _labelFont, Readings.label(field), PALE_CYAN);
             drawText(dc, center, 188, _valueFont, Readings.value(field), color);
             left += widths[i] + PANEL_GAP;
         }
@@ -141,7 +145,7 @@ class TosConsoleView extends WatchUi.WatchFace {
     private function drawZones(dc as Dc, zone as Number) as Void {
         for (var i = 0; i < 5; i++) {
             var lit = i < zone;
-            var color = i % 2 == 0 ? (lit ? DEEP_BLUE : NAVY) : (lit ? LIME : DARK_GREEN);
+            var color = i % 2 == 0 ? (lit ? SKY : NAVY) : (lit ? GREEN : DARK_GREEN);
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
             dc.fillRectangle(px(74 + i * 23), px(212), px(20), px(9));
         }
