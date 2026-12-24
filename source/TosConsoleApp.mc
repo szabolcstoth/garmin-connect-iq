@@ -11,4 +11,9 @@ class TosConsoleApp extends Application.AppBase {
     function getInitialView() as [Views] or [Views, InputDelegates] {
         return [new TosConsoleView()];
     }
+
+    // Called when the panels are changed in the Garmin Connect app.
+    function onSettingsChanged() as Void {
+        WatchUi.requestUpdate();
+    }
 }

@@ -1,33 +1,181 @@
+import Toybox.ActivityMonitor;
+import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-// Placeholder face that proves the toolchain works. The design comes later.
+// Layout D from design/concepts.html. Every coordinate is written for a
+// 260 px screen and scaled to the watch.
 class TosConsoleView extends WatchUi.WatchFace {
+
+    // All of these are in the 64-colour palette of the MIP watches.
+    private const BLUE = 0x0055AA;
+    private const DEEP_BLUE = 0x0055FF;
+    private const SKY = 0x55AAFF;
+    private const NAVY = 0x000055;
+    private const CYAN = 0x55AAAA;
+    private const LIME = 0x55AA00;
+    private const BRIGHT = 0xAAFF55;
+    private const DARK_GREEN = 0x005500;
+    private const RED = 0xFF0000;
+
+    private const DESIGN_SIZE = 260.0;
+    private const RING_SEGMENTS = 16;
+    private const PANELS_LEFT = 43;
+    private const PANELS_WIDTH = 166;
+    private const PANEL_GAP = 4;
+    private const CENTERED = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+
+    private const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as Array<String>;
+    private const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+        "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"] as Array<String>;
+
+    private var _scale as Float = 1.0;
+    private var _asleep as Boolean = false;
+    private var _timeFont as FontResource;
+    private var _valueFont as FontResource;
+    private var _labelFont as FontResource;
 
     function initialize() {
         WatchFace.initialize();
+        _timeFont = WatchUi.loadResource(Rez.Fonts.Time) as FontResource;
+        _valueFont = WatchUi.loadResource(Rez.Fonts.Value) as FontResource;
+        _labelFont = WatchUi.loadResource(Rez.Fonts.Label) as FontResource;
+    }
+
+    function onLayout(dc as Dc) as Void {
+        _scale = dc.getWidth() / DESIGN_SIZE;
+    }
+
+    function onEnterSleep() as Void {
+        _asleep = true;
+        WatchUi.requestUpdate();
+    }
+
+    function onExitSleep() as Void {
+        _asleep = false;
+        WatchUi.requestUpdate();
     }
 
     function onUpdate(dc as Dc) as Void {
-        var centerX = dc.getWidth() / 2;
-        var height = dc.getHeight();
-        var clock = System.getClockTime();
-        var today = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        var justify = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-
+        dc.setAntiAlias(true);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
-        dc.setColor(0x00AAFF, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, height * 0.45, Graphics.FONT_NUMBER_HOT,
-            clock.hour.format("%02d") + ":" + clock.min.format("%02d"), justify);
+        if (_asleep && System.getDeviceSettings().requiresBurnInProtection) {
+            drawAlwaysOn(dc);
+            return;
+        }
 
-        dc.setColor(0x55FFAA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, height * 0.72, Graphics.FONT_SMALL,
-            Lang.format("$1$ $2$ $3$", [today.day_of_week, today.day, today.month]), justify);
+        var battery = Readings.battery();
+        var lowBattery = battery <= Readings.LOW_BATTERY;
+        var info = ActivityMonitor.getInfo();
+
+        drawRing(dc, Readings.stepSegments(info.steps, info.stepGoal, RING_SEGMENTS),
+            Readings.batterySegments(battery, RING_SEGMENTS), lowBattery ? RED : SKY);
+
+        drawFrame(dc, 69, 36, 122, 28, 14, CYAN);
+        drawText(dc, 130, 50, _valueFont, dateText(), BRIGHT);
+        drawFrame(dc, 27, 71, 206, 78, 20, CYAN);
+        drawText(dc, 130, 110, _timeFont, timeText(), Graphics.COLOR_WHITE);
+
+        drawPanels(dc, lowBattery);
+        drawZones(dc, Readings.currentZone());
+    }
+
+    // AMOLED watches may light only a few pixels while asleep, and not the
+    // same ones for long, so this moves a little every minute.
+    private function drawAlwaysOn(dc as Dc) as Void {
+        var shift = (System.getClockTime().min % 5 - 2) * 6;
+        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), CYAN);
+        drawText(dc, 130 + shift, 155 + shift, _valueFont, dateText(), BLUE);
+    }
+
+    // Steps climb the left side and battery the right, both from the bottom.
+    private function drawRing(dc as Dc, steps as Number, battery as Number,
+            batteryColor as Number) as Void {
+        dc.setPenWidth(px(12));
+        for (var i = 0; i < RING_SEGMENTS; i++) {
+            drawSegment(dc, 191 + i * 10, i < steps ? LIME : DARK_GREEN);
+            drawSegment(dc, 161 - i * 10, i < battery ? batteryColor : NAVY);
+        }
+    }
+
+    // An 8 degree piece of the ring, starting `angle` degrees clockwise from
+    // 12 o'clock. drawArc counts anticlockwise from 3 o'clock.
+    private function drawSegment(dc as Dc, angle as Number, color as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(dc.getWidth() / 2, dc.getHeight() / 2, px(123), Graphics.ARC_CLOCKWISE,
+            (450 - angle) % 360, (442 - angle) % 360);
+    }
+
+    private function drawPanels(dc as Dc, lowBattery as Boolean) as Void {
+        var fields = [
+            Application.Properties.getValue("LeftPanel") as Number,
+            Application.Properties.getValue("MiddlePanel") as Number,
+            Application.Properties.getValue("RightPanel") as Number
+        ] as Array<Number>;
+        var widths = PanelLayout.widths(fields, PANELS_WIDTH);
+        var left = PANELS_LEFT;
+
+        for (var i = 0; i < fields.size(); i++) {
+            var field = fields[i];
+            var center = left + widths[i] / 2.0;
+            var color = BRIGHT;
+            if (field == Readings.FIELD_BATTERY) {
+                color = lowBattery ? RED : SKY;
+            } else if (field == Readings.FIELD_BODY_BATTERY) {
+                color = SKY;
+            }
+            drawFrame(dc, left, 156, widths[i], 48, 13, BLUE);
+            drawText(dc, center, 169, _labelFont, Readings.label(field), CYAN);
+            drawText(dc, center, 188, _valueFont, Readings.value(field), color);
+            left += widths[i] + PANEL_GAP;
+        }
+    }
+
+    private function drawZones(dc as Dc, zone as Number) as Void {
+        for (var i = 0; i < 5; i++) {
+            var lit = i < zone;
+            var color = i % 2 == 0 ? (lit ? DEEP_BLUE : NAVY) : (lit ? LIME : DARK_GREEN);
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(px(74 + i * 23), px(212), px(20), px(9));
+        }
+    }
+
+    private function drawFrame(dc as Dc, x as Number, y as Number, width as Number,
+            height as Number, radius as Number, color as Number) as Void {
+        dc.setPenWidth(px(3));
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawRoundedRectangle(px(x), px(y), px(width), px(height), px(radius));
+    }
+
+    private function drawText(dc as Dc, x as Numeric, y as Number, font as FontResource,
+            text as String, color as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(px(x), px(y), font, text, CENTERED);
+    }
+
+    private function px(value as Numeric) as Number {
+        return Math.round(value * _scale).toNumber();
+    }
+
+    private function timeText() as String {
+        var clock = System.getClockTime();
+        if (System.getDeviceSettings().is24Hour) {
+            return clock.hour.format("%02d") + ":" + clock.min.format("%02d");
+        }
+        var hour = clock.hour % 12;
+        return (hour == 0 ? 12 : hour) + ":" + clock.min.format("%02d");
+    }
+
+    private function dateText() as String {
+        var today = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        return DAYS[(today.day_of_week as Number) - 1] + " " + today.day + " "
+            + MONTHS[(today.month as Number) - 1];
     }
 }

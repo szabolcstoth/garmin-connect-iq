@@ -1,0 +1,124 @@
+import Toybox.Activity;
+import Toybox.ActivityMonitor;
+import Toybox.Lang;
+import Toybox.SensorHistory;
+import Toybox.System;
+import Toybox.UserProfile;
+
+// Where the numbers come from, and how they are written on the panels.
+module Readings {
+
+    // These match the values in resources/settings/settings.xml.
+    const FIELD_HEART_RATE = 0;
+    const FIELD_STEPS = 1;
+    const FIELD_BATTERY = 2;
+    const FIELD_CALORIES = 3;
+    const FIELD_DISTANCE = 4;
+    const FIELD_FLOORS = 5;
+    const FIELD_BODY_BATTERY = 6;
+
+    const NO_VALUE = "--";
+    const LOW_BATTERY = 20;
+
+    function heartRate() as Number? {
+        var activity = Activity.getActivityInfo();
+        if (activity != null && activity.currentHeartRate != null) {
+            return activity.currentHeartRate;
+        }
+        var sample = ActivityMonitor.getHeartRateHistory(1, true).next();
+        if (sample != null && sample.heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
+            return sample.heartRate;
+        }
+        return null;
+    }
+
+    function battery() as Number {
+        return System.getSystemStats().battery.toNumber();
+    }
+
+    function bodyBattery() as Number? {
+        var sample = SensorHistory.getBodyBatteryHistory({
+            :period => 1,
+            :order => SensorHistory.ORDER_NEWEST_FIRST
+        }).next();
+        if (sample == null || sample.data == null) {
+            return null;
+        }
+        return (sample.data as Numeric).toNumber();
+    }
+
+    function label(field as Number) as String {
+        switch (field) {
+            case FIELD_HEART_RATE: return "HR";
+            case FIELD_STEPS: return "STEPS";
+            case FIELD_BATTERY: return "BATT";
+            case FIELD_CALORIES: return "KCAL";
+            case FIELD_DISTANCE: return usesMiles() ? "MI" : "KM";
+            case FIELD_FLOORS: return "FLOORS";
+            case FIELD_BODY_BATTERY: return "BODY";
+        }
+        return "";
+    }
+
+    function value(field as Number) as String {
+        var info = ActivityMonitor.getInfo();
+        switch (field) {
+            case FIELD_HEART_RATE: return orNoValue(heartRate());
+            case FIELD_STEPS: return orNoValue(info.steps);
+            case FIELD_BATTERY: return battery() + "%";
+            case FIELD_CALORIES: return orNoValue(info.calories);
+            case FIELD_DISTANCE: return formatDistance(info.distance, usesMiles());
+            case FIELD_FLOORS: return orNoValue(info.floorsClimbed);
+            case FIELD_BODY_BATTERY: return orNoValue(bodyBattery());
+        }
+        return NO_VALUE;
+    }
+
+    function usesMiles() as Boolean {
+        return System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
+    }
+
+    function orNoValue(number as Number?) as String {
+        return number == null ? NO_VALUE : number.toString();
+    }
+
+    function formatDistance(centimeters as Number?, miles as Boolean) as String {
+        if (centimeters == null) {
+            return NO_VALUE;
+        }
+        return (centimeters / (miles ? 160934.4 : 100000.0)).format("%.1f");
+    }
+
+    // Heart rate zone 0-5, where 0 is below zone 1. `zones` holds the lower
+    // limit of zone 1 followed by the upper limits of zones 1 to 5.
+    function heartRateZone(rate as Number?, zones as Array<Number>) as Number {
+        if (rate == null || rate < zones[0]) {
+            return 0;
+        }
+        for (var zone = 1; zone < 5; zone++) {
+            if (rate <= zones[zone]) {
+                return zone;
+            }
+        }
+        return 5;
+    }
+
+    function currentZone() as Number {
+        return heartRateZone(heartRate(),
+            UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_GENERIC));
+    }
+
+    // Steps fill a segment only once it is earned, so a full arc means the
+    // goal is reached.
+    function stepSegments(steps as Number?, goal as Number?, count as Number) as Number {
+        if (steps == null || goal == null || goal <= 0) {
+            return 0;
+        }
+        return steps >= goal ? count : (steps.toFloat() * count / goal).toNumber();
+    }
+
+    // Battery rounds up, so the arc is empty only at 0%.
+    function batterySegments(percent as Number, count as Number) as Number {
+        return (percent * count + 99) / 100;
+    }
+}

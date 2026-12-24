@@ -1,0 +1,6 @@
+<!-- Values are the Readings.FIELD_* constants. -->
+<properties>
+    <property id="LeftPanel" type="number">0</property>
+    <property id="MiddlePanel" type="number">1</property>
+    <property id="RightPanel" type="number">2</property>
+</properties>

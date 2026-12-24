@@ -1,3 +1,13 @@
 <strings>
     <string id="AppName">TOS Console</string>
+    <string id="LeftPanel">Left panel</string>
+    <string id="MiddlePanel">Middle panel</string>
+    <string id="RightPanel">Right panel</string>
+    <string id="HeartRate">Heart rate</string>
+    <string id="Steps">Steps</string>
+    <string id="Battery">Battery</string>
+    <string id="Calories">Calories</string>
+    <string id="Distance">Distance</string>
+    <string id="Floors">Floors climbed</string>
+    <string id="BodyBattery">Body Battery</string>
 </strings>

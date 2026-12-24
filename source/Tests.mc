@@ -1,0 +1,97 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.System;
+import Toybox.Test;
+import Toybox.WatchUi;
+
+(:test)
+function zoneBoundaries(logger as Logger) as Boolean {
+    var zones = [95, 114, 133, 152, 171, 190] as Array<Number>;
+    Test.assertEqual(Readings.heartRateZone(null, zones), 0);
+    Test.assertEqual(Readings.heartRateZone(94, zones), 0);
+    Test.assertEqual(Readings.heartRateZone(95, zones), 1);
+    Test.assertEqual(Readings.heartRateZone(114, zones), 1);
+    Test.assertEqual(Readings.heartRateZone(115, zones), 2);
+    Test.assertEqual(Readings.heartRateZone(171, zones), 4);
+    Test.assertEqual(Readings.heartRateZone(172, zones), 5);
+    Test.assertEqual(Readings.heartRateZone(205, zones), 5);
+    return true;
+}
+
+(:test)
+function stepArc(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.stepSegments(null, 10000, 16), 0);
+    Test.assertEqual(Readings.stepSegments(500, 0, 16), 0);
+    Test.assertEqual(Readings.stepSegments(5000, 10000, 16), 8);
+    Test.assertEqual(Readings.stepSegments(9999, 10000, 16), 15);
+    Test.assertEqual(Readings.stepSegments(24888, 10000, 16), 16);
+    return true;
+}
+
+(:test)
+function batteryArc(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.batterySegments(0, 16), 0);
+    Test.assertEqual(Readings.batterySegments(1, 16), 1);
+    Test.assertEqual(Readings.batterySegments(50, 16), 8);
+    Test.assertEqual(Readings.batterySegments(100, 16), 16);
+    return true;
+}
+
+(:test)
+function distances(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.formatDistance(null, false), "--");
+    Test.assertEqual(Readings.formatDistance(1234000, false), "12.3");
+    Test.assertEqual(Readings.formatDistance(1609344, true), "10.0");
+    return true;
+}
+
+(:test)
+function everyReadingHasText(logger as Logger) as Boolean {
+    for (var field = 0; field <= 6; field++) {
+        logger.debug(Readings.label(field) + " = " + Readings.value(field));
+        Test.assert(Readings.label(field).length() > 0);
+        Test.assert(Readings.value(field).length() > 0);
+    }
+    return true;
+}
+
+(:test)
+function panelsFillTheRow(logger as Logger) as Boolean {
+    for (var a = 0; a <= 6; a++) {
+        for (var b = 0; b <= 6; b++) {
+            for (var c = 0; c <= 6; c++) {
+                var widths = PanelLayout.widths([a, b, c] as Array<Number>, 166);
+                Test.assertEqual(widths[0] + widths[1] + widths[2], 166);
+            }
+        }
+    }
+    return true;
+}
+
+// The widest text of each reading must fit inside its panel's frame, in the
+// tightest combination of panels.
+(:test)
+function readingsFitTheirPanels(logger as Logger) as Boolean {
+    var valueFont = WatchUi.loadResource(Rez.Fonts.Value) as WatchUi.FontResource;
+    var labelFont = WatchUi.loadResource(Rez.Fonts.Label) as WatchUi.FontResource;
+    var bitmap = Graphics.createBufferedBitmap({:width => 8, :height => 8}).get() as Graphics.BufferedBitmap;
+    var dc = bitmap.getDc();
+    var scale = System.getDeviceSettings().screenWidth / 260.0;
+    var widest = ["188", "28888", "100%", "4888", "28.8", "88", "100"] as Array<String>;
+    var ok = true;
+    for (var a = 0; a <= 6; a++) {
+        for (var b = 0; b <= 6; b++) {
+            for (var c = 0; c <= 6; c++) {
+                if (a == b || b == c || a == c) { continue; }
+                var inside = (PanelLayout.widths([a, b, c] as Array<Number>, 166)[0] - 4) * scale;
+                var value = dc.getTextWidthInPixels(widest[a], valueFont);
+                var label = dc.getTextWidthInPixels(Readings.label(a), labelFont);
+                if (value > inside || label > inside) {
+                    logger.error([a, b, c] + ": " + value + "/" + label + " in " + inside);
+                    ok = false;
+                }
+            }
+        }
+    }
+    return ok;
+}
