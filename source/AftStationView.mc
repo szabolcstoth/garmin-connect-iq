@@ -93,7 +93,7 @@ class AftStationView extends WatchUi.WatchFace {
     // same ones for long, so this moves a little every minute.
     private function drawAlwaysOn(dc as Dc) as Void {
         var shift = (System.getClockTime().min % 5 - 2) * 6;
-        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), CYAN);
+        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), GREEN);
         drawText(dc, 130 + shift, 155 + shift, _dateFont, dateText(), BLUE);
     }
 
