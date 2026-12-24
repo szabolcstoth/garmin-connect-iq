@@ -18,8 +18,8 @@ class AftStationView extends WatchUi.WatchFace {
     private const SKY = 0x55AAFF;
     private const NAVY = 0x000055;
     private const CYAN = 0x55AAAA;
-    private const GREEN = 0x00AA55;
-    private const BRIGHT = 0x55FFAA;
+    private const GREEN = 0x00AA00;
+    private const BRIGHT = 0x00FF00;
     private const DARK_GREEN = 0x005500;
     private const RED = 0xFF0000;
 
@@ -143,7 +143,7 @@ class AftStationView extends WatchUi.WatchFace {
     private function drawZones(dc as Dc, zone as Number) as Void {
         for (var i = 0; i < 5; i++) {
             var lit = i < zone;
-            var color = i % 2 == 0 ? (lit ? DEEP_BLUE : NAVY) : (lit ? GREEN : DARK_GREEN);
+            var color = lit ? (i % 2 == 0 ? DEEP_BLUE : GREEN) : NAVY;
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(px(74 + i * 23), px(212), px(20), px(9), px(3));
         }

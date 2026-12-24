@@ -33,8 +33,12 @@ Not sampled from the films. Sample the references below before finalizing.
 | Background | `0x000000` |
 | Frames | `0x0055AA` |
 | Button blocks | `0x00AAAA` |
-| Secondary data | `0x00AA55` |
-| Primary data / time | `0x55FFAA` |
+| Secondary data | `0x00AA00` |
+| Primary data / time | `0x00FF00` |
+
+The greens were first `0x00AA55` and `0x55FFAA`. In photos of a Forerunner 955
+with these, and with `0x55FF55` for the time, the time looked icy white. Pure
+green was the first to look green next to the blue frames.
 
 ## Garmin constraints [verify]
 
