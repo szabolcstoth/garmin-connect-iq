@@ -10,7 +10,7 @@ import Toybox.WatchUi;
 
 // Layout D from design/concepts.html. Every coordinate is written for a
 // 260 px screen and scaled to the watch.
-class TosConsoleView extends WatchUi.WatchFace {
+class AftStationView extends WatchUi.WatchFace {
 
     // All of these are in the 64-colour palette of the MIP watches.
     private const BLUE = 0x0055AA;
