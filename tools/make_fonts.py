@@ -21,7 +21,7 @@ FONTS = {
     "console_time": dict(ttf="Michroma.ttf", cap=36, embolden=0.045, chars=DIGITS + ":"),
     "console_date": dict(ttf="Roboto.ttf", weight=600, cap=10, stretch=1.15, chars=" " + DIGITS + CAPS),
     "console_value": dict(ttf="Roboto.ttf", weight=700, cap=15, chars="%-." + DIGITS),
-    "console_label": dict(ttf="Roboto.ttf", weight=600, cap=7, stretch=1.1, chars=" " + CAPS),
+    "console_label": dict(ttf="Roboto.ttf", weight=700, cap=8, chars=" " + CAPS),
 }
 SCREENS = {"resources": 260, "resources-round-454x454": 454}
 SHEET_WIDTH = 512

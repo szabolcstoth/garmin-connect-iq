@@ -27,7 +27,7 @@ module PanelLayout {
             case Readings.FIELD_BATTERY: return 52;
             case Readings.FIELD_CALORIES: return 49;
             case Readings.FIELD_DISTANCE: return 43;
-            case Readings.FIELD_FLOORS: return 41;
+            case Readings.FIELD_FLOORS: return 43;
         }
         return 36;
     }

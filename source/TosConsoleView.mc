@@ -18,8 +18,8 @@ class TosConsoleView extends WatchUi.WatchFace {
     private const SKY = 0x55AAFF;
     private const NAVY = 0x000055;
     private const CYAN = 0x55AAAA;
-    private const LIME = 0x55AA00;
-    private const BRIGHT = 0xAAFF55;
+    private const GREEN = 0x00AA55;
+    private const BRIGHT = 0x55FFAA;
     private const DARK_GREEN = 0x005500;
     private const RED = 0xFF0000;
 
@@ -80,10 +80,10 @@ class TosConsoleView extends WatchUi.WatchFace {
         drawRing(dc, Readings.stepSegments(info.steps, info.stepGoal, RING_SEGMENTS),
             Readings.batterySegments(battery, RING_SEGMENTS), lowBattery ? RED : SKY);
 
-        drawFrame(dc, 69, 36, 122, 28, 14, CYAN);
+        drawFrame(dc, 69, 36, 122, 28, 14, BLUE);
         drawText(dc, 130, 50, _dateFont, dateText(), BRIGHT);
-        drawFrame(dc, 27, 71, 206, 78, 20, CYAN);
-        drawText(dc, 130, 110, _timeFont, timeText(), Graphics.COLOR_WHITE);
+        drawFrame(dc, 27, 71, 206, 78, 20, BLUE);
+        drawText(dc, 130, 110, _timeFont, timeText(), BRIGHT);
 
         drawPanels(dc, lowBattery);
         drawZones(dc, Readings.currentZone());
@@ -102,7 +102,7 @@ class TosConsoleView extends WatchUi.WatchFace {
             batteryColor as Number) as Void {
         dc.setPenWidth(px(12));
         for (var i = 0; i < RING_SEGMENTS; i++) {
-            drawSegment(dc, 191 + i * 10, i < steps ? LIME : DARK_GREEN);
+            drawSegment(dc, 191 + i * 10, i < steps ? GREEN : DARK_GREEN);
             drawSegment(dc, 161 - i * 10, i < battery ? batteryColor : NAVY);
         }
     }
@@ -143,9 +143,9 @@ class TosConsoleView extends WatchUi.WatchFace {
     private function drawZones(dc as Dc, zone as Number) as Void {
         for (var i = 0; i < 5; i++) {
             var lit = i < zone;
-            var color = i % 2 == 0 ? (lit ? DEEP_BLUE : NAVY) : (lit ? LIME : DARK_GREEN);
+            var color = i % 2 == 0 ? (lit ? DEEP_BLUE : NAVY) : (lit ? GREEN : DARK_GREEN);
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(px(74 + i * 23), px(212), px(20), px(9));
+            dc.fillRoundedRectangle(px(74 + i * 23), px(212), px(20), px(9), px(3));
         }
     }
 
