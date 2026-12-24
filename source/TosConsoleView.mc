@@ -8,29 +8,25 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-// Layout D from design/concepts.html, in brighter colours because the mockup's
-// blues are too faint on a real MIP screen. Every coordinate is written for a
+// Layout D from design/concepts.html. Every coordinate is written for a
 // 260 px screen and scaled to the watch.
 class TosConsoleView extends WatchUi.WatchFace {
 
     // All of these are in the 64-colour palette of the MIP watches.
+    private const BLUE = 0x0055AA;
+    private const DEEP_BLUE = 0x0055FF;
     private const SKY = 0x55AAFF;
     private const NAVY = 0x000055;
-    private const CYAN = 0x55FFFF;
-    private const PALE_CYAN = 0xAAFFFF;
-    private const GREEN = 0x55FF00;
+    private const CYAN = 0x55AAAA;
+    private const LIME = 0x55AA00;
     private const BRIGHT = 0xAAFF55;
     private const DARK_GREEN = 0x005500;
     private const RED = 0xFF0000;
 
-    // Dimmed, for the always-on view of AMOLED watches.
-    private const DIM_CYAN = 0x55AAAA;
-    private const DIM_BLUE = 0x0055AA;
-
     private const DESIGN_SIZE = 260.0;
     private const RING_SEGMENTS = 16;
-    private const PANELS_LEFT = 43;
-    private const PANELS_WIDTH = 166;
+    private const PANELS_LEFT = 40;
+    private const PANELS_WIDTH = 172;
     private const PANEL_GAP = 4;
     private const CENTERED = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
@@ -41,12 +37,14 @@ class TosConsoleView extends WatchUi.WatchFace {
     private var _scale as Float = 1.0;
     private var _asleep as Boolean = false;
     private var _timeFont as FontResource;
+    private var _dateFont as FontResource;
     private var _valueFont as FontResource;
     private var _labelFont as FontResource;
 
     function initialize() {
         WatchFace.initialize();
         _timeFont = WatchUi.loadResource(Rez.Fonts.Time) as FontResource;
+        _dateFont = WatchUi.loadResource(Rez.Fonts.Date) as FontResource;
         _valueFont = WatchUi.loadResource(Rez.Fonts.Value) as FontResource;
         _labelFont = WatchUi.loadResource(Rez.Fonts.Label) as FontResource;
     }
@@ -83,7 +81,7 @@ class TosConsoleView extends WatchUi.WatchFace {
             Readings.batterySegments(battery, RING_SEGMENTS), lowBattery ? RED : SKY);
 
         drawFrame(dc, 69, 36, 122, 28, 14, CYAN);
-        drawText(dc, 130, 50, _valueFont, dateText(), BRIGHT);
+        drawText(dc, 130, 50, _dateFont, dateText(), BRIGHT);
         drawFrame(dc, 27, 71, 206, 78, 20, CYAN);
         drawText(dc, 130, 110, _timeFont, timeText(), Graphics.COLOR_WHITE);
 
@@ -95,8 +93,8 @@ class TosConsoleView extends WatchUi.WatchFace {
     // same ones for long, so this moves a little every minute.
     private function drawAlwaysOn(dc as Dc) as Void {
         var shift = (System.getClockTime().min % 5 - 2) * 6;
-        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), DIM_CYAN);
-        drawText(dc, 130 + shift, 155 + shift, _valueFont, dateText(), DIM_BLUE);
+        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), CYAN);
+        drawText(dc, 130 + shift, 155 + shift, _dateFont, dateText(), BLUE);
     }
 
     // Steps climb the left side and battery the right, both from the bottom.
@@ -104,7 +102,7 @@ class TosConsoleView extends WatchUi.WatchFace {
             batteryColor as Number) as Void {
         dc.setPenWidth(px(12));
         for (var i = 0; i < RING_SEGMENTS; i++) {
-            drawSegment(dc, 191 + i * 10, i < steps ? GREEN : DARK_GREEN);
+            drawSegment(dc, 191 + i * 10, i < steps ? LIME : DARK_GREEN);
             drawSegment(dc, 161 - i * 10, i < battery ? batteryColor : NAVY);
         }
     }
@@ -135,8 +133,8 @@ class TosConsoleView extends WatchUi.WatchFace {
             } else if (field == Readings.FIELD_BODY_BATTERY) {
                 color = SKY;
             }
-            drawFrame(dc, left, 156, widths[i], 48, 13, SKY);
-            drawText(dc, center, 169, _labelFont, Readings.label(field), PALE_CYAN);
+            drawFrame(dc, left, 156, widths[i], 48, 13, BLUE);
+            drawText(dc, center, 169, _labelFont, Readings.label(field), CYAN);
             drawText(dc, center, 188, _valueFont, Readings.value(field), color);
             left += widths[i] + PANEL_GAP;
         }
@@ -145,7 +143,7 @@ class TosConsoleView extends WatchUi.WatchFace {
     private function drawZones(dc as Dc, zone as Number) as Void {
         for (var i = 0; i < 5; i++) {
             var lit = i < zone;
-            var color = i % 2 == 0 ? (lit ? SKY : NAVY) : (lit ? GREEN : DARK_GREEN);
+            var color = i % 2 == 0 ? (lit ? DEEP_BLUE : NAVY) : (lit ? LIME : DARK_GREEN);
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
             dc.fillRectangle(px(74 + i * 23), px(212), px(20), px(9));
         }

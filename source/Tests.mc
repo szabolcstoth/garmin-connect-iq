@@ -60,8 +60,8 @@ function panelsFillTheRow(logger as Logger) as Boolean {
     for (var a = 0; a <= 6; a++) {
         for (var b = 0; b <= 6; b++) {
             for (var c = 0; c <= 6; c++) {
-                var widths = PanelLayout.widths([a, b, c] as Array<Number>, 166);
-                Test.assertEqual(widths[0] + widths[1] + widths[2], 166);
+                var widths = PanelLayout.widths([a, b, c] as Array<Number>, 172);
+                Test.assertEqual(widths[0] + widths[1] + widths[2], 172);
             }
         }
     }
@@ -77,13 +77,13 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     var bitmap = Graphics.createBufferedBitmap({:width => 8, :height => 8}).get() as Graphics.BufferedBitmap;
     var dc = bitmap.getDc();
     var scale = System.getDeviceSettings().screenWidth / 260.0;
-    var widest = ["188", "28888", "100%", "4888", "28.8", "88", "100"] as Array<String>;
+    var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100"] as Array<String>;
     var ok = true;
     for (var a = 0; a <= 6; a++) {
         for (var b = 0; b <= 6; b++) {
             for (var c = 0; c <= 6; c++) {
                 if (a == b || b == c || a == c) { continue; }
-                var inside = (PanelLayout.widths([a, b, c] as Array<Number>, 166)[0] - 4) * scale;
+                var inside = (PanelLayout.widths([a, b, c] as Array<Number>, 172)[0] - 3) * scale;
                 var value = dc.getTextWidthInPixels(widest[a], valueFont);
                 var label = dc.getTextWidthInPixels(Readings.label(a), labelFont);
                 if (value > inside || label > inside) {

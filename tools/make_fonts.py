@@ -13,7 +13,8 @@ CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 # name: (source, size on a 260 px screen, characters)
 FONTS = {
     "console_time": ("SairaSemiCondensed-Bold.ttf", 68, "0123456789:"),
-    "console_value": ("SairaSemiCondensed-SemiBold.ttf", 19, " %-.0123456789" + CAPS),
+    "console_date": ("SairaSemiCondensed-SemiBold.ttf", 19, " 0123456789" + CAPS),
+    "console_value": ("SairaSemiCondensed-Bold.ttf", 21, "%-.0123456789"),
     "console_label": ("SairaSemiCondensed-SemiBold.ttf", 13, " " + CAPS),
 }
 SCREENS = {"resources": 260, "resources-round-454x454": 454}
