@@ -23,7 +23,10 @@ FONTS = {
     "console_value": dict(ttf="Roboto.ttf", weight=700, cap=15, chars="%-." + DIGITS),
     "console_label": dict(ttf="Roboto.ttf", weight=700, cap=8, chars=" " + CAPS),
 }
-SCREENS = {"resources": 260, "resources-round-454x454": 454}
+SCREENS = {"resources": 260} | {
+    f"resources-round-{size}x{size}": size for size in (240, 280, 390, 416, 454, 466)}
+# Rounding to whole pixels makes these too wide for the tightest panels.
+CAPS_OVERRIDE = {("console_value", 466): 26}
 SHEET_WIDTH = 512
 OVERSAMPLE = 8
 MARGIN = 4  # px around a glyph while drawing it
@@ -92,5 +95,6 @@ def convert(name, out, cap, ttf, chars, weight=None, stretch=1.0, embolden=0.0):
 
 for folder, screen in SCREENS.items():
     for name, spec in FONTS.items():
-        spec = dict(spec, cap=round(spec["cap"] * screen / 260))
+        cap = CAPS_OVERRIDE.get((name, screen), round(spec["cap"] * screen / 260))
+        spec = dict(spec, cap=cap)
         convert(name, ROOT / folder / "fonts", **spec)

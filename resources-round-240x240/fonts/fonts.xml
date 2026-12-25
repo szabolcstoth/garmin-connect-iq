@@ -1,0 +1,6 @@
+<fonts>
+    <font id="Time" filename="console_time.fnt" antialias="true"/>
+    <font id="Date" filename="console_date.fnt" antialias="true"/>
+    <font id="Value" filename="console_value.fnt" antialias="true"/>
+    <font id="Label" filename="console_label.fnt" antialias="true"/>
+</fonts>

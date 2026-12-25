@@ -22,11 +22,19 @@ green readings in blue frames on black.
 
 ## Supported watches
 
-| Watch | Screen | Tested |
+| Series | Models | Screen |
 |---|---|---|
-| Forerunner 955 | 260 px MIP | on a watch |
-| Forerunner 965 | 454 px AMOLED | in the simulator |
-| Forerunner 970 | 454 px AMOLED | in the simulator |
+| Forerunner | 955 | MIP |
+| Forerunner | 70, 170, 170 Music, 570, 965, 970 | AMOLED |
+| fēnix 7 | 7, 7S, 7X and their Pro versions | MIP |
+| fēnix 8 | Solar 47 and 51 mm | MIP |
+| fēnix 8 | 8, 8 Pro, E | AMOLED |
+| fēnix 9 | Pro Solar 47 and 51 mm | MIP |
+| fēnix 9 | 9, 9 Pro | AMOLED |
+
+`manifest.xml` has the exact list. The watch face has been worn on a Forerunner
+955. The other screen sizes were checked in the simulator, on one or more watches
+each.
 
 ## Build and install
 
@@ -38,7 +46,7 @@ repository.
 monkeyc -f monkey.jungle -d fr955 -o bin/fr955.prg -y /path/to/developer_key.der
 ```
 
-Use `fr965` or `fr970` for the other watches. Then either:
+For another watch, replace `fr955` with its id from `manifest.xml`. Then either:
 
 - open the simulator with `connectiq` and run `monkeydo bin/fr955.prg fr955`, or
 - connect the watch by USB and copy the `.prg` file to its `GARMIN/Apps` folder.
