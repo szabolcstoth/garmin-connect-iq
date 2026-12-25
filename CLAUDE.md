@@ -56,7 +56,10 @@ Raise the version for each upload to the store, not for each commit:
 1. Set it in `manifest.xml` and describe the changes in the `CHANGELOG.md` of the
    watch face.
 2. Export the package, and type the same version in the store's upload form.
-3. Tag the commit with the name of the watch face, such as `aft-station-v1.0.0`.
+3. Once the store has accepted the upload, tag the commit with the name of the
+   watch face, such as `aft-station-v1.0.0`.
+4. Create a GitHub release from the tag, titled like `Aft Station 1.0.0`, with the
+   changelog notes. Mark `0.9.x` versions as pre-releases.
 
 ## Things to know
 
