@@ -35,9 +35,12 @@ monkeyc -f monkey.jungle -d fr955 -o bin/fr955.prg -y "$KEY" -w -l 3
 # Run in the simulator, which must already be open (`connectiq` starts it).
 monkeydo bin/fr955.prg fr955
 
-# Unit tests, also in the simulator.
-monkeyc -f monkey.jungle -d fr955 -o bin/test-fr955.prg -y "$KEY" -t
-monkeydo bin/test-fr955.prg fr955 -t
+# Unit tests, on one watch per screen size. Run them after every code change.
+for watch in fenix7s fr955 fenix7x fr57042mm fenix843mm fr965 fenix9pro51mm; do
+    echo "$watch"
+    monkeyc -f monkey.jungle -d $watch -o bin/test-$watch.prg -y "$KEY" -t &&
+        monkeydo bin/test-$watch.prg $watch -t | grep -E "FAIL|ERROR|PASSED"
+done
 
 # Store package for all watches.
 monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
@@ -71,5 +74,8 @@ monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
 - The values in `resources/settings/settings.xml` must match the `FIELD_*`
   constants in `Readings.mc`.
 - To add a watch, add its id to `manifest.xml`. A new screen size also needs an
-  entry in `tools/make_fonts.py`, a resource folder with `fonts.xml`, and the unit
-  tests run on a watch of that size, since they check that the text fits.
+  entry in `tools/make_fonts.py`, a resource folder with `fonts.xml`, and a watch
+  in the test loop here and in `README.md`, since the tests check that the text
+  fits.
+- The simulator can stay in test mode after a test run. The next normal build then
+  crashes once with "Symbol Not Found" and an empty stack; load it again.

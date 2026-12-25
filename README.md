@@ -51,7 +51,24 @@ For another watch, replace `fr955` with its id from `manifest.xml`. Then either:
 - open the simulator with `connectiq` and run `monkeydo bin/fr955.prg fr955`, or
 - connect the watch by USB and copy the `.prg` file to its `GARMIN/Apps` folder.
 
-`CLAUDE.md` covers the code structure, tests and design rules. The background to
+## Test
+
+The unit tests are in `source/Tests.mc` and run in the simulator, which must be
+open. Some check that the text fits, so run them on one watch for each screen
+size:
+
+```sh
+KEY=/path/to/developer_key.der
+for watch in fenix7s fr955 fenix7x fr57042mm fenix843mm fr965 fenix9pro51mm; do
+    echo "$watch"
+    monkeyc -f monkey.jungle -d $watch -o bin/test-$watch.prg -y "$KEY" -t &&
+        monkeydo bin/test-$watch.prg $watch -t | grep -E "FAIL|ERROR|PASSED"
+done
+```
+
+Every watch should end with `PASSED`.
+
+`CLAUDE.md` covers the code structure and design rules. The background to
 the design is in `docs/DESIGN_REFERENCES.md`.
 
 ## Privacy
