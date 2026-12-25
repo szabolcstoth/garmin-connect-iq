@@ -2,13 +2,13 @@ Aft Station is a digital watch face styled like a glowing control console: green
 
 • Large time and date, in 24-hour format or 12-hour with AM and PM, to match your watch
 • Step goal progress on the left of the ring, battery on the right
-• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed or Body Battery
+• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery or local temperature
 • Heart rate zone bar with five cells
 • Move reminder: up to three red strikes when you have been still too long, hidden the rest of the time
 • Battery display turns red at 20% or below
 • Dim always-on screen for AMOLED watches
 
-To change the panels, open the watch face settings on your watch, or in the Connect IQ app on your phone.
+To change the panels, open the watch face settings on your watch, or in the Connect IQ app on your phone. The temperature needs a recent sync with your phone.
 
 Supported watches
 • Forerunner 70, 170, 170 Music, 570, 955, 965 and 970
@@ -17,6 +17,6 @@ Supported watches
 • fēnix 9, 9 Pro and 9 Pro Solar
 • tactix 7 and 8, quatix 7 and 8, and Enduro 2
 
-Privacy: the watch face reads your activity data, sensor history and heart rate zones only to show them on the watch. It does not store or send anything.
+Privacy: the watch face reads your activity data, sensor history, heart rate zones and local weather only to show them on the watch. It does not store or send anything.
 
 Not affiliated with Garmin.

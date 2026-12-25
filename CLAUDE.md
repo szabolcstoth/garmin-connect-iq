@@ -76,6 +76,8 @@ monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
 - The values in `resources/settings/settings.xml` and the order of
   `FIELD_NAMES` in `PanelSettings.mc` must match the `FIELD_*` constants in
   `Readings.mc`.
+- The temperature panel hides weather older than three hours. The simulator's
+  weather was about a day old when checked, so the panel shows `--` there.
 - To add a watch, add its id to `manifest.xml`. A new screen size also needs an
   entry in `tools/make_fonts.py`, a resource folder with `fonts.xml`, and a watch
   in the test loop here and in `README.md`, since the tests check that the text

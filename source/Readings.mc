@@ -1,9 +1,12 @@
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.SensorHistory;
 import Toybox.System;
+import Toybox.Time;
 import Toybox.UserProfile;
+import Toybox.Weather;
 
 // Where the numbers come from, and how they are written on the panels.
 module Readings {
@@ -16,9 +19,11 @@ module Readings {
     const FIELD_DISTANCE = 4;
     const FIELD_FLOORS = 5;
     const FIELD_BODY_BATTERY = 6;
+    const FIELD_TEMPERATURE = 7;
 
     const NO_VALUE = "--";
     const LOW_BATTERY = 20;
+    const WEATHER_MAX_AGE = 3 * 3600; // seconds
 
     function heartRate() as Number? {
         var activity = Activity.getActivityInfo();
@@ -47,6 +52,20 @@ module Readings {
         return (sample.data as Numeric).toNumber();
     }
 
+    // Local air temperature in Celsius. It comes from the phone, so it is
+    // missing or old when the watch has not synced for a while.
+    function temperature() as Numeric? {
+        var weather = Weather.getCurrentConditions();
+        if (weather == null || !isRecent(weather.observationTime, Time.now())) {
+            return null;
+        }
+        return weather.temperature;
+    }
+
+    function isRecent(observed as Time.Moment?, now as Time.Moment) as Boolean {
+        return observed != null && now.value() - observed.value() <= WEATHER_MAX_AGE;
+    }
+
     function label(field as Number) as String {
         switch (field) {
             case FIELD_HEART_RATE: return "HR";
@@ -56,6 +75,7 @@ module Readings {
             case FIELD_DISTANCE: return usesMiles() ? "MI" : "KM";
             case FIELD_FLOORS: return "FLOORS";
             case FIELD_BODY_BATTERY: return "BODY";
+            case FIELD_TEMPERATURE: return "TEMP";
         }
         return "";
     }
@@ -70,6 +90,7 @@ module Readings {
             case FIELD_DISTANCE: return formatDistance(info.distance, usesMiles());
             case FIELD_FLOORS: return orNoValue(info.floorsClimbed);
             case FIELD_BODY_BATTERY: return orNoValue(bodyBattery());
+            case FIELD_TEMPERATURE: return formatTemperature(temperature(), usesFahrenheit());
         }
         return NO_VALUE;
     }
@@ -82,6 +103,10 @@ module Readings {
         return System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
     }
 
+    function usesFahrenheit() as Boolean {
+        return System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE;
+    }
+
     function orNoValue(number as Number?) as String {
         return number == null ? NO_VALUE : number.toString();
     }
@@ -91,6 +116,14 @@ module Readings {
             return NO_VALUE;
         }
         return (centimeters / (miles ? 160934.4 : 100000.0)).format("%.1f");
+    }
+
+    function formatTemperature(celsius as Numeric?, fahrenheit as Boolean) as String {
+        if (celsius == null) {
+            return NO_VALUE;
+        }
+        var degrees = fahrenheit ? celsius * 1.8 + 32 : celsius;
+        return Math.round(degrees).toNumber() + "°";
     }
 
     // Heart rate zone 0-5, where 0 is below zone 1. `zones` holds the lower

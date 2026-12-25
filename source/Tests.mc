@@ -3,6 +3,7 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
 import Toybox.Test;
+import Toybox.Time;
 import Toybox.WatchUi;
 
 (:test)
@@ -66,8 +67,28 @@ function distances(logger as Logger) as Boolean {
 }
 
 (:test)
+function temperatures(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.formatTemperature(null, false), "--");
+    Test.assertEqual(Readings.formatTemperature(21, false), "21°");
+    Test.assertEqual(Readings.formatTemperature(-10.4, false), "-10°");
+    Test.assertEqual(Readings.formatTemperature(-0.4, false), "0°");
+    Test.assertEqual(Readings.formatTemperature(40, true), "104°");
+    Test.assertEqual(Readings.formatTemperature(-40, true), "-40°");
+    return true;
+}
+
+(:test)
+function oldWeatherIsHidden(logger as Logger) as Boolean {
+    var now = new Time.Moment(1000000);
+    Test.assert(!Readings.isRecent(null, now));
+    Test.assert(Readings.isRecent(new Time.Moment(1000000 - 3 * 3600), now));
+    Test.assert(!Readings.isRecent(new Time.Moment(1000000 - 3 * 3600 - 1), now));
+    return true;
+}
+
+(:test)
 function everyReadingHasText(logger as Logger) as Boolean {
-    for (var field = 0; field <= 6; field++) {
+    for (var field = 0; field <= 7; field++) {
         logger.debug(Readings.label(field) + " = " + Readings.value(field));
         Test.assert(Readings.label(field).length() > 0);
         Test.assert(Readings.value(field).length() > 0);
@@ -77,10 +98,11 @@ function everyReadingHasText(logger as Logger) as Boolean {
 
 (:test)
 function everyReadingHasAMenuName(logger as Logger) as Boolean {
-    Test.assertEqual(PanelSettings.FIELD_NAMES.size(), 7);
+    Test.assertEqual(PanelSettings.FIELD_NAMES.size(), 8);
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_HEART_RATE), "Heart rate");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_DISTANCE), "Distance");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_BODY_BATTERY), "Body Battery");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_TEMPERATURE), "Temperature");
     return true;
 }
 
@@ -100,9 +122,9 @@ function badSettingsFallBack(logger as Logger) as Boolean {
 
 (:test)
 function panelsFillTheRow(logger as Logger) as Boolean {
-    for (var a = 0; a <= 6; a++) {
-        for (var b = 0; b <= 6; b++) {
-            for (var c = 0; c <= 6; c++) {
+    for (var a = 0; a <= 7; a++) {
+        for (var b = 0; b <= 7; b++) {
+            for (var c = 0; c <= 7; c++) {
                 var widths = PanelLayout.widths([a, b, c] as Array<Number>, 172);
                 Test.assertEqual(widths[0] + widths[1] + widths[2], 172);
             }
@@ -120,11 +142,11 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     var bitmap = Graphics.createBufferedBitmap({:width => 8, :height => 8}).get() as Graphics.BufferedBitmap;
     var dc = bitmap.getDc();
     var scale = System.getDeviceSettings().screenWidth / 260.0;
-    var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100"] as Array<String>;
+    var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100", "104°"] as Array<String>;
     var ok = true;
-    for (var a = 0; a <= 6; a++) {
-        for (var b = 0; b <= 6; b++) {
-            for (var c = 0; c <= 6; c++) {
+    for (var a = 0; a <= 7; a++) {
+        for (var b = 0; b <= 7; b++) {
+            for (var c = 0; c <= 7; c++) {
                 if (a == b || b == c || a == c) { continue; }
                 var inside = (PanelLayout.widths([a, b, c] as Array<Number>, 172)[0] - 3) * scale;
                 var value = dc.getTextWidthInPixels(widest[a], valueFont);

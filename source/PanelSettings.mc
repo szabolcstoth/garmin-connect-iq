@@ -9,7 +9,8 @@ module PanelSettings {
     // In the order of the Readings.FIELD_* constants.
     const FIELD_NAMES = [
         Rez.Strings.HeartRate, Rez.Strings.Steps, Rez.Strings.Battery, Rez.Strings.Calories,
-        Rez.Strings.Distance, Rez.Strings.Floors, Rez.Strings.BodyBattery
+        Rez.Strings.Distance, Rez.Strings.Floors, Rez.Strings.BodyBattery,
+        Rez.Strings.Temperature
     ] as Array<ResourceId>;
 
     const DEFAULTS = {
