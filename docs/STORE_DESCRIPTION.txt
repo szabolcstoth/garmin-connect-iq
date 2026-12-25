@@ -17,8 +17,4 @@ Supported watches
 • fēnix 9, 9 Pro and 9 Pro Solar
 • tactix 7 and 8, quatix 7 and 8, and Enduro 2
 
-A reading shows "--" when your watch has no value for it.
-
 Privacy: the watch face reads your activity data, sensor history and heart rate zones only to show them on the watch. It does not store or send anything.
-
-Not affiliated with or endorsed by Garmin.
