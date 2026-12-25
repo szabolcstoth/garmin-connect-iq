@@ -1,4 +1,4 @@
-"""Convert Michroma and Roboto into Connect IQ bitmap fonts (.fnt + .png).
+"""Convert Michroma and Roboto into the bitmap fonts (.fnt + .png) of Aft Station.
 
 Usage: python3 tools/make_fonts.py      (needs Pillow)
 Run again after changing a font below, or to add a screen size.
@@ -11,6 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+FACE = ROOT / "watch-faces" / "aft-station"
 TTF = ROOT / "tools" / "fonts"
 CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 DIGITS = "0123456789"
@@ -97,4 +98,4 @@ for folder, screen in SCREENS.items():
     for name, spec in FONTS.items():
         cap = CAPS_OVERRIDE.get((name, screen), round(spec["cap"] * screen / 260))
         spec = dict(spec, cap=cap)
-        convert(name, ROOT / folder / "fonts", **spec)
+        convert(name, FACE / folder / "fonts", **spec)
