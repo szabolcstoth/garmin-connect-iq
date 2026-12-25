@@ -48,6 +48,15 @@ function moveStrikes(logger as Logger) as Boolean {
 }
 
 (:test)
+function halvesOfDay(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.halfOfDay(0), "AM");
+    Test.assertEqual(Readings.halfOfDay(11), "AM");
+    Test.assertEqual(Readings.halfOfDay(12), "PM");
+    Test.assertEqual(Readings.halfOfDay(23), "PM");
+    return true;
+}
+
+(:test)
 function distances(logger as Logger) as Boolean {
     Test.assertEqual(Readings.formatDistance(null, false), "--");
     Test.assertEqual(Readings.formatDistance(1234000, false), "12.3");

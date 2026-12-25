@@ -85,6 +85,9 @@ class AftStationView extends WatchUi.WatchFace {
         drawText(dc, 130, 50, _dateFont, dateText(), BRIGHT);
         drawFrame(dc, 27, 71, 206, 78, 20, BLUE);
         drawText(dc, 130, 110, _timeFont, timeText(), BRIGHT);
+        if (!System.getDeviceSettings().is24Hour) {
+            drawText(dc, 130, 138, _labelFont, Readings.halfOfDay(System.getClockTime().hour), CYAN);
+        }
 
         drawPanels(dc, lowBattery);
         drawZones(dc, Readings.currentZone());

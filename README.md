@@ -9,7 +9,7 @@ green readings in blue frames on black.
 
 ## Features
 
-- Time and date, in 12 or 24-hour format to match the watch.
+- Time and date, in 24-hour format or 12-hour with AM and PM, to match the watch.
 - A ring with step goal progress on the left and battery on the right.
 - Three configurable panels. Each can show heart rate, steps, battery, calories,
   distance, floors climbed or Body Battery. Change them in the watch face

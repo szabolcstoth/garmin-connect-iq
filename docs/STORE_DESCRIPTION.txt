@@ -1,6 +1,6 @@
 Aft Station is a digital watch face styled like a glowing control console: green readings in blue frames on black.
 
-• Large time and date, in 12 or 24-hour format to match your watch
+• Large time and date, in 24-hour format or 12-hour with AM and PM, to match your watch
 • Step goal progress on the left of the ring, battery on the right
 • Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed or Body Battery
 • Heart rate zone bar with five cells

@@ -74,6 +74,10 @@ module Readings {
         return NO_VALUE;
     }
 
+    function halfOfDay(hour as Number) as String {
+        return hour < 12 ? "AM" : "PM";
+    }
+
     function usesMiles() as Boolean {
         return System.getDeviceSettings().distanceUnits == System.UNIT_STATUTE;
     }
