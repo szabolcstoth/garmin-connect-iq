@@ -3,7 +3,9 @@
 A digital watch face for Garmin watches, styled like a glowing control console:
 green readings in blue frames on black.
 
-<img src="docs/screenshot.png" width="300" alt="Aft Station in the simulator: green time and date in blue frames, three panels below, and a segmented ring around the edge">
+| Normal | Move reminder | Always-on (AMOLED) |
+|---|---|---|
+| <img src="docs/screenshot.png" width="240" alt="Green time and date in blue frames, three panels below, and a segmented ring around the edge"> | <img src="docs/screenshot-move-reminder.png" width="240" alt="The same screen with two of three red strikes lit under the heart rate zone bar"> | <img src="docs/screenshot-always-on.png" width="240" alt="Only the time in dim green and the date in blue, on black"> |
 
 ## Features
 

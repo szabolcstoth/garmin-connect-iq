@@ -20,9 +20,11 @@ module PanelLayout {
         return result;
     }
 
-    // Widest text of each reading or its label, on a 260 px screen.
+    // Widest text of each reading or its label, on a 260 px screen. Heart rate
+    // gets 5 px extra: it often has three digits, which looked cramped.
     function textWidth(field as Number) as Number {
         switch (field) {
+            case Readings.FIELD_HEART_RATE: return 41;
             case Readings.FIELD_STEPS: return 61;
             case Readings.FIELD_BATTERY: return 52;
             case Readings.FIELD_CALORIES: return 49;
