@@ -5,8 +5,8 @@ Garmin Connect IQ watch faces in Monkey C. Each one is a separate app with its o
 
 ## Layout
 
-- `watch-faces/<name>/`: one watch face, with its code, resources, README, store
-  text and pictures. Its `CLAUDE.md` has the code structure, design rules and
+- `watch-faces/<name>/`: one watch face, with its code, resources, README, changelog,
+  store text and pictures. Its `CLAUDE.md` has the code structure, design rules and
   pitfalls; read it before changing that watch face.
 - `tools/make_fonts.py`: generates the bitmap fonts of Aft Station from the font
   files in `tools/fonts/`.
@@ -40,6 +40,23 @@ done
 # Store package for all watches.
 monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
 ```
+
+## Versions
+
+Each watch face has its own version, set in `manifest.xml` as three numbers, such
+as `1.2.0`. The compiler rejects `1.2`.
+
+- Last number: fixes and small adjustments.
+- Middle number: new features, such as a reading or more watches.
+- First number: a redesign, or settings that no longer carry over.
+- `0.9.x` is for beta versions. The first public release is `1.0.0`.
+
+Raise the version for each upload to the store, not for each commit:
+
+1. Set it in `manifest.xml` and describe the changes in the `CHANGELOG.md` of the
+   watch face.
+2. Export the package, and type the same version in the store's upload form.
+3. Tag the commit with the name of the watch face, such as `aft-station-v1.0.0`.
 
 ## Things to know
 
