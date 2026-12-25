@@ -62,7 +62,8 @@ monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
   simulator's File > View Screen Heat Map in low power mode. It peaked at about
   2% on both AMOLED watches.
 - The move strikes reduce Garmin's five move bar levels to three cells: levels 1,
-  2-3 and 4-5. The row is hidden at level 0. The simulator has no setting for the
-  level, so to see the row, temporarily pass a fixed number to `drawStrikes`.
+  2-3 and 4-5. The row is hidden at level 0. The simulator reported level 5, so all
+  three strikes are lit there, and it has no setting to change that. To see the
+  other states, temporarily pass a fixed number to `drawStrikes`.
 - The values in `resources/settings/settings.xml` must match the `FIELD_*`
   constants in `Readings.mc`.
