@@ -3,16 +3,17 @@
 A digital watch face for Garmin watches, styled like a glowing control console:
 green readings in blue frames on black.
 
-| Normal | Move reminder | Always-on (AMOLED) |
-|---|---|---|
-| <img src="docs/screenshot.png" width="240" alt="Green time and date in blue frames, three panels below, and a segmented ring around the edge"> | <img src="docs/screenshot-move-reminder.png" width="240" alt="The same screen with two of three red strikes lit under the heart rate zone bar"> | <img src="docs/screenshot-always-on.png" width="240" alt="Only the time in dim green and the date in blue, on black"> |
+| Normal | Other panels | Move reminder | Always-on (AMOLED) |
+|---|---|---|---|
+| <img src="docs/screenshot.png" width="200" alt="Green time and date in blue frames, three panels below, and a segmented ring around the edge"> | <img src="docs/screenshot-other-panels.png" width="200" alt="The same screen with the panels set to calories, distance and Body Battery"> | <img src="docs/screenshot-move-reminder.png" width="200" alt="The same screen with two of three red strikes lit under the heart rate zone bar"> | <img src="docs/screenshot-always-on.png" width="200" alt="Only the time in dim green and the date in blue, on black"> |
 
 ## Features
 
 - Time and date, in 12 or 24-hour format to match the watch.
 - A ring with step goal progress on the left and battery on the right.
-- Three panels, each set to heart rate, steps, battery, calories, distance,
-  floors climbed or Body Battery.
+- Three configurable panels. Each can show heart rate, steps, battery, calories,
+  distance, floors climbed or Body Battery. Change them in the watch face
+  settings in the Connect IQ phone app.
 - A heart rate zone bar with five cells.
 - Move reminder: up to three red strikes after sitting still too long. The row
   is hidden the rest of the time.
