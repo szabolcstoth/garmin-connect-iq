@@ -1,0 +1,114 @@
+# How a watch face is made
+
+The steps from an idea to the Connect IQ store, with what we learned while making
+Aft Station. Build commands and release steps are in the main
+[CLAUDE.md](../CLAUDE.md); the rules of each watch face are in its own folder.
+
+## 1. Idea and design
+
+- **Collect references first.** Note where each one comes from, and what is a fact
+  and what is your own idea. Aft Station has them in
+  [DESIGN_REFERENCES.md](../watch-faces/aft-station/docs/DESIGN_REFERENCES.md).
+- **Pick a few colours and give each a meaning.** In Aft Station, red is only for
+  alerts, so it stands out when it appears.
+- **Decide which screens to support.** MIP screens show only 64 colours: each
+  channel is `00`, `55`, `AA` or `FF`. Staying within them works on every watch.
+  For AMOLED watches only, any colour is possible, but older and solar models are
+  left out.
+- **Write the rules down early.** A rule such as "stay within blue and green" ends
+  many discussions later.
+- **Compare variants side by side,** with one difference at a time.
+- **Decide colours on a real watch.** The Forerunner 955 washes colours out: greens
+  with some red or blue in them looked white, while the simulator showed them as
+  green. Photos help, but the camera changes colours as well.
+- **If something is hard to read,** change its size, weight or spacing first, and
+  its colour last.
+- **Choose a name you can publish.** Check that no other watch face in the store
+  uses it. If the idea comes from a film, series or brand, keep its names and logos
+  out of the name, icon, store text and pictures.
+
+## 2. Development
+
+- **Draw for one screen size and scale the rest.** Aft Station is written for
+  260 px, and one function converts every coordinate.
+- **Generate fonts for each screen size.** Scaled bitmap fonts look rough. After
+  rounding to whole pixels, a font can be slightly too wide on one size only.
+- **Keep readings and drawing apart.** Calculations without drawing are easy to
+  test.
+- **Expect missing data.** Heart rate, weather and Body Battery can all be empty.
+  Show `--` instead of a wrong or old value.
+- **Expect bad settings.** Fall back to a default, so a stored value can never crash
+  the watch face.
+- **Offer the settings on the watch as well as on the phone.** A watch face copied
+  over by USB has no settings in the phone app.
+- **Follow the settings of the watch:** 12 or 24 hours, kilometres or miles, Celsius
+  or Fahrenheit.
+- **Ask for as few permissions as possible.**
+
+## 3. Always-on screen (AMOLED)
+
+- **Draw it separately:** only the time and date, in darker colours.
+- **Move it a little every minute,** so no pixel stays lit for long.
+- **Stay under 10% of the screen's luminance.** The limit is not a share of the
+  pixels. The simulator checks it with File > View Screen Heat Map in low power
+  mode.
+
+## 4. Checking
+
+1. **Build for every supported watch,** without warnings.
+2. **Run the unit tests on one watch per screen size.** Include a test that the
+   widest text fits, in the tightest combination of panels.
+3. **Look at every screen size in the simulator.** Tests do not notice when
+   something is ugly.
+4. **Try the rare states:** low battery, no data, three-digit heart rate, five-digit
+   steps, move reminder. If the simulator cannot show one, put in a fixed value for
+   a moment.
+5. **Wear it for a day.** Only then do you see whether it is readable outdoors, and
+   whether the reminders come and go as they should.
+
+## 5. Store material
+
+- **Start with a labelled picture** that explains every part. New users do not know
+  what an unlabelled ring or bar means.
+- **Add plain screenshots:** the normal screen, other settings, alerts, always-on.
+- **Make a cover and a banner** in the style of the watch face, 500 x 500 and
+  1440 x 720.
+- **Convert screenshots to sRGB.** A screen capture on a Mac uses the colour profile
+  of the display. Without the conversion, our greens turned yellowish.
+- **Take menu names from the real watch.** Ours is called Customize, not Settings.
+- **Explain how to change the settings** and what `--` means.
+- **Numbers in pictures go out of date,** such as the count of readings or watches.
+  Update them with each version.
+
+## 6. Publishing
+
+This part is a draft until the first beta has been through the store.
+
+1. **Back up the developer key** outside the repository. Every update has to be
+   signed with the same key.
+2. **Check the files and the git history** for keys, passwords, local paths and
+   private notes. Rewriting the history is easy only while nobody else has a copy.
+3. **Start with a private repository,** look it over on GitHub, then make it public.
+4. **Prepare all texts and pictures before the upload.** There is no official way to
+   upload from a script, so this step is done by hand.
+5. **Upload a beta,** install it from the store and test the settings from the phone.
+6. **Tag the version and create the GitHub release,** then publish `1.0.0` when the
+   beta works.
+
+## Checklist for a new watch face
+
+- [ ] References collected, colours and rules written down
+- [ ] Screens decided: MIP and AMOLED, or AMOLED only
+- [ ] Name is free in the store and uses nobody else's brand
+- [ ] New folder in `watch-faces/`, with its own `manifest.xml` and a new app id
+- [ ] README, `CLAUDE.md` and `CHANGELOG.md` in that folder
+- [ ] Added to the list in the main README
+- [ ] Nothing copied from another watch face: code that both use, such as reading the
+      heart rate, is in a shared folder
+- [ ] Settings work on the watch
+- [ ] Builds for all watches, tests pass on every screen size
+- [ ] Every screen size and the rare states looked at
+- [ ] Always-on screen passes the burn-in check (AMOLED)
+- [ ] Worn for a day on a real watch
+- [ ] Labelled picture, screenshots, cover, banner and store text ready
+- [ ] Version set, changelog written, package exported

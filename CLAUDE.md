@@ -8,6 +8,8 @@ Garmin Connect IQ watch faces in Monkey C. Each one is a separate app with its o
 - `watch-faces/<name>/`: one watch face, with its code, resources, README, changelog,
   store text and pictures. Its `CLAUDE.md` has the code structure, design rules and
   pitfalls; read it before changing that watch face.
+- `docs/WORKFLOW.md`: the steps from an idea to the store, and a checklist for a new
+  watch face.
 - `tools/make_fonts.py`: generates the bitmap fonts of Aft Station from the font
   files in `tools/fonts/`.
 

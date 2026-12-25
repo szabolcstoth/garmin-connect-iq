@@ -7,6 +7,9 @@ one is a separate app in its own folder.
 |---|---|---|
 | <img src="watch-faces/aft-station/docs/screenshot.png" width="120" alt="Aft Station: green time and date in blue frames, with a segmented ring around the edge"> | [Aft Station](watch-faces/aft-station/README.md) | A digital watch face styled like a glowing control console |
 
+[How a watch face is made](docs/WORKFLOW.md) describes the steps from an idea to the
+store, with a checklist for a new one.
+
 ## Build and install
 
 You need the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) with
