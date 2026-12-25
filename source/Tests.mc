@@ -75,6 +75,15 @@ function everyReadingHasText(logger as Logger) as Boolean {
 }
 
 (:test)
+function everyReadingHasAMenuName(logger as Logger) as Boolean {
+    Test.assertEqual(PanelSettings.FIELD_NAMES.size(), 7);
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_HEART_RATE), "Heart rate");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_DISTANCE), "Distance");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_BODY_BATTERY), "Body Battery");
+    return true;
+}
+
+(:test)
 function panelsFillTheRow(logger as Logger) as Boolean {
     for (var a = 0; a <= 6; a++) {
         for (var b = 0; b <= 6; b++) {

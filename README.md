@@ -13,7 +13,7 @@ green readings in blue frames on black.
 - A ring with step goal progress on the left and battery on the right.
 - Three configurable panels. Each can show heart rate, steps, battery, calories,
   distance, floors climbed or Body Battery. Change them in the watch face
-  settings in the Connect IQ phone app.
+  settings, on the watch or in the Connect IQ phone app.
 - A heart rate zone bar with five cells.
 - Move reminder: up to three red strikes after sitting still too long. The row
   is hidden the rest of the time.
@@ -50,6 +50,9 @@ For another watch, replace `fr955` with its id from `manifest.xml`. Then either:
 
 - open the simulator with `connectiq` and run `monkeydo bin/fr955.prg fr955`, or
 - connect the watch by USB and copy the `.prg` file to its `GARMIN/Apps` folder.
+  Many newer watches do not show up as a drive on a Mac; use an MTP app such as
+  OpenMTP for those. A watch face copied this way has no settings in the phone
+  app, so use the ones on the watch.
 
 ## Test
 

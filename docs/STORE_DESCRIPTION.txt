@@ -8,7 +8,7 @@ Aft Station is a digital watch face styled like a glowing control console: green
 • Battery display turns red at 20% or below
 • Dim always-on screen for AMOLED watches
 
-To change the panels, open the watch face settings in the Connect IQ app on your phone.
+To change the panels, open the watch face settings on your watch, or in the Connect IQ app on your phone.
 
 Supported watches
 • Forerunner 70, 170, 170 Music, 570, 955, 965 and 970

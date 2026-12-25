@@ -12,6 +12,8 @@ list is in `manifest.xml`.
 - `source/Readings.mc`: sensor values, and the arithmetic behind the ring, zones
   and move strikes. No drawing.
 - `source/PanelLayout.mc`: widths of the three configurable panels.
+- `source/PanelSettings.mc`: the settings menu on the watch. It uses the same
+  properties as the phone settings.
 - `source/Tests.mc`: unit tests.
 - `resources/`: strings, settings, icon and 260 px fonts. The
   `resources-round-<size>x<size>/` folders override the fonts, and the icon where
@@ -71,8 +73,9 @@ monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
   2-3 and 4-5. The row is hidden at level 0. The simulator reported level 5, so all
   three strikes are lit there, and it has no setting to change that. To see the
   other states, temporarily pass a fixed number to `drawStrikes`.
-- The values in `resources/settings/settings.xml` must match the `FIELD_*`
-  constants in `Readings.mc`.
+- The values in `resources/settings/settings.xml` and the order of
+  `FIELD_NAMES` in `PanelSettings.mc` must match the `FIELD_*` constants in
+  `Readings.mc`.
 - To add a watch, add its id to `manifest.xml`. A new screen size also needs an
   entry in `tools/make_fonts.py`, a resource folder with `fonts.xml`, and a watch
   in the test loop here and in `README.md`, since the tests check that the text
