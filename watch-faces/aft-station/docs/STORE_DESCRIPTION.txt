@@ -23,4 +23,7 @@ Supported watches
 
 Privacy: the watch face reads your activity data, sensor history, heart rate zones and local weather only to show them on the watch. It does not store or send anything.
 
+Questions or problems? Open an issue on GitHub: https://github.com/szabolcstoth/garmin-connect-iq
+This is a hobby project, so an answer can take a few days.
+
 Not affiliated with Garmin.

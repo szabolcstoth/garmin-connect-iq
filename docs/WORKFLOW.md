@@ -71,8 +71,12 @@ Aft Station. Build commands and release steps are in the main
 - **Start with a labelled picture** that explains every part. New users do not know
   what an unlabelled ring or bar means.
 - **Add plain screenshots:** the normal screen, other settings, alerts, always-on.
-- **Make a cover and a banner** in the style of the watch face, 500 x 500 and
-  1440 x 720.
+- **Make a cover of 500 x 500.** It is the icon in the store's lists. Garmin's
+  [guidelines](https://developer.garmin.com/brand-guidelines/connect-iq) ask for a
+  solid background that is not black, 10 px of space around the edge and no
+  descriptive text. A preview of the watch face works best.
+- **Make a banner of 1440 x 720** with the name and a short tagline, in the style of
+  the watch face. With more languages, make one for each.
 - **Convert screenshots to sRGB.** A screen capture on a Mac uses the colour profile
   of the display. Without the conversion, our greens turned yellowish.
 - **Take menu names from the real watch.** Ours is called Customize, not Settings.
@@ -89,11 +93,34 @@ This part is a draft until the first beta has been through the store.
 2. **Check the files and the git history** for keys, passwords, local paths and
    private notes. Rewriting the history is easy only while nobody else has a copy.
 3. **Start with a private repository,** look it over on GitHub, then make it public.
-4. **Prepare all texts and pictures before the upload.** There is no official way to
-   upload from a script, so this step is done by hand.
-5. **Upload a beta,** install it from the store and test the settings from the phone.
-6. **Tag the version and create the GitHub release,** then publish `1.0.0` when the
+4. **Read the review guidelines.** They are on
+   [Garmin's site](https://developer.garmin.com/connect-iq/app-review-guidelines/) and
+   in the documentation of the SDK. The main points for a watch face:
+   - Describe it completely, with everything a feature depends on, such as the phone.
+   - List only watches that it works on.
+   - Say what support users can expect.
+   - Do not suggest a link to Garmin, and do not rate your own app.
+   - Publish a privacy notice if it collects any data.
+5. **Prepare all texts and pictures before the upload.** We found no official way to
+   upload from a script, so this step is done by hand, on
+   [apps-developer.garmin.com](https://apps-developer.garmin.com).
+6. **Upload a beta,** open its store link on the phone, install it and test the
+   settings from there. A beta stays "pending", and only its developer can install it.
+7. **Tag the version and create the GitHub release,** then publish `1.0.0` when the
    beta works.
+
+What other developers report on the Garmin forum, not yet tried here:
+
+- A version number can be used up even if a later step of the upload form fails.
+- Some new apps show "Signature check failed" although the package is signed
+  correctly.
+- The review takes about three business days, and longer around holidays. New pictures
+  can take a while to appear.
+- Garmin may add new watches to an app by itself. The next update removes them again
+  unless they are in `manifest.xml`.
+
+Donation links have a cost: Garmin counts tips as payment, and then asks developers to
+[verify themselves as a trader](https://forums.garmin.com/developer/connect-iq/b/news-announcements/posts/trader-verification).
 
 ## Checklist for a new watch face
 
@@ -110,5 +137,6 @@ This part is a draft until the first beta has been through the store.
 - [ ] Every screen size and the rare states looked at
 - [ ] Always-on screen passes the burn-in check (AMOLED)
 - [ ] Worn for a day on a real watch
-- [ ] Labelled picture, screenshots, cover, banner and store text ready
+- [ ] Labelled picture, screenshots, cover and banner follow Garmin's guidelines
+- [ ] Store text says what features depend on and where to get support
 - [ ] Version set, changelog written, package exported
