@@ -1,5 +1,4 @@
 import Toybox.ActivityMonitor;
-import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -122,9 +121,9 @@ class AftStationView extends WatchUi.WatchFace {
 
     private function drawPanels(dc as Dc, lowBattery as Boolean) as Void {
         var fields = [
-            Application.Properties.getValue("LeftPanel") as Number,
-            Application.Properties.getValue("MiddlePanel") as Number,
-            Application.Properties.getValue("RightPanel") as Number
+            PanelSettings.panelField("LeftPanel"),
+            PanelSettings.panelField("MiddlePanel"),
+            PanelSettings.panelField("RightPanel")
         ] as Array<Number>;
         var widths = PanelLayout.widths(fields, PANELS_WIDTH);
         var left = PANELS_LEFT;

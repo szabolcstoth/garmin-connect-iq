@@ -12,14 +12,33 @@ module PanelSettings {
         Rez.Strings.Distance, Rez.Strings.Floors, Rez.Strings.BodyBattery
     ] as Array<ResourceId>;
 
+    const DEFAULTS = {
+        "LeftPanel" => Readings.FIELD_HEART_RATE,
+        "MiddlePanel" => Readings.FIELD_STEPS,
+        "RightPanel" => Readings.FIELD_BATTERY
+    } as Dictionary<String, Number>;
+
+    // The reading chosen for a panel, or its default if the stored setting is
+    // missing or invalid, so that a bad setting cannot crash the watch face.
+    function panelField(property as String) as Number {
+        try {
+            var field = Application.Properties.getValue(property);
+            if (field instanceof Number && field >= 0 && field < FIELD_NAMES.size()) {
+                return field;
+            }
+        } catch (e) {
+        }
+        var fallback = DEFAULTS[property];
+        return fallback == null ? Readings.FIELD_HEART_RATE : fallback;
+    }
+
     function fieldName(field as Number) as String {
         return WatchUi.loadResource(FIELD_NAMES[field]) as String;
     }
 
     function panelItem(name as ResourceId, property as String) as MenuItem {
-        var field = Application.Properties.getValue(property) as Number;
-        return new WatchUi.MenuItem(WatchUi.loadResource(name) as String, fieldName(field),
-            property, null);
+        return new WatchUi.MenuItem(WatchUi.loadResource(name) as String,
+            fieldName(panelField(property)), property, null);
     }
 
     function panelMenu() as Menu2 {
@@ -35,7 +54,7 @@ module PanelSettings {
         for (var field = 0; field < FIELD_NAMES.size(); field++) {
             menu.addItem(new WatchUi.MenuItem(fieldName(field), null, field, null));
         }
-        menu.setFocus(Application.Properties.getValue(panel.getId() as String) as Number);
+        menu.setFocus(panelField(panel.getId() as String));
         return menu;
     }
 }

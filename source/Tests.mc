@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
@@ -80,6 +81,20 @@ function everyReadingHasAMenuName(logger as Logger) as Boolean {
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_HEART_RATE), "Heart rate");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_DISTANCE), "Distance");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_BODY_BATTERY), "Body Battery");
+    return true;
+}
+
+(:test)
+function badSettingsFallBack(logger as Logger) as Boolean {
+    var saved = PanelSettings.panelField("RightPanel");
+    Application.Properties.setValue("RightPanel", Readings.FIELD_DISTANCE);
+    var valid = PanelSettings.panelField("RightPanel");
+    Application.Properties.setValue("RightPanel", 99);
+    var invalid = PanelSettings.panelField("RightPanel");
+    Application.Properties.setValue("RightPanel", saved);
+    Test.assertEqual(valid, Readings.FIELD_DISTANCE);
+    Test.assertEqual(invalid, Readings.FIELD_BATTERY);
+    Test.assertEqual(PanelSettings.panelField("NoSuchPanel"), Readings.FIELD_HEART_RATE);
     return true;
 }
 
