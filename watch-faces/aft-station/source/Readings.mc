@@ -111,11 +111,13 @@ module Readings {
         return number == null ? NO_VALUE : number.toString();
     }
 
+    // From 100 up there is no room for the decimal. 99.95 already rounds to 100.0.
     function formatDistance(centimeters as Number?, miles as Boolean) as String {
         if (centimeters == null) {
             return NO_VALUE;
         }
-        return (centimeters / (miles ? 160934.4 : 100000.0)).format("%.1f");
+        var distance = centimeters / (miles ? 160934.4 : 100000.0);
+        return distance.format(distance < 99.95 ? "%.1f" : "%.0f");
     }
 
     function formatTemperature(celsius as Numeric?, fahrenheit as Boolean) as String {

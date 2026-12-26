@@ -63,6 +63,10 @@ function distances(logger as Logger) as Boolean {
     Test.assertEqual(Readings.formatDistance(null, false), "--");
     Test.assertEqual(Readings.formatDistance(1234000, false), "12.3");
     Test.assertEqual(Readings.formatDistance(1609344, true), "10.0");
+    Test.assertEqual(Readings.formatDistance(9994000, false), "99.9");
+    Test.assertEqual(Readings.formatDistance(9996000, false), "100");
+    Test.assertEqual(Readings.formatDistance(16093440, false), "161");
+    Test.assertEqual(Readings.formatDistance(16093440, true), "100");
     return true;
 }
 
