@@ -48,9 +48,21 @@ done
 
 Every watch should end with `PASSED`.
 
+## Contributing
+
+Issues and pull requests are welcome. Before you send a change:
+
+- Read the `CLAUDE.md` of the watch face. It has the design rules, such as the
+  colours to stay within.
+- Run the tests on every screen size, as above.
+- For a change you can see, add a screenshot from the simulator.
+
+For a larger change or a new watch face, please open an issue first.
+
 ## Licence
 
 The code is under the [MIT License](LICENSE). The fonts, Michroma and Roboto, are
-under the SIL Open Font License; see `tools/fonts`.
+under the SIL Open Font License; see `tools/fonts`. So are the bitmap fonts made
+from them, in the `fonts` folders of the watch face's resources.
 
 This is an independent project. It is not affiliated with or endorsed by Garmin.

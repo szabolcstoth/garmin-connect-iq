@@ -35,10 +35,17 @@ green readings in blue frames on black.
 | fēnix 8 | 8, 8 Pro, E | AMOLED |
 | fēnix 9 | Pro Solar 47 and 51 mm | MIP |
 | fēnix 9 | 9, 9 Pro | AMOLED |
+| tactix | 7, 8 Solar 51 mm | MIP |
+| tactix | 8 | AMOLED |
+| quatix | 7, 7X Solar | MIP |
+| quatix | 8, 8 Pro | AMOLED |
+| Enduro | 2 | MIP |
 
-`manifest.xml` has the exact list. The watch face has been worn on a Forerunner
-955. The other screen sizes were checked in the simulator, on one or more watches
-each.
+`manifest.xml` has the exact list. It has no separate entries for the tactix,
+quatix and Enduro watches, because Garmin gives them the ids of fēnix models.
+
+The watch face has been worn on a Forerunner 955. The other screen sizes were
+checked in the simulator, on one or more watches each.
 
 ## Build
 

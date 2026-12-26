@@ -3,6 +3,9 @@
 Reference notes for a Garmin watchface based on the green-blue movie-era panels
 (Michael Okuda's "Okudagrams", the predecessor of TNG's LCARS).
 
+This is an independent fan project. It is not affiliated with or endorsed by the
+owners of Star Trek, and it uses no material from the films.
+
 Labels: **[sourced]** = found on a linked page. **[suggestion]** = design advice,
 not taken from the films. **[verify]** = general knowledge, check the Garmin docs.
 
