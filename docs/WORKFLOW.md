@@ -91,7 +91,7 @@ Aft Station. Build commands and release steps are in the main
 
 ## 6. Publishing
 
-Tried with the beta of Aft Station. Publishing a public version is still to come.
+Tried with Aft Station, up to the review of the public version.
 
 1. **Back up the developer key** outside the repository. Every update has to be
    signed with the same key.
@@ -109,7 +109,8 @@ Tried with the beta of Aft Station. Publishing a public version is still to come
 5. **Prepare all texts and pictures before the upload.** We found no official way to
    upload from a script, so this step is done by hand, on
    [apps-developer.garmin.com](https://apps-developer.garmin.com).
-   The form also asks for:
+   The first page takes the package, the version and the "Beta App" checkbox. The
+   second page takes the pictures and asks for:
    - a title (up to 50 characters), a description and "What's New" (up to 4000 each)
    - a category
    - whether the app collects user data; if so, a link to the privacy policy
@@ -127,15 +128,17 @@ Tried with the beta of Aft Station. Publishing a public version is still to come
    the settings from the phone. A beta can be updated as often as you like.
 8. **Tag the version and create the GitHub release.**
 9. **Publish `1.0.0` when the beta works,** as a new app with the production app id
-   and "Beta App" unchecked, not as a new version of the beta.
+   and "Beta App" unchecked, not as a new version of the beta. The page is visible only
+   to you until Garmin approves it, which can take up to 3 days according to the
+   store.
 
 What other developers report on the Garmin forum, not yet tried here:
 
 - A version number can be used up even if a later step of the upload form fails.
 - Some new apps show "Signature check failed" although the package is signed
   correctly.
-- The review takes about three business days, and longer around holidays. New pictures
-  can take a while to appear.
+- The review can take longer around holidays, and new pictures can take a while to
+  appear.
 - Garmin may add new watches to an app by itself. The next update removes them again
   unless they are in `manifest.xml`.
 
