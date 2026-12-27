@@ -79,6 +79,9 @@ Aft Station. Build commands and release steps are in the main
 - **Make a hero image of 1440 x 720,** up to 2048 KB, with the name and a short
   tagline, in the style of the watch face. The upload form calls it that.
   With more languages, make one for each.
+- **Make two icons of 128 x 128** for the store on the watch (optional): one PNG that
+  uses only the 64 MIP colours, and one 24-bit PNG without transparency. They have to
+  be different files. Keep them simpler than the cover, as they are shown small.
 - **Convert screenshots to sRGB.** A screen capture on a Mac uses the colour profile
   of the display. Without the conversion, our greens turned yellowish.
 - **Take menu names from the real watch.** Ours is called Customize, not Settings.
@@ -123,8 +126,8 @@ Tried with the beta of Aft Station. Publishing a public version is still to come
    on the phone; a browser may say that the page cannot be found. Install it and test
    the settings from the phone. A beta can be updated as often as you like.
 8. **Tag the version and create the GitHub release.**
-9. **Publish `1.0.0` when the beta works,** with the production app id and "Beta App"
-   unchecked.
+9. **Publish `1.0.0` when the beta works,** as a new app with the production app id
+   and "Beta App" unchecked, not as a new version of the beta.
 
 What other developers report on the Garmin forum, not yet tried here:
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (not released yet)
+
+First public version. The watch face is the same as in the 0.9.0 beta.
+
 ## 0.9.0 (2026-12-27)
 
 First beta version.
