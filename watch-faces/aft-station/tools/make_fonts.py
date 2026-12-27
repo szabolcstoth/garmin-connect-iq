@@ -1,6 +1,6 @@
 """Convert Michroma and Roboto into the bitmap fonts (.fnt + .png) of Aft Station.
 
-Usage: python3 tools/make_fonts.py      (needs Pillow)
+Usage, from the watch face folder: python3 tools/make_fonts.py      (needs Pillow)
 Run again after changing a font below, or to add a screen size.
 
 Michroma stands in for Microgramma Bold Extended, the lettering of the film
@@ -10,9 +10,8 @@ here. Both fonts are under the SIL Open Font License, see tools/fonts.
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parent.parent
-FACE = ROOT / "watch-faces" / "aft-station"
-TTF = ROOT / "tools" / "fonts"
+FACE = Path(__file__).resolve().parent.parent
+TTF = FACE / "tools" / "fonts"
 CAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 DIGITS = "0123456789"
 
@@ -91,7 +90,7 @@ def convert(name, out, cap, ttf, chars, weight=None, stretch=1.0, embolden=0.0):
     out.mkdir(parents=True, exist_ok=True)
     sheet.save(out / f"{name}.png")
     (out / f"{name}.fnt").write_text("\n".join(lines) + "\n")
-    print(f"{out.relative_to(ROOT)}/{name}: capitals {cap}px")
+    print(f"{out.relative_to(FACE)}/{name}: capitals {cap}px")
 
 
 for folder, screen in SCREENS.items():

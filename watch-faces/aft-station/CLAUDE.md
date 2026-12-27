@@ -18,8 +18,8 @@ list is in `manifest.xml`.
 - `resources/`: strings, settings, icon and 260 px fonts. The
   `resources-round-<size>x<size>/` folders override the fonts, and the icon where
   the watch needs a larger one.
-- `tools/make_fonts.py`, at the top of the repository: generates the bitmap fonts.
-  Do not edit the `.fnt` and `.png` files by hand.
+- `tools/make_fonts.py`: generates the bitmap fonts from the font files in
+  `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
 - `docs/DESIGN_REFERENCES.md`: palette and design background.
 
 ## Design rules

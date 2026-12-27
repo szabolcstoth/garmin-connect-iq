@@ -62,7 +62,8 @@ For a larger change or a new watch face, please open an issue first.
 ## Licence
 
 The code is under the [MIT License](LICENSE). The fonts, Michroma and Roboto, are
-under the SIL Open Font License; see `tools/fonts`. So are the bitmap fonts made
-from them, in the `fonts` folders of the watch face's resources.
+under the SIL Open Font License; see `watch-faces/aft-station/tools/fonts`. So are
+the bitmap fonts made from them, in the `fonts` folders of the watch face's
+resources.
 
 This is an independent project. It is not affiliated with or endorsed by Garmin.
