@@ -3,7 +3,7 @@
 # Build a watch face and run it in the simulator, which is started if needed.
 #
 # Usage:
-#   export KEY=/path/to/developer_key.der
+#   export CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der
 #   tools/run_simulator.sh watch-faces/<name> [watch]
 #
 # The watch is an id from manifest.xml, and fr955 if you leave it out.
@@ -12,12 +12,12 @@
 
 set -eu
 
-if [[ -z "${KEY:-}" ]]; then
-  echo "Set KEY to the full path of your developer key" >&2
+if [[ -z "${CONNECTIQ_DEVELOPER_KEY:-}" ]]; then
+  echo "Set CONNECTIQ_DEVELOPER_KEY to the full path of your developer key" >&2
   exit 1
 fi
 if (($# < 1 || $# > 2)); then
-  echo "Usage: KEY=/path/to/developer_key.der" \
+  echo "Usage: CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der" \
     "tools/run_simulator.sh watch-faces/<name> [watch]" >&2
   exit 1
 fi
@@ -26,7 +26,8 @@ face_dir="$1"
 watch="${2:-fr955}"
 
 cd "${face_dir}"
-monkeyc -f monkey.jungle -d "${watch}" -o "bin/${watch}.prg" -y "${KEY}" -w -l 3
+monkeyc -f monkey.jungle -d "${watch}" -o "bin/${watch}.prg" \
+  -y "${CONNECTIQ_DEVELOPER_KEY}" -w -l 3
 
 connectiq &
 

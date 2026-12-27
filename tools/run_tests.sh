@@ -4,7 +4,7 @@
 # (`connectiq` starts it).
 #
 # Usage:
-#   export KEY=/path/to/developer_key.der
+#   export CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der
 #   tools/run_tests.sh watch-faces/<name> [watch...]
 #
 # Without watches, it tests those in test-watches.txt of the watch face, one id
@@ -15,12 +15,12 @@
 
 set -eu
 
-if [[ -z "${KEY:-}" ]]; then
-  echo "Set KEY to the full path of your developer key" >&2
+if [[ -z "${CONNECTIQ_DEVELOPER_KEY:-}" ]]; then
+  echo "Set CONNECTIQ_DEVELOPER_KEY to the full path of your developer key" >&2
   exit 1
 fi
 if (($# == 0)); then
-  echo "Usage: KEY=/path/to/developer_key.der" \
+  echo "Usage: CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der" \
     "tools/run_tests.sh watch-faces/<name> [watch...]" >&2
   exit 1
 fi
@@ -46,7 +46,7 @@ for watch in "${watches[@]}"; do
   echo "${watch}"
   program="bin/test-${watch}.prg"
   if ! monkeyc -f monkey.jungle -d "${watch}" -o "${program}" \
-    -y "${KEY}" -t; then
+    -y "${CONNECTIQ_DEVELOPER_KEY}" -t; then
     failed+=("${watch}")
     continue
   fi

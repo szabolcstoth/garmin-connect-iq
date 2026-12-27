@@ -19,7 +19,7 @@ repository.
 This builds a watch face and runs it in the simulator:
 
 ```sh
-export KEY=/path/to/developer_key.der
+export CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der
 tools/run_simulator.sh watch-faces/aft-station fr955
 ```
 
@@ -37,7 +37,7 @@ open (`connectiq` starts it). Some check that the text fits, so this runs them o
 watch for each screen size:
 
 ```sh
-export KEY=/path/to/developer_key.der
+export CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der
 tools/run_tests.sh watch-faces/aft-station
 ```
 

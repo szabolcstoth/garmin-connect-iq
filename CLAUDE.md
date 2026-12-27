@@ -26,7 +26,7 @@ key. Keep the key outside the repository. Build output goes to the `bin/` folder
 the watch face, which git ignores.
 
 ```sh
-export KEY=/path/to/developer_key.der
+export CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der
 
 # Build and run in the simulator. For another watch, add its id from manifest.xml.
 tools/run_simulator.sh watch-faces/aft-station
@@ -38,7 +38,7 @@ tools/run_tests.sh watch-faces/aft-station
 # Store package for all watches: the beta with its own app id, and the public version.
 tools/export_beta.sh watch-faces/aft-station
 cd watch-faces/aft-station
-monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
+monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$CONNECTIQ_DEVELOPER_KEY" -w -l 3
 ```
 
 ## Shell scripts

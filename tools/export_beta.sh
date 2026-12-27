@@ -4,7 +4,8 @@
 # because the store keeps a beta and the public version apart.
 #
 # Usage:
-#   KEY=/path/to/developer_key.der tools/export_beta.sh watch-faces/<name>
+#   export CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der
+#   tools/export_beta.sh watch-faces/<name>
 #
 # Writes bin/<name>-beta.iq in the folder of the watch face.
 # Needs the Connect IQ SDK with its bin folder on PATH.
@@ -15,12 +16,12 @@
 
 set -eu
 
-if [[ -z "${KEY:-}" ]]; then
-  echo "Set KEY to the full path of your developer key" >&2
+if [[ -z "${CONNECTIQ_DEVELOPER_KEY:-}" ]]; then
+  echo "Set CONNECTIQ_DEVELOPER_KEY to the full path of your developer key" >&2
   exit 1
 fi
 if (($# != 1)); then
-  echo "Usage: KEY=/path/to/developer_key.der" \
+  echo "Usage: CONNECTIQ_DEVELOPER_KEY=/path/to/developer_key.der" \
     "tools/export_beta.sh watch-faces/<name>" >&2
   exit 1
 fi
@@ -48,5 +49,5 @@ if ! grep -q "<iq:application id=\"${beta_id}\"" bin/beta/manifest.xml; then
 fi
 
 monkeyc -e -r -f bin/beta/monkey.jungle -o "bin/${name}-beta.iq" \
-  -y "${KEY}" -w -l 3
+  -y "${CONNECTIQ_DEVELOPER_KEY}" -w -l 3
 rm -rf bin/beta
