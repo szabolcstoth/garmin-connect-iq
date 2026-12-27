@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0 (not released yet)
+## 0.9.0 (2026-12-27)
 
 First beta version.
 

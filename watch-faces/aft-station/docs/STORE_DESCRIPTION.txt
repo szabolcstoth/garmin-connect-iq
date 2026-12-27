@@ -10,7 +10,7 @@ Aft Station is a digital watch face styled like a glowing control console: green
 
 How to change the panels
 • On the watch: hold UP, choose Watch Face, select Aft Station, then Customize. Pick a panel, then what it should show.
-• On the phone: open the watch face settings in the Connect IQ app, then sync.
+• On the phone: open Aft Station in the Connect IQ app, tap Settings, choose the readings and save. The watch must be connected to the phone.
 
 Temperature shows "--"? The last weather update is more than three hours old, or there is none yet. Sync the watch with your phone.
 
@@ -22,6 +22,8 @@ Supported watches
 • tactix 7 and 8, quatix 7 and 8, and Enduro 2
 
 Privacy: the watch face reads your activity data, sensor history, heart rate zones and local weather only to show them on the watch. It does not store or send anything.
+The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery, and your profile only for heart rate zones.
+Privacy notice: https://github.com/szabolcstoth/garmin-connect-iq/blob/main/watch-faces/aft-station/README.md#privacy
 
 Questions or problems? Open an issue on GitHub: https://github.com/szabolcstoth/garmin-connect-iq
 This is a hobby project, so an answer can take a few days.

@@ -71,12 +71,14 @@ Aft Station. Build commands and release steps are in the main
 - **Start with a labelled picture** that explains every part. New users do not know
   what an unlabelled ring or bar means.
 - **Add plain screenshots:** the normal screen, other settings, alerts, always-on.
-- **Make a cover of 500 x 500.** It is the icon in the store's lists. Garmin's
-  [guidelines](https://developer.garmin.com/brand-guidelines/connect-iq) ask for a
-  solid background that is not black, 10 px of space around the edge and no
-  descriptive text. A preview of the watch face works best.
-- **Make a banner of 1440 x 720** with the name and a short tagline, in the style of
-  the watch face. With more languages, make one for each.
+  The upload form takes screen images under 150 KB, the labelled picture included.
+- **Make a cover of 500 x 500,** under 300 KB. It is the icon in the store's lists.
+  Garmin's [guidelines](https://developer.garmin.com/brand-guidelines/connect-iq)
+  ask for a solid background that is not black, 10 px of space around the edge and
+  no descriptive text. A preview of the watch face works best.
+- **Make a hero image of 1440 x 720,** up to 2048 KB, with the name and a short
+  tagline, in the style of the watch face. The upload form calls it that.
+  With more languages, make one for each.
 - **Convert screenshots to sRGB.** A screen capture on a Mac uses the colour profile
   of the display. Without the conversion, our greens turned yellowish.
 - **Take menu names from the real watch.** Ours is called Customize, not Settings.
@@ -86,7 +88,7 @@ Aft Station. Build commands and release steps are in the main
 
 ## 6. Publishing
 
-This part is a draft until the first beta has been through the store.
+Tried with the beta of Aft Station. Publishing a public version is still to come.
 
 1. **Back up the developer key** outside the repository. Every update has to be
    signed with the same key.
@@ -104,12 +106,22 @@ This part is a draft until the first beta has been through the store.
 5. **Prepare all texts and pictures before the upload.** We found no official way to
    upload from a script, so this step is done by hand, on
    [apps-developer.garmin.com](https://apps-developer.garmin.com).
+   The form also asks for:
+   - a title (up to 50 characters), a description and "What's New" (up to 4000 each)
+   - a category
+   - whether the app collects user data; if so, a link to the privacy policy
+   - an email address, which is shown publicly, so do not use a personal one
+   - a link to the source code (optional)
+   - whether the store may add newly compatible watches by itself ("App Migration")
+   - whether the app earns money, which includes tips and donations
 6. **Give the beta its own app id.** The store keeps a beta and the public version
    apart, so a beta cannot be turned into the public version later. Put the id in
    `beta-id.txt` and export with `tools/export_beta.sh`, which explains both.
 7. **Upload the beta** with "Beta App" checked, from the Garmin account that your
-   watch is paired with, because it is not visible to other accounts. Install it and
-   test the settings from the phone. A beta can be updated as often as you like.
+   watch is paired with, because it is not visible to other accounts. It stays
+   "pending", which is normal. Open the link of its store page in the Connect IQ app
+   on the phone; a browser may say that the page cannot be found. Install it and test
+   the settings from the phone. A beta can be updated as often as you like.
 8. **Tag the version and create the GitHub release.**
 9. **Publish `1.0.0` when the beta works,** with the production app id and "Beta App"
    unchecked.
@@ -142,7 +154,7 @@ Donation links have a cost: Garmin counts tips as payment, and then asks develop
 - [ ] Every screen size and the rare states looked at
 - [ ] Always-on screen passes the burn-in check (AMOLED)
 - [ ] Worn for a day on a real watch
-- [ ] Labelled picture, screenshots, cover and banner follow Garmin's guidelines
+- [ ] Labelled picture, screenshots, cover and hero image follow Garmin's guidelines
 - [ ] Store text says what features depend on and where to get support
 - [ ] Beta has its own app id, in `beta-id.txt`
 - [ ] Version set, changelog written, package exported
