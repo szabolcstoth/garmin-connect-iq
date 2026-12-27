@@ -10,6 +10,9 @@ Garmin Connect IQ watch faces in Monkey C. Each one is a separate app with its o
   pitfalls; read it before changing that watch face.
 - `docs/WORKFLOW.md`: the steps from an idea to the store, and a checklist for a new
   watch face.
+- `tools/run_simulator.sh`: builds a watch face and runs it in the simulator.
+- `tools/run_tests.sh`: runs the unit tests on one watch per screen size, listed in
+  `test-watches.txt` of the watch face.
 - `tools/export_beta.sh`: exports the beta package of a watch face, with the app id
   from its `beta-id.txt`.
 
@@ -23,25 +26,19 @@ key. Keep the key outside the repository. Build output goes to the `bin/` folder
 the watch face, which git ignores.
 
 ```sh
-KEY=/path/to/developer_key.der
+export KEY=/path/to/developer_key.der
+
+# Build and run in the simulator. For another watch, add its id from manifest.xml.
+tools/run_simulator.sh watch-faces/aft-station
+
+# Unit tests, on one watch per screen size. Run them after every code change, with
+# the simulator open (`connectiq` starts it).
+tools/run_tests.sh watch-faces/aft-station
+
+# Store package for all watches: the beta with its own app id, and the public version.
+tools/export_beta.sh watch-faces/aft-station
 cd watch-faces/aft-station
-
-# Build. For another watch, use its id from manifest.xml.
-monkeyc -f monkey.jungle -d fr955 -o bin/fr955.prg -y "$KEY" -w -l 3
-
-# Run in the simulator, which must already be open (`connectiq` starts it).
-monkeydo bin/fr955.prg fr955
-
-# Unit tests, on one watch per screen size. Run them after every code change.
-for watch in fenix7s fr955 fenix7x fr57042mm fenix843mm fr965 fenix9pro51mm; do
-    echo "$watch"
-    monkeyc -f monkey.jungle -d $watch -o bin/test-$watch.prg -y "$KEY" -t &&
-        monkeydo bin/test-$watch.prg $watch -t | grep -E "FAIL|ERROR|PASSED"
-done
-
-# Store package for all watches: the public version, and the beta with its own app id.
 monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$KEY" -w -l 3
-KEY="$KEY" ../../tools/export_beta.sh .
 ```
 
 ## Shell scripts
@@ -74,6 +71,9 @@ Raise the version for each upload to the store, not for each commit:
    the normal package and leave it unchecked.
 3. Once the store has accepted the upload, tag the commit with the name of the
    watch face, such as `aft-station-v1.0.0`.
+   For a public version, that is after Garmin's review: put the date of the approval
+   in the changelog first. For the first one, also add the store link to the main
+   README and the README of the watch face.
 4. Create a GitHub release from the tag, titled like `Aft Station 1.0.0`, with the
    changelog notes. Mark `0.9.x` versions as pre-releases.
 
@@ -81,3 +81,6 @@ Raise the version for each upload to the store, not for each commit:
 
 - The simulator can stay in test mode after a test run. The next normal build then
   crashes once with "Symbol Not Found" and an empty stack; load it again.
+  `tools/run_simulator.sh` does this by itself.
+- The simulator can stop responding after it has been open for a day or more, and a
+  test run then hangs without output. Quit the simulator and start it again.

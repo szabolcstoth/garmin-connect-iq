@@ -16,37 +16,32 @@ You need the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) with
 its `bin` folder on your `PATH`, and a developer key. Keep the key outside the
 repository.
 
-Run the commands in the folder of the watch face:
+This builds a watch face and runs it in the simulator:
 
 ```sh
-cd watch-faces/aft-station
-monkeyc -f monkey.jungle -d fr955 -o bin/fr955.prg -y /path/to/developer_key.der
+export KEY=/path/to/developer_key.der
+tools/run_simulator.sh watch-faces/aft-station fr955
 ```
 
-For another watch, replace `fr955` with its id from `manifest.xml`. Then either:
+For another watch, replace `fr955` with its id from `manifest.xml`.
 
-- open the simulator with `connectiq` and run `monkeydo bin/fr955.prg fr955`, or
-- connect the watch by USB and copy the `.prg` file to its `GARMIN/Apps` folder.
-  Many newer watches do not show up as a drive on a Mac; use an MTP app such as
-  OpenMTP for those. A watch face copied this way has no settings in the phone
-  app, so use the ones on the watch.
+To install it on a watch, connect the watch by USB and copy the `.prg` file from the
+`bin` folder of the watch face to `GARMIN/Apps` on the watch. Many newer watches do
+not show up as a drive on a Mac; use an MTP app such as OpenMTP for those. A watch
+face copied this way has no settings in the phone app, so use the ones on the watch.
 
 ## Test
 
 The unit tests are in `source/Tests.mc` and run in the simulator, which must be
-open. Some check that the text fits, so run them on one watch for each screen
-size:
+open (`connectiq` starts it). Some check that the text fits, so this runs them on one
+watch for each screen size:
 
 ```sh
-KEY=/path/to/developer_key.der
-for watch in fenix7s fr955 fenix7x fr57042mm fenix843mm fr965 fenix9pro51mm; do
-    echo "$watch"
-    monkeyc -f monkey.jungle -d $watch -o bin/test-$watch.prg -y "$KEY" -t &&
-        monkeydo bin/test-$watch.prg $watch -t | grep -E "FAIL|ERROR|PASSED"
-done
+export KEY=/path/to/developer_key.der
+tools/run_tests.sh watch-faces/aft-station
 ```
 
-Every watch should end with `PASSED`.
+It should end with `All passed`.
 
 ## Contributing
 

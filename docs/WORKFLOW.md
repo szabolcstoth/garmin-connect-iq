@@ -156,6 +156,7 @@ Donation links have a cost: Garmin counts tips as payment, and then asks develop
 - [ ] Nothing copied from another watch face: code that both use, such as reading the
       heart rate, is in a shared folder
 - [ ] Settings work on the watch
+- [ ] One watch per screen size in `test-watches.txt`
 - [ ] Builds for all watches, tests pass on every screen size
 - [ ] Every screen size and the rare states looked at
 - [ ] Always-on screen passes the burn-in check (AMOLED)

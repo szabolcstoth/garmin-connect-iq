@@ -20,11 +20,14 @@ if [[ -z "${KEY:-}" ]]; then
   exit 1
 fi
 if (($# != 1)); then
-  echo "Give the folder of the watch face, like watch-faces/aft-station" >&2
+  echo "Usage: KEY=/path/to/developer_key.der" \
+    "tools/export_beta.sh watch-faces/<name>" >&2
   exit 1
 fi
 
-cd "$1"
+face_dir="$1"
+
+cd "${face_dir}"
 name="$(basename "${PWD}")"
 beta_id="$(cat beta-id.txt)"
 if [[ ! "${beta_id}" =~ ^[0-9a-f]{32}$ ]]; then

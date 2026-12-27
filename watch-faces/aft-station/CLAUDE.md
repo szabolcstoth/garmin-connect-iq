@@ -23,6 +23,8 @@ list is in `manifest.xml`.
   See "Font script" below.
 - `beta-id.txt`: the app id of the beta, used by `tools/export_beta.sh` at the top of
   the repository. The id in `manifest.xml` is for the public version only.
+- `test-watches.txt`: one watch per screen size, for `tools/run_tests.sh` at the top of
+  the repository.
 - `docs/DESIGN_REFERENCES.md`: palette and design background.
 
 ## Design rules
@@ -69,5 +71,4 @@ python3 tools/make_fonts.py
   weather was about a day old when checked, so the panel shows `--` there.
 - To add a watch, add its id to `manifest.xml`. A new screen size also needs an
   entry in `tools/make_fonts.py`, a resource folder with `fonts.xml`, and a watch
-  in the test loop in the main `CLAUDE.md` and `README.md`, since the tests check
-  that the text fits.
+  in `test-watches.txt`, since the tests check that the text fits.
