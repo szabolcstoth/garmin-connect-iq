@@ -21,6 +21,8 @@ list is in `manifest.xml`.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
   `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
   See "Font script" below.
+- `beta-id.txt`: the app id of the beta, used by `tools/export_beta.sh` at the top of
+  the repository. The id in `manifest.xml` is for the public version only.
 - `docs/DESIGN_REFERENCES.md`: palette and design background.
 
 ## Design rules

@@ -104,10 +104,15 @@ This part is a draft until the first beta has been through the store.
 5. **Prepare all texts and pictures before the upload.** We found no official way to
    upload from a script, so this step is done by hand, on
    [apps-developer.garmin.com](https://apps-developer.garmin.com).
-6. **Upload a beta,** open its store link on the phone, install it and test the
-   settings from there. A beta stays "pending", and only its developer can install it.
-7. **Tag the version and create the GitHub release,** then publish `1.0.0` when the
-   beta works.
+6. **Give the beta its own app id.** The store keeps a beta and the public version
+   apart, so a beta cannot be turned into the public version later. Put the id in
+   `beta-id.txt` and export with `tools/export_beta.sh`, which explains both.
+7. **Upload the beta** with "Beta App" checked, from the Garmin account that your
+   watch is paired with, because it is not visible to other accounts. Install it and
+   test the settings from the phone. A beta can be updated as often as you like.
+8. **Tag the version and create the GitHub release.**
+9. **Publish `1.0.0` when the beta works,** with the production app id and "Beta App"
+   unchecked.
 
 What other developers report on the Garmin forum, not yet tried here:
 
@@ -139,4 +144,5 @@ Donation links have a cost: Garmin counts tips as payment, and then asks develop
 - [ ] Worn for a day on a real watch
 - [ ] Labelled picture, screenshots, cover and banner follow Garmin's guidelines
 - [ ] Store text says what features depend on and where to get support
+- [ ] Beta has its own app id, in `beta-id.txt`
 - [ ] Version set, changelog written, package exported
