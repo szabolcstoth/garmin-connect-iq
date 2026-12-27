@@ -88,6 +88,9 @@ Aft Station. Build commands and release steps are in the main
 - **Explain how to change the settings** and what `--` means.
 - **Numbers in pictures go out of date,** such as the count of readings or watches.
   Update them with each version.
+- **Draw the pictures with a script,** and keep the script and its screenshots in the
+  repository, so a new version needs one command. Aft Station has
+  [make_store_pictures.py](../watch-faces/aft-station/tools/make_store_pictures.py).
 
 ## 6. Publishing
 

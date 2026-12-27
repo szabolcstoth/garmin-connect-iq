@@ -21,6 +21,8 @@ list is in `manifest.xml`.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
   `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
   See "Font script" below.
+- `tools/make_store_pictures.py`: draws the store cover, hero image, guide and icons
+  in `docs/`. See "Store pictures" below.
 - `beta-id.txt`: the app id of the beta, used by `tools/export_beta.sh` at the top of
   the repository. The id in `manifest.xml` is for the public version only.
 - `test-watches.txt`: one watch per screen size, for `tools/run_tests.sh` at the top of
@@ -52,6 +54,27 @@ ruff check tools
 ruff format tools
 python3 tools/make_fonts.py
 ```
+
+## Store pictures
+
+The counts of readings and watches in the hero image and the guide come from the
+code and the manifest. After changing either, draw the pictures again and look at
+them:
+
+```sh
+python3 tools/make_store_pictures.py
+```
+
+The watch face in them comes from two simulator screenshots in `tools/pictures/`.
+After a change to the look, take new ones, and new `docs/screenshot*.png` files too.
+These steps are still done by hand:
+
+1. Run the watch face on the fr965, like the current ones. For the guide, temporarily
+   use a fixed heart rate, such as 128, so that some zone cells are lit.
+2. Capture the simulator window and convert it from the colour profile of the
+   display to sRGB.
+3. Cut out the round screen with a transparent background: 906 x 906 px for
+   `tools/pictures/`, 454 x 454 px for `docs/`.
 
 ## Things to know
 
