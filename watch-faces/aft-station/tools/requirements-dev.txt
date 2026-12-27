@@ -1,0 +1,3 @@
+# For make_fonts.py. Another Pillow version may draw the letters slightly differently.
+pillow==13.0.0
+ruff==0.17.8

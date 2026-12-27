@@ -1,13 +1,16 @@
 """Convert Michroma and Roboto into the bitmap fonts (.fnt + .png) of Aft Station.
 
-Usage, from the watch face folder: python3 tools/make_fonts.py      (needs Pillow)
+Usage, from the watch face folder: python3 tools/make_fonts.py
+Needs the packages in tools/requirements-dev.txt.
 Run again after changing a font below, or to add a screen size.
 
 Michroma stands in for Microgramma Bold Extended, the lettering of the film
 consoles, which has no free version. Michroma has no bold, so it is thickened
 here. Both fonts are under the SIL Open Font License, see tools/fonts.
 """
+
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
 FACE = Path(__file__).resolve().parent.parent
@@ -18,13 +21,35 @@ DIGITS = "0123456789"
 # cap: height of a capital on a 260 px screen, stretch: horizontal scale,
 # embolden: added stroke on each side as a part of the capital height.
 FONTS = {
-    "console_time": dict(ttf="Michroma.ttf", cap=36, embolden=0.045, chars=DIGITS + ":"),
-    "console_date": dict(ttf="Roboto.ttf", weight=600, cap=10, stretch=1.15, chars=" " + DIGITS + CAPS),
-    "console_value": dict(ttf="Roboto.ttf", weight=700, cap=15, chars="%-.°" + DIGITS),
-    "console_label": dict(ttf="Roboto.ttf", weight=700, cap=8, chars=" " + CAPS),
+    "console_time": {
+        "ttf": "Michroma.ttf",
+        "cap": 36,
+        "embolden": 0.045,
+        "chars": DIGITS + ":",
+    },
+    "console_date": {
+        "ttf": "Roboto.ttf",
+        "weight": 600,
+        "cap": 10,
+        "stretch": 1.15,
+        "chars": " " + DIGITS + CAPS,
+    },
+    "console_value": {
+        "ttf": "Roboto.ttf",
+        "weight": 700,
+        "cap": 15,
+        "chars": "%-.°" + DIGITS,
+    },
+    "console_label": {
+        "ttf": "Roboto.ttf",
+        "weight": 700,
+        "cap": 8,
+        "chars": " " + CAPS,
+    },
 }
 SCREENS = {"resources": 260} | {
-    f"resources-round-{size}x{size}": size for size in (240, 280, 390, 416, 454, 466)}
+    f"resources-round-{size}x{size}": size for size in (240, 280, 390, 416, 454, 466)
+}
 # Rounding to whole pixels makes these too wide for the tightest panels.
 CAPS_OVERRIDE = {("console_value", 466): 26}
 SHEET_WIDTH = 512
@@ -54,14 +79,32 @@ def convert(name, out, cap, ttf, chars, weight=None, stretch=1.0, embolden=0.0):
     for char in chars:
         advance = font.getlength(char) + spacing
         width = round(advance * stretch / OVERSAMPLE) + 2 * MARGIN
-        large = Image.new("L", (round(width * OVERSAMPLE / stretch), (cap + 2 * MARGIN) * OVERSAMPLE))
+        large = Image.new(
+            "L", (round(width * OVERSAMPLE / stretch), (cap + 2 * MARGIN) * OVERSAMPLE)
+        )
         ImageDraw.Draw(large).text(
-            (MARGIN * OVERSAMPLE / stretch + spacing / 2, (MARGIN + cap) * OVERSAMPLE - stroke),
-            char, font=font, fill=255, anchor="ls", stroke_width=stroke, stroke_fill=255)
+            (
+                MARGIN * OVERSAMPLE / stretch + spacing / 2,
+                (MARGIN + cap) * OVERSAMPLE - stroke,
+            ),
+            char,
+            font=font,
+            fill=255,
+            anchor="ls",
+            stroke_width=stroke,
+            stroke_fill=255,
+        )
         glyph = large.resize((width, cap + 2 * MARGIN), Image.BOX)
         box = glyph.getbbox() or (MARGIN, MARGIN, MARGIN + 1, MARGIN + 1)
-        glyphs.append((char, glyph.crop(box), box[0] - MARGIN, box[1] - MARGIN,
-                       round(advance * stretch / OVERSAMPLE)))
+        glyphs.append(
+            (
+                char,
+                glyph.crop(box),
+                box[0] - MARGIN,
+                box[1] - MARGIN,
+                round(advance * stretch / OVERSAMPLE),
+            )
+        )
 
     # Line height is the capital height plus 1 px each side for overshoot,
     # so TEXT_JUSTIFY_VCENTER centres on the visible glyphs.
@@ -75,10 +118,14 @@ def convert(name, out, cap, ttf, chars, weight=None, stretch=1.0, embolden=0.0):
         row = max(row, glyph.height)
     sheet = Image.new("L", (SHEET_WIDTH, y + row))
     lines = [
-        f'info face="{name}" size=-{round(size / OVERSAMPLE)} bold=0 italic=0 charset="" unicode=1 '
-        "stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0",
-        f"common lineHeight={cap + 2} base={cap + 1} scaleW={SHEET_WIDTH} scaleH={sheet.height} "
-        "pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0",
+        (
+            f'info face="{name}" size=-{round(size / OVERSAMPLE)} bold=0 italic=0 charset="" unicode=1 '
+            "stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0"
+        ),
+        (
+            f"common lineHeight={cap + 2} base={cap + 1} scaleW={SHEET_WIDTH} scaleH={sheet.height} "
+            "pages=1 packed=0 alphaChnl=1 redChnl=0 greenChnl=0 blueChnl=0"
+        ),
         f'page id=0 file="{name}.png"',
         f"chars count={len(placed)}",
     ]
@@ -86,7 +133,8 @@ def convert(name, out, cap, ttf, chars, weight=None, stretch=1.0, embolden=0.0):
         sheet.paste(glyph, (gx, gy))
         lines.append(
             f"char id={ord(char)} x={gx} y={gy} width={glyph.width} height={glyph.height} "
-            f"xoffset={left} yoffset={top + 1} xadvance={advance} page=0 chnl=15")
+            f"xoffset={left} yoffset={top + 1} xadvance={advance} page=0 chnl=15"
+        )
     out.mkdir(parents=True, exist_ok=True)
     sheet.save(out / f"{name}.png")
     (out / f"{name}.fnt").write_text("\n".join(lines) + "\n")

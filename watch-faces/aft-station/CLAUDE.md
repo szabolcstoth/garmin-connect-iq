@@ -20,6 +20,7 @@ list is in `manifest.xml`.
   the watch needs a larger one.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
   `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
+  See "Font script" below.
 - `docs/DESIGN_REFERENCES.md`: palette and design background.
 
 ## Design rules
@@ -35,6 +36,18 @@ list is in `manifest.xml`.
   navy.
 - Keep film and series names, logos and ship shapes out of the app name, icon,
   store text and screenshots.
+
+## Font script
+
+Run these from this folder. After changing the script, check and format it, then
+generate the fonts again and look at what changed with `git status`.
+
+```sh
+python3 -m pip install -r tools/requirements-dev.txt
+ruff check tools
+ruff format tools
+python3 tools/make_fonts.py
+```
 
 ## Things to know
 
