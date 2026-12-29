@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (not released yet)
+
+- Support for the Venu 3 and Venu 3S.
+
 ## 1.0.0 (2026-12-28)
 
 First public version. The watch face is the same as in the 0.9.0 beta.

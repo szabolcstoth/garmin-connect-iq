@@ -42,6 +42,7 @@ green readings in blue frames on black.
 | quatix | 7, 7X Solar | MIP |
 | quatix | 8, 8 Pro | AMOLED |
 | Enduro | 2 | MIP |
+| Venu | 3, 3S | AMOLED |
 
 `manifest.xml` has the exact list. It has no separate entries for the tactix,
 quatix and Enduro watches, because Garmin gives them the ids of fēnix models.
