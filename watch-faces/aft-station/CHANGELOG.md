@@ -2,7 +2,9 @@
 
 ## 1.1.0 (not released yet)
 
-- Support for the Venu 3 and Venu 3S.
+- Support for 11 more watch models: Venu 3 and 3S, Forerunner 165, 255 and 265, epix
+  (Gen 2) and epix Pro, with the tactix, quatix and D2 versions of the epix. The
+  smaller Forerunner 255S and 265S are not supported yet.
 
 ## 1.0.0 (2026-12-28)
 

@@ -1,7 +1,7 @@
 # Aft Station
 
 A Garmin Connect IQ watch face in Monkey C, styled like a blue and green
-control console. Supports round Forerunner, fēnix and Venu watches with MIP screens
+control console. Supports round Forerunner, fēnix, epix and Venu watches with MIP screens
 (240, 260 and 280 px) and AMOLED screens (390, 416, 454 and 466 px). The full
 list is in `manifest.xml`.
 
@@ -17,8 +17,9 @@ list is in `manifest.xml`.
 - `source/Tests.mc`: unit tests.
 - `resources/`: strings, settings, icon and 260 px fonts. The
   `resources-round-<size>x<size>/` folders override the fonts, and the icon where
-  the watch needs a larger one. `resources-venu3/` and `resources-venu3s/` only have
-  an icon, because these watches need a larger one than others with the same screen.
+  the watch needs a larger one. The folders named after a watch,
+  such as `resources-venu3/`, only have an icon, because these watches need another
+  size than others with the same screen.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
   `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
   See "Font script" below.
@@ -81,9 +82,9 @@ These steps are still done by hand:
 
 - The AMOLED always-on screen is drawn separately in `drawAlwaysOn`. It must stay
   under 10% luminance and shifts every minute. After changing it, run the
-  simulator's File > View Screen Heat Map in low power mode. It peaked at about
-  2% on the fr965, fr970 and venu3s. The result depends on the screen size, not the
-  model, and the other AMOLED sizes measured the same in screenshots.
+  simulator's File > View Screen Heat Map in low power mode. It peaked at
+  2.06 to 2.11% across all four AMOLED sizes. The result depends on the screen size,
+  not the model.
 - The move strikes reduce Garmin's five move bar levels to three cells: levels 1,
   2-3 and 4-5. The row is hidden at level 0. The simulator reported level 5, so all
   three strikes are lit there, and it has no setting to change that. To see the

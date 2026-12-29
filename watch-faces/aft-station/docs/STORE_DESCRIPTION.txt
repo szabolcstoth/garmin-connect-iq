@@ -15,11 +15,12 @@ How to change the panels
 Temperature shows "--"? The last weather update is more than three hours old, or there is none yet. Sync the watch with your phone.
 
 Supported watches
-• Forerunner 70, 170, 170 Music, 570, 955, 965 and 970
+• Forerunner 70, 165, 170, 255, 265, 570, 955, 965 and 970, including the Music versions (not the smaller 255S and 265S)
 • fēnix 7, 7S and 7X, including the Pro versions
 • fēnix 8, 8 Solar, 8 Pro and fēnix E
 • fēnix 9, 9 Pro and 9 Pro Solar
-• tactix 7 and 8, quatix 7 and 8, and Enduro 2
+• epix (Gen 2) and epix Pro
+• tactix 7 and 8, quatix 7 and 8, Enduro 2 and D2 Mach 1 Pro
 • Venu 3 and 3S
 
 Privacy: the watch face reads your activity data, sensor history, heart rate zones and local weather only to show them on the watch. It does not store or send anything.

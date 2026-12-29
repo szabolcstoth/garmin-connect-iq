@@ -30,22 +30,25 @@ green readings in blue frames on black.
 
 | Series | Models | Screen |
 |---|---|---|
-| Forerunner | 955 | MIP |
-| Forerunner | 70, 170, 170 Music, 570, 965, 970 | AMOLED |
+| Forerunner | 255, 255 Music, 955 | MIP |
+| Forerunner | 70, 165, 165 Music, 170, 170 Music, 265, 570, 965, 970 | AMOLED |
 | fēnix 7 | 7, 7S, 7X and their Pro versions | MIP |
 | fēnix 8 | Solar 47 and 51 mm | MIP |
 | fēnix 8 | 8, 8 Pro, E | AMOLED |
 | fēnix 9 | Pro Solar 47 and 51 mm | MIP |
 | fēnix 9 | 9, 9 Pro | AMOLED |
+| epix | Gen 2, and Pro 42, 47 and 51 mm | AMOLED |
 | tactix | 7, 8 Solar 51 mm | MIP |
-| tactix | 8 | AMOLED |
+| tactix | 7 AMOLED Edition, 8 | AMOLED |
 | quatix | 7, 7X Solar | MIP |
-| quatix | 8, 8 Pro | AMOLED |
+| quatix | 7 Sapphire, 7 Pro, 8, 8 Pro | AMOLED |
 | Enduro | 2 | MIP |
+| D2 | Mach 1 Pro | AMOLED |
 | Venu | 3, 3S | AMOLED |
 
 `manifest.xml` has the exact list. It has no separate entries for the tactix,
-quatix and Enduro watches, because Garmin gives them the ids of fēnix models.
+quatix, Enduro and D2 watches, because Garmin gives them the ids of fēnix and epix
+models.
 
 The watch face has been worn on a Forerunner 955. The other screen sizes were
 checked in the simulator, on one or more watches each.
