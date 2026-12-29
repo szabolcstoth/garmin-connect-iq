@@ -5,7 +5,7 @@ one is a separate app in its own folder.
 
 | | Watch face | Description |
 |---|---|---|
-| <img src="watch-faces/aft-station/docs/screenshot.png" width="120" alt="Aft Station: green time and date in blue frames, with a segmented ring around the edge"> | [Aft Station](watch-faces/aft-station/README.md) | A digital watch face styled like a glowing control console |
+| <img src="watch-faces/aft-station/docs/screenshot.png" width="120" alt="Aft Station: green time and date in blue frames, with a segmented ring around the edge"> | [Aft Station](watch-faces/aft-station/README.md) | A digital watch face styled like a glowing control console. [Get it in the Connect IQ Store](https://apps.garmin.com/en-US/apps/2adec477-abf2-4bd0-9c0a-c1ed97920518) |
 
 [How a watch face is made](docs/WORKFLOW.md) describes the steps from an idea to the
 store, with a checklist for a new one.

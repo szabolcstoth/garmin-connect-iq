@@ -3,6 +3,8 @@
 A digital watch face for Garmin watches, styled like a glowing control console:
 green readings in blue frames on black.
 
+[Get it in the Connect IQ Store](https://apps.garmin.com/en-US/apps/2adec477-abf2-4bd0-9c0a-c1ed97920518)
+
 <img src="docs/store-guide.png" width="800" alt="The watch face with its parts labelled: date, time, step goal, heart rate zone, battery, three panels and move reminder">
 
 | Normal | Other panels | Move reminder | Always-on (AMOLED) |

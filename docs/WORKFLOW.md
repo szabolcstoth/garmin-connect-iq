@@ -94,7 +94,7 @@ Aft Station. Build commands and release steps are in the main
 
 ## 6. Publishing
 
-Tried with Aft Station, up to the review of the public version.
+Tried with Aft Station, up to the approval of the public version.
 
 1. **Back up the developer key** outside the repository. Every update has to be
    signed with the same key.
@@ -133,7 +133,7 @@ Tried with Aft Station, up to the review of the public version.
 9. **Publish `1.0.0` when the beta works,** as a new app with the production app id
    and "Beta App" unchecked, not as a new version of the beta. The page is visible only
    to you until Garmin approves it, which can take up to 3 days according to the
-   store.
+   store. For Aft Station it took one day.
 
 What other developers report on the Garmin forum, not yet tried here:
 
