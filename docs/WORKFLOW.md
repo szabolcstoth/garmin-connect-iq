@@ -134,6 +134,11 @@ Tried with Aft Station, up to the approval of the public version.
    and "Beta App" unchecked, not as a new version of the beta. The page is visible only
    to you until Garmin approves it, which can take up to 3 days according to the
    store. For Aft Station it took one day.
+10. **Upload an update** from the page of the existing app, not as a new app. The form
+    has no "Beta App" checkbox. It keeps the old texts and pictures, so replace the
+    description, "What's New" and any picture that changed. The new texts were public
+    right after the upload, while the store still offered the old version and its list
+    of watches.
 
 What other developers report on the Garmin forum, not yet tried here:
 

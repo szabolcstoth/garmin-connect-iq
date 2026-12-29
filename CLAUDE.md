@@ -69,11 +69,13 @@ Raise the version for each upload to the store, not for each commit:
 2. Export the package, and type the same version in the store's upload form. For a
    beta, upload the beta package and check "Beta App". For a public version, upload
    the normal package and leave it unchecked.
+   Commit the new version as `Prepare Aft Station 1.0.0`.
 3. Once the store has accepted the upload, tag the commit with the name of the
    watch face, such as `aft-station-v1.0.0`.
    For a public version, that is after Garmin's review: put the date of the approval
    in the changelog first. For the first one, also add the store link to the main
-   README and the README of the watch face.
+   README and the README of the watch face. Commit this as
+   `Release Aft Station 1.0.0`, and tag that commit.
 4. Create a GitHub release from the tag, titled like `Aft Station 1.0.0`, with the
    changelog notes. Mark `0.9.x` versions as pre-releases.
 
