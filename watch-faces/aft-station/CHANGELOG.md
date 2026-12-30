@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Each panel can be turned off, on the watch or in the phone settings. The
+  remaining panels are centred. Without panels, the time moves to the middle of
+  the screen.
 - The always-on screen moves in a small, slow circle instead of jumping back every
   five minutes.
 - The always-on date is green like the time, which is easier to read.

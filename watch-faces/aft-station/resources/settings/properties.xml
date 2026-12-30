@@ -1,4 +1,4 @@
-<!-- Values are the Readings.FIELD_* constants. -->
+<!-- Values are the Readings.FIELD_* constants, or PANEL_OFF. -->
 <properties>
     <property id="LeftPanel" type="number">0</property>
     <property id="MiddlePanel" type="number">1</property>

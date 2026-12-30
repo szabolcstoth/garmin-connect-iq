@@ -9,6 +9,7 @@
             <listEntry value="5">@Strings.Floors</listEntry>
             <listEntry value="6">@Strings.BodyBattery</listEntry>
             <listEntry value="7">@Strings.Temperature</listEntry>
+            <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.MiddlePanel" title="@Strings.MiddlePanel">
@@ -21,6 +22,7 @@
             <listEntry value="5">@Strings.Floors</listEntry>
             <listEntry value="6">@Strings.BodyBattery</listEntry>
             <listEntry value="7">@Strings.Temperature</listEntry>
+            <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.RightPanel" title="@Strings.RightPanel">
@@ -33,6 +35,7 @@
             <listEntry value="5">@Strings.Floors</listEntry>
             <listEntry value="6">@Strings.BodyBattery</listEntry>
             <listEntry value="7">@Strings.Temperature</listEntry>
+            <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
 </settings>

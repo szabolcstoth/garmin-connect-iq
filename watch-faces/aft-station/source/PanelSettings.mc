@@ -24,7 +24,8 @@ module PanelSettings {
     function panelField(property as String) as Number {
         try {
             var field = Application.Properties.getValue(property);
-            if (field instanceof Number && field >= 0 && field < FIELD_NAMES.size()) {
+            if (field instanceof Number && (field == Readings.PANEL_OFF
+                    || (field >= 0 && field < FIELD_NAMES.size()))) {
                 return field;
             }
         } catch (e) {
@@ -33,8 +34,22 @@ module PanelSettings {
         return fallback == null ? Readings.FIELD_HEART_RATE : fallback;
     }
 
+    // The readings to show from left to right, without the panels that are off.
+    function shownFields() as Array<Number> {
+        var panels = ["LeftPanel", "MiddlePanel", "RightPanel"] as Array<String>;
+        var fields = [] as Array<Number>;
+        for (var i = 0; i < panels.size(); i++) {
+            var field = panelField(panels[i]);
+            if (field != Readings.PANEL_OFF) {
+                fields.add(field);
+            }
+        }
+        return fields;
+    }
+
     function fieldName(field as Number) as String {
-        return WatchUi.loadResource(FIELD_NAMES[field]) as String;
+        var name = field == Readings.PANEL_OFF ? Rez.Strings.Off : FIELD_NAMES[field];
+        return WatchUi.loadResource(name) as String;
     }
 
     function panelItem(name as ResourceId, property as String) as MenuItem {
@@ -55,7 +70,12 @@ module PanelSettings {
         for (var field = 0; field < FIELD_NAMES.size(); field++) {
             menu.addItem(new WatchUi.MenuItem(fieldName(field), null, field, null));
         }
-        menu.setFocus(panelField(panel.getId() as String));
+        var off = Readings.PANEL_OFF;
+        menu.addItem(new WatchUi.MenuItem(fieldName(off), null, off, null));
+
+        // "Off" comes after all the readings.
+        var chosen = panelField(panel.getId() as String);
+        menu.setFocus(chosen == off ? FIELD_NAMES.size() : chosen);
         return menu;
     }
 }

@@ -92,7 +92,7 @@ These steps are still done by hand:
   other states, temporarily pass a fixed number to `drawStrikes`.
 - The values in `resources/settings/settings.xml` and the order of
   `FIELD_NAMES` in `PanelSettings.mc` must match the `FIELD_*` constants in
-  `Readings.mc`.
+  `Readings.mc`. `PANEL_OFF` is 100 so that new readings can continue the numbers.
 - The temperature panel hides weather older than three hours. The simulator's
   weather was about a day old when checked, so the panel shows `--` there.
 - To add a watch, add its id to `manifest.xml`. A new screen size also needs an

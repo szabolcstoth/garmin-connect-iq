@@ -125,6 +125,33 @@ function badSettingsFallBack(logger as Logger) as Boolean {
 }
 
 (:test)
+function panelsCanBeOff(logger as Logger) as Boolean {
+    var panels = ["LeftPanel", "MiddlePanel", "RightPanel"] as Array<String>;
+    var saved = [] as Array<Number>;
+    for (var i = 0; i < 3; i++) {
+        saved.add(PanelSettings.panelField(panels[i]));
+        Application.Properties.setValue(panels[i], Readings.FIELD_STEPS + i);
+    }
+    var three = PanelSettings.shownFields();
+    Application.Properties.setValue("MiddlePanel", Readings.PANEL_OFF);
+    var two = PanelSettings.shownFields();
+    Application.Properties.setValue("LeftPanel", Readings.PANEL_OFF);
+    Application.Properties.setValue("RightPanel", Readings.PANEL_OFF);
+    var none = PanelSettings.shownFields();
+    for (var i = 0; i < 3; i++) {
+        Application.Properties.setValue(panels[i], saved[i]);
+    }
+    Test.assertEqual(three.size(), 3);
+    Test.assertEqual(two.size(), 2);
+    Test.assertEqual(two[0], Readings.FIELD_STEPS);
+    Test.assertEqual(two[1], Readings.FIELD_CALORIES);
+    Test.assertEqual(none.size(), 0);
+    Test.assertEqual(PanelLayout.widths(none, 172).size(), 0);
+    Test.assertEqual(PanelSettings.fieldName(Readings.PANEL_OFF), "Off");
+    return true;
+}
+
+(:test)
 function panelsFillTheRow(logger as Logger) as Boolean {
     for (var a = 0; a <= 7; a++) {
         for (var b = 0; b <= 7; b++) {
@@ -149,6 +176,13 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100", "104°"] as Array<String>;
     var ok = true;
     for (var a = 0; a <= 7; a++) {
+        // One panel. Two panels give each the same width as one.
+        var alone = (PanelLayout.widths([a] as Array<Number>, 172)[0] - 3) * scale;
+        if (dc.getTextWidthInPixels(widest[a], valueFont) > alone
+                || dc.getTextWidthInPixels(Readings.label(a), labelFont) > alone) {
+            logger.error(a + " alone: in " + alone);
+            ok = false;
+        }
         for (var b = 0; b <= 7; b++) {
             for (var c = 0; c <= 7; c++) {
                 if (a == b || b == c || a == c) { continue; }

@@ -16,10 +16,11 @@ green readings in blue frames on black.
 - Time and date, in 24-hour format or 12-hour with AM and PM, to match the watch.
 - A ring with step goal progress on the left and battery on the right.
 - Three configurable panels. Each can show heart rate, steps, battery, calories,
-  distance, floors climbed, Body Battery or the local temperature. Change them
-  in the watch face settings, on the watch or in the Connect IQ phone app. The
-  temperature comes from the phone and shows `--` when it is more than three
-  hours old.
+  distance, floors climbed, Body Battery or the local temperature, or be
+  turned off. Change them in the watch face settings, on the watch or in the
+  Connect IQ phone app. The temperature comes from the phone and shows `--` when
+  it is more than three hours old. With all three panels off, the time moves to
+  the middle of the screen.
 - A heart rate zone bar with five cells.
 - Move reminder: up to three red strikes after sitting still too long. The row
   is hidden the rest of the time.

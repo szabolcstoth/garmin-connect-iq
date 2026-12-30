@@ -21,6 +21,9 @@ module Readings {
     const FIELD_BODY_BATTERY = 6;
     const FIELD_TEMPERATURE = 7;
 
+    // Hides the panel. Not next in line, so that readings can still be added.
+    const PANEL_OFF = 100;
+
     const NO_VALUE = "--";
     const LOW_BATTERY = 20;
     const WEATHER_MAX_AGE = 3 * 3600; // seconds

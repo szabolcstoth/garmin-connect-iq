@@ -2,9 +2,20 @@ import Toybox.Lang;
 
 module PanelLayout {
 
-    // Gives each panel the room its longest reading needs and shares what is
-    // left of `total` equally, so a five-digit step count fits in any panel.
+    // Room around the text when there are only one or two panels.
+    const PADDING = 12;
+
+    // Gives each panel the room its longest reading needs. Three panels share
+    // what is left of `total` equally, so a five-digit step count fits in any
+    // of them. Fewer panels stay about that size instead of filling the row.
     function widths(fields as Array<Number>, total as Number) as Array<Number> {
+        if (fields.size() < 3) {
+            var few = [] as Array<Number>;
+            for (var i = 0; i < fields.size(); i++) {
+                few.add(textWidth(fields[i]) + PADDING);
+            }
+            return few;
+        }
         var spare = total;
         for (var i = 0; i < fields.size(); i++) {
             spare -= textWidth(fields[i]);

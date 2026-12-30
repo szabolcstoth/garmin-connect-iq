@@ -25,9 +25,16 @@ class AftStationView extends WatchUi.WatchFace {
 
     private const DESIGN_SIZE = 260.0;
     private const RING_SEGMENTS = 16;
-    private const PANELS_LEFT = 40;
     private const PANELS_WIDTH = 172;
     private const PANEL_GAP = 4;
+
+    // Without panels, the time moves down to the middle of the screen with the
+    // date, and the zone bar and strikes move up to follow it.
+    // 20 brings the time from 110 to 130, half of the design size. 35 keeps the
+    // zone bar 8 below the frame above it, as it is below the panels.
+    private const NO_PANELS_DOWN = 20;
+    private const NO_PANELS_UP = 35;
+
     private const CENTERED = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
     private const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as Array<String>;
@@ -68,8 +75,12 @@ class AftStationView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
+        var fields = PanelSettings.shownFields();
+        var down = fields.size() == 0 ? NO_PANELS_DOWN : 0;
+        var up = fields.size() == 0 ? NO_PANELS_UP : 0;
+
         if (_asleep && System.getDeviceSettings().requiresBurnInProtection) {
-            drawAlwaysOn(dc);
+            drawAlwaysOn(dc, down);
             return;
         }
 
@@ -80,25 +91,27 @@ class AftStationView extends WatchUi.WatchFace {
         drawRing(dc, Readings.stepSegments(info.steps, info.stepGoal, RING_SEGMENTS),
             Readings.batterySegments(battery, RING_SEGMENTS), lowBattery ? RED : SKY);
 
-        drawFrame(dc, 69, 36, 122, 28, 14, BLUE);
-        drawText(dc, 130, 50, _dateFont, dateText(), BRIGHT);
-        drawFrame(dc, 27, 71, 206, 78, 20, BLUE);
-        drawText(dc, 130, 110, _timeFont, timeText(), BRIGHT);
+        drawFrame(dc, 69, 36 + down, 122, 28, 14, BLUE);
+        drawText(dc, 130, 50 + down, _dateFont, dateText(), BRIGHT);
+        drawFrame(dc, 27, 71 + down, 206, 78, 20, BLUE);
+        drawText(dc, 130, 110 + down, _timeFont, timeText(), BRIGHT);
         if (!System.getDeviceSettings().is24Hour) {
-            drawText(dc, 130, 138, _labelFont, Readings.halfOfDay(System.getClockTime().hour), CYAN);
+            drawText(dc, 130, 138 + down, _labelFont,
+                Readings.halfOfDay(System.getClockTime().hour), CYAN);
         }
 
-        drawPanels(dc, lowBattery);
-        drawZones(dc, Readings.currentZone());
-        drawStrikes(dc, Readings.moveStrikes(info.moveBarLevel));
+        drawPanels(dc, fields, lowBattery);
+        drawZones(dc, 212 - up, Readings.currentZone());
+        drawStrikes(dc, 226 - up, Readings.moveStrikes(info.moveBarLevel));
     }
 
     // AMOLED watches may light only a few pixels while asleep, and not the
-    // same ones for long, so this moves a little every minute.
-    private function drawAlwaysOn(dc as Dc) as Void {
+    // same ones for long, so this moves a little every minute. `down` keeps the
+    // time where it is on the normal screen.
+    private function drawAlwaysOn(dc as Dc, down as Number) as Void {
         var offset = AlwaysOn.offset(Time.now().value() / 60);
         var x = 130 + offset[0] / _scale;
-        var y = offset[1] / _scale;
+        var y = down + offset[1] / _scale;
         drawText(dc, x, 110 + y, _timeFont, timeText(), GREEN);
         drawText(dc, x, 155 + y, _dateFont, dateText(), GREEN);
     }
@@ -121,14 +134,14 @@ class AftStationView extends WatchUi.WatchFace {
             (450 - angle) % 360, (442 - angle) % 360);
     }
 
-    private function drawPanels(dc as Dc, lowBattery as Boolean) as Void {
-        var fields = [
-            PanelSettings.panelField("LeftPanel"),
-            PanelSettings.panelField("MiddlePanel"),
-            PanelSettings.panelField("RightPanel")
-        ] as Array<Number>;
+    private function drawPanels(dc as Dc, fields as Array<Number>,
+            lowBattery as Boolean) as Void {
         var widths = PanelLayout.widths(fields, PANELS_WIDTH);
-        var left = PANELS_LEFT;
+        var rowWidth = PANEL_GAP * (fields.size() - 1);
+        for (var i = 0; i < widths.size(); i++) {
+            rowWidth += widths[i];
+        }
+        var left = 130 - rowWidth / 2.0;
 
         for (var i = 0; i < fields.size(); i++) {
             var field = fields[i];
@@ -146,27 +159,27 @@ class AftStationView extends WatchUi.WatchFace {
         }
     }
 
-    private function drawZones(dc as Dc, zone as Number) as Void {
+    private function drawZones(dc as Dc, y as Number, zone as Number) as Void {
         for (var i = 0; i < 5; i++) {
             var lit = i < zone;
             var color = lit ? (i % 2 == 0 ? DEEP_BLUE : GREEN) : NAVY;
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-            dc.fillRoundedRectangle(px(74 + i * 23), px(212), px(20), px(9), px(3));
+            dc.fillRoundedRectangle(px(74 + i * 23), px(y), px(20), px(9), px(3));
         }
     }
 
     // The row stays empty until the watch asks the wearer to move.
-    private function drawStrikes(dc as Dc, strikes as Number) as Void {
+    private function drawStrikes(dc as Dc, y as Number, strikes as Number) as Void {
         if (strikes == 0) {
             return;
         }
         for (var i = 0; i < 3; i++) {
             dc.setColor(i < strikes ? DEEP_RED : NAVY, Graphics.COLOR_TRANSPARENT);
-            dc.fillRoundedRectangle(px(84 + i * 32), px(226), px(28), px(7), px(3));
+            dc.fillRoundedRectangle(px(84 + i * 32), px(y), px(28), px(7), px(3));
         }
     }
 
-    private function drawFrame(dc as Dc, x as Number, y as Number, width as Number,
+    private function drawFrame(dc as Dc, x as Numeric, y as Number, width as Number,
             height as Number, radius as Number, color as Number) as Void {
         dc.setPenWidth(px(3));
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);

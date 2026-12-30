@@ -2,14 +2,14 @@ Aft Station is a digital watch face styled like a glowing control console: green
 
 • Large time and date, in 24-hour format or 12-hour with AM and PM, to match your watch
 • Step goal progress on the left of the ring, battery on the right
-• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery or local temperature
+• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery or local temperature. Each one can also be turned off
 • Heart rate zone bar with five cells
 • Move reminder: up to three red strikes when you have been still too long, hidden the rest of the time
 • Battery display turns red at 20% or below
 • Dim always-on screen for AMOLED watches
 
 How to change the panels
-• On the watch: hold UP (button B on the Venu 3), choose Watch Face, select Aft Station, then Customize or the edit icon. Pick a panel, then what it should show.
+• On the watch: hold UP (button B on the Venu 3), choose Watch Face, select Aft Station, then Customize or the edit icon. Pick a panel, then what it should show, or Off to hide it.
 • On the phone: open Aft Station in the Connect IQ app, tap Settings, choose the readings and save. The watch must be connected to the phone.
 
 Temperature shows "--"? The last weather update is more than three hours old, or there is none yet. Sync the watch with your phone.
