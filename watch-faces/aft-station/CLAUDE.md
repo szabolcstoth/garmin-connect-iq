@@ -1,9 +1,9 @@
 # Aft Station
 
 A Garmin Connect IQ watch face in Monkey C, styled like a blue and green
-control console. Supports round Forerunner, fēnix, epix and Venu watches with MIP screens
-(240, 260 and 280 px) and AMOLED screens (390, 416, 454 and 466 px). The full
-list is in `manifest.xml`.
+control console. Supports round Forerunner, fēnix, epix, Venu, vívoactive, Instinct
+and Enduro watches with MIP screens (240, 260 and 280 px) and AMOLED screens (390, 416,
+454 and 466 px). The full list is in `manifest.xml`.
 
 ## Layout
 
@@ -21,8 +21,10 @@ list is in `manifest.xml`.
   the watch needs a larger one. The folders named after a watch,
   such as `resources-venu3/`, only have an icon, because these watches need another
   size than others with the same screen.
-- `resources-no-recovery-time/`: the phone settings for watches without recovery
-  time. `monkey.jungle` says which. Change it together with `resources/settings/`.
+- `resources-no-.../`: the phone settings for watches that lack a reading.
+  `monkey.jungle` says which watch uses which.
+- `tools/make_settings.py`: generates the phone settings, in `resources/` and in the
+  folders above. Do not edit the `settings.xml` files by hand.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
   `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
   See "Font script" below.
@@ -30,8 +32,8 @@ list is in `manifest.xml`.
   in `docs/`. See "Store pictures" below.
 - `beta-id.txt`: the app id of the beta, used by `tools/export_beta.sh` at the top of
   the repository. The id in `manifest.xml` is for the public version only.
-- `test-watches.txt`: one watch per screen size, for `tools/run_tests.sh` at the top of
-  the repository.
+- `test-watches.txt`: one watch per screen size, and one for each reading that some
+  watches lack, for `tools/run_tests.sh` at the top of the repository.
 - `docs/DESIGN_REFERENCES.md`: palette and design background.
 
 ## Design rules
@@ -92,11 +94,18 @@ These steps are still done by hand:
   2-3 and 4-5. The row is hidden at level 0. The simulator reported level 5, so all
   three strikes are lit there, and it has no setting to change that. To see the
   other states, temporarily pass a fixed number to `drawStrikes`.
-- The values in `resources/settings/settings.xml` and the order of
+- The values in `tools/make_settings.py` and the order of
   `FIELD_NAMES` in `PanelSettings.mc` must match the `FIELD_*` constants in
   `Readings.mc`. `PANEL_OFF` is 100 so that new readings can continue the numbers.
 - The temperature and rain chance panels hide weather older than three hours. The
   simulator's weather can be older than that, and the panels then show `--`.
-- To add a watch, add its id to `manifest.xml`. A new screen size also needs an
-  entry in `tools/make_fonts.py`, a resource folder with `fonts.xml`, and a watch
-  in `test-watches.txt`, since the tests check that the text fits.
+- Not every watch has every reading, and asking for a missing one crashes with
+  "Symbol Not Found". The compiler does not warn about it, and the lists in Garmin's
+  documentation are not always right. `everyReadingHasText` and
+  `onlyAvailableReadingsAreOffered` find it, so run the tests on each new watch.
+- To add a watch, add its id to `manifest.xml`. If it lacks a reading, add it to
+  `Readings.isAvailable` and `monkey.jungle`. If its launcher icon has another size
+  than the one for its screen, add a folder such as `resources-venu3/`. A new
+  screen size also needs an entry in `tools/make_fonts.py`, a resource folder with
+  `fonts.xml`, and a watch in `test-watches.txt`, since the tests check that the text
+  fits.

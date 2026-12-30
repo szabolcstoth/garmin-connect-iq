@@ -5,3 +5,5 @@ fr57042mm
 fenix843mm
 fr965
 fenix9pro51mm
+fr70
+vivoactive5

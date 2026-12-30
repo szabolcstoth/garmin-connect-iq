@@ -3,7 +3,11 @@
 ## Unreleased
 
 - Four new readings for the panels: stress, intensity minutes of the week, rain
-  chance and recovery time. The Venu 3 and 3S have no recovery time.
+  chance and recovery time. Some Venu and vívoactive watches have no recovery time.
+- Support for nine more watch models: Venu 2, 2 Plus and 4 (41 and 45 mm), vívoactive
+  5 and 6, Instinct 3 AMOLED (45 and 50 mm) and Enduro 3.
+- Fixed: choosing floors climbed on the Forerunner 70 crashed the watch face. That
+  watch does not have this reading, so it is no longer in the list.
 - Each panel can be turned off, on the watch or in the phone settings. The
   remaining panels are centred. Without panels, the time moves to the middle of
   the screen.

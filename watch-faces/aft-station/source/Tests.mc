@@ -1,4 +1,3 @@
-import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -126,19 +125,24 @@ function unitsNeedAValue(logger as Logger) as Boolean {
 // A stored choice that this watch does not have falls back like a bad one.
 (:test)
 function onlyAvailableReadingsAreOffered(logger as Logger) as Boolean {
-    var hasRecovery = ActivityMonitor.getInfo() has :timeToRecovery;
     var choices = PanelSettings.choices();
-    logger.debug("recovery time: " + hasRecovery);
-    Test.assertEqual(choices.size(), hasRecovery ? 13 : 12);
-    Test.assertEqual(choices.indexOf(Readings.FIELD_RECOVERY_TIME) != -1, hasRecovery);
-    Test.assertEqual(choices[choices.size() - 1], Readings.PANEL_OFF);
-
     var saved = PanelSettings.panelField("RightPanel");
-    Application.Properties.setValue("RightPanel", Readings.FIELD_RECOVERY_TIME);
-    var field = PanelSettings.panelField("RightPanel");
+    var ok = choices[choices.size() - 1] == Readings.PANEL_OFF;
+    for (var field = 0; field < PanelSettings.FIELD_NAMES.size(); field++) {
+        var available = Readings.isAvailable(field);
+        Application.Properties.setValue("RightPanel", field);
+        var used = PanelSettings.panelField("RightPanel");
+        if (!available) {
+            logger.debug("not on this watch: " + PanelSettings.fieldName(field));
+        }
+        if ((choices.indexOf(field) != -1) != available
+                || used != (available ? field : Readings.FIELD_BATTERY)) {
+            logger.error(PanelSettings.fieldName(field) + " is wrong");
+            ok = false;
+        }
+    }
     Application.Properties.setValue("RightPanel", saved);
-    Test.assertEqual(field, hasRecovery ? Readings.FIELD_RECOVERY_TIME : Readings.FIELD_BATTERY);
-    return true;
+    return ok;
 }
 
 (:test)

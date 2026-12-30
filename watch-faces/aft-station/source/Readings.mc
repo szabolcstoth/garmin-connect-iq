@@ -33,10 +33,15 @@ module Readings {
     const WEATHER_MAX_AGE = 3 * 3600; // seconds
     const STRESS_MAX_AGE = 3600;
 
-    // The Venu 3 and 3S have no recovery time. Their phone settings leave it
-    // out too, see resources-no-recovery-time.
+    // Some watches do not have every reading, and asking for a missing one
+    // crashes. monkey.jungle lists them, for the phone settings.
     function isAvailable(field as Number) as Boolean {
-        return field != FIELD_RECOVERY_TIME || ActivityMonitor.getInfo() has :timeToRecovery;
+        var info = ActivityMonitor.getInfo();
+        switch (field) {
+            case FIELD_FLOORS: return info has :floorsClimbed;
+            case FIELD_RECOVERY_TIME: return info has :timeToRecovery;
+        }
+        return true;
     }
 
     function heartRate() as Number? {
@@ -115,10 +120,6 @@ module Readings {
         return week == null ? null : week.total;
     }
 
-    function recoveryHours() as Number? {
-        return isAvailable(FIELD_RECOVERY_TIME) ? ActivityMonitor.getInfo().timeToRecovery : null;
-    }
-
     function label(field as Number) as String {
         switch (field) {
             case FIELD_HEART_RATE: return "HR";
@@ -138,6 +139,9 @@ module Readings {
     }
 
     function value(field as Number) as String {
+        if (!isAvailable(field)) {
+            return NO_VALUE;
+        }
         var info = ActivityMonitor.getInfo();
         switch (field) {
             case FIELD_HEART_RATE: return orNoValue(heartRate());
@@ -151,7 +155,7 @@ module Readings {
             case FIELD_STRESS: return orNoValue(stress());
             case FIELD_INTENSITY_MINUTES: return orNoValue(intensityMinutes());
             case FIELD_RAIN_CHANCE: return withUnit(rainChance(), "%");
-            case FIELD_RECOVERY_TIME: return withUnit(recoveryHours(), "h");
+            case FIELD_RECOVERY_TIME: return withUnit(info.timeToRecovery, "h");
         }
         return NO_VALUE;
     }

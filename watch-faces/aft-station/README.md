@@ -35,15 +35,16 @@ green readings in blue frames on black.
 | Battery | `BATT` | |
 | Calories | `KCAL` | |
 | Distance | `KM` or `MI` | |
-| Floors climbed | `FLOORS` | |
+| Floors climbed | `FLOORS` | Not on the Forerunner 70, vívoactive 5 and 6 |
 | Body Battery | `BODY` | |
 | Temperature | `TEMP` | Local weather from the phone |
 | Stress | `STRESS` | From 0 to 100. The last score of the past hour if there is no current one |
 | Intensity minutes | `INTENS` | This week's total, with vigorous minutes counted twice |
 | Rain chance | `RAIN` | Local weather from the phone |
-| Recovery time | `RECOV` | In hours. Not on the Venu 3 and 3S, which do not offer it to watch faces |
+| Recovery time | `RECOV` | In hours. Not on the Venu 2, 2 Plus, 3 and 3S, and the vívoactive 5 |
 
-A panel shows `--` when there is no value. The temperature and the rain chance do
+The settings leave out the readings that a watch does not offer to watch faces. A
+panel shows `--` when there is no value. The temperature and the rain chance do
 so when the weather is more than three hours old.
 
 ## Supported watches
@@ -62,13 +63,15 @@ so when the weather is more than three hours old.
 | tactix | 7 AMOLED Edition, 8 | AMOLED |
 | quatix | 7, 7X Solar | MIP |
 | quatix | 7 Sapphire, 7 Pro, 8, 8 Pro | AMOLED |
-| Enduro | 2 | MIP |
-| D2 | Mach 1 Pro | AMOLED |
-| Venu | 3, 3S | AMOLED |
+| Enduro | 2, 3 | MIP |
+| D2 | Air X15, Mach 1 Pro | AMOLED |
+| Instinct | 3 AMOLED 45 and 50 mm | AMOLED |
+| Venu | 2, 2 Plus, 3, 3S, 4 | AMOLED |
+| vívoactive | 5, 6 | AMOLED |
 
 `manifest.xml` has the exact list. It has no separate entries for the tactix,
-quatix, Enduro and D2 watches, because Garmin gives them the ids of fēnix and epix
-models.
+quatix, Enduro 2 and D2 watches, because Garmin gives them the ids of fēnix, epix
+and Venu models.
 
 The watch face has been worn on a Forerunner 955. The other screen sizes were
 checked in the simulator, on one or more watches each.

@@ -2,7 +2,7 @@ Aft Station is a digital watch face styled like a glowing control console: green
 
 • Large time and date, in 24-hour format or 12-hour with AM and PM, to match your watch
 • Step goal progress on the left of the ring, battery on the right
-• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery, temperature, stress, intensity minutes, rain chance or recovery time (not on the Venu 3 and 3S). Each one can also be turned off
+• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery, temperature, stress, intensity minutes, rain chance or recovery time. Each one can also be turned off
 • Heart rate zone bar with five cells
 • Move reminder: up to three red strikes when you have been still too long, hidden the rest of the time
 • Battery display turns red at 20% or below
@@ -20,8 +20,12 @@ Supported watches
 • fēnix 8, 8 Solar, 8 Pro and fēnix E
 • fēnix 9, 9 Pro and 9 Pro Solar
 • epix (Gen 2) and epix Pro
-• tactix 7 and 8, quatix 7 and 8, Enduro 2 and D2 Mach 1 Pro
-• Venu 3 and 3S
+• tactix 7 and 8, quatix 7 and 8, Enduro 2 and 3, D2 Mach 1 Pro and D2 Air X15
+• Venu 2, 2 Plus, 3, 3S and 4 (not the smaller 2S)
+• vívoactive 5 and 6
+• Instinct 3 AMOLED (not the Solar version)
+
+Not every watch offers all readings: floors climbed is missing on the Forerunner 70 and vívoactive 5 and 6, and recovery time on the Venu 2, 2 Plus, 3 and 3S and the vívoactive 5. The settings leave them out there.
 
 Privacy: the watch face reads your activity data, sensor history, heart rate zones and local weather only to show them on the watch. It does not store or send anything.
 The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery and stress, and your profile only for heart rate zones.
