@@ -171,7 +171,7 @@ def make_guide():
         ("left", 12, 163, "STEP GOAL", "fills up from the bottom"),
         ("left", 70, 216.5, "HEART RATE ZONE", "zones 1 to 5"),
         ("right", 248, 95, "BATTERY", "turns red at 20%"),
-        ("right", 219, 170, "3 PANELS", f"choose from {count_readings()} readings"),
+        ("right", 219, 170, "3 PANELS", f"{count_readings()} readings, or turned off"),
         ("right", 180, 229.5, "MOVE REMINDER", "after sitting too long"),
     )
     width, height = 330, 88
