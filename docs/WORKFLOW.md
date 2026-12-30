@@ -131,6 +131,8 @@ Tried with Aft Station, up to the approval of the public version.
    "pending", which is normal. Open the link of its store page in the Connect IQ app
    on the phone; a browser may say that the page cannot be found. Install it and test
    the settings from the phone. A beta can be updated as often as you like.
+   A beta copied to the watch by USB is quicker, but it has no phone settings. If a
+   version changes those, upload a beta to the store as well.
 8. **Tag the version and create the GitHub release.**
 9. **Publish `1.0.0` when the beta works,** as a new app with the production app id
    and "Beta App" unchecked, not as a new version of the beta. The page is visible only
@@ -140,7 +142,9 @@ Tried with Aft Station, up to the approval of the public version.
     has no "Beta App" checkbox. It keeps the old texts and pictures, so replace the
     description, "What's New" and any picture that changed. The new texts were public
     right after the upload, while the store still offered the old version and its list
-    of watches. For Aft Station 1.1.0, the new version followed within an hour.
+    of watches. This happened with Aft Station 1.1.0 and 1.2.0. The page may show
+    "Version update pending" and say that the approval can take up to 2 hours. For
+    1.1.0, the new version followed within an hour.
 
 What other developers report on the Garmin forum, not yet tried here:
 

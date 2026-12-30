@@ -64,20 +64,28 @@ as `1.2.0`. The compiler rejects `1.2`.
 
 Raise the version for each upload to the store, not for each commit:
 
-1. Set it in `manifest.xml` and describe the changes in the `CHANGELOG.md` of the
-   watch face.
-2. Export the package, and type the same version in the store's upload form. For a
+1. Run the unit tests, even if the last change was small.
+2. Set the version in `manifest.xml` and describe the changes in the `CHANGELOG.md` of
+   the watch face, under a heading like `## 1.0.0 (not released yet)`.
+3. Export the package, and type the same version in the store's upload form. For a
    beta, upload the beta package and check "Beta App". For a public version, upload
    the normal package and leave it unchecked.
    Commit the new version as `Prepare Aft Station 1.0.0`.
-3. Once the store has accepted the upload, tag the commit with the name of the
+4. Once the store has accepted the upload, tag the commit with the name of the
    watch face, such as `aft-station-v1.0.0`.
-   For a public version, that is after Garmin's review: put the date of the approval
-   in the changelog first. For the first one, also add the store link to the main
-   README and the README of the watch face. Commit this as
+   For a public version, that is after Garmin's review: replace "not released yet"
+   in the changelog with the date of the approval first. For the first one, also add
+   the store link to the main README and the README of the watch face. Commit this as
    `Release Aft Station 1.0.0`, and tag that commit.
-4. Create a GitHub release from the tag, titled like `Aft Station 1.0.0`, with the
+5. Create a GitHub release from the tag, titled like `Aft Station 1.0.0`, with the
    changelog notes. Mark `0.9.x` versions as pre-releases.
+
+## Issues
+
+- Each issue gets the label of its watch face, such as `aft-station`, and one for its
+  kind, such as `enhancement`, `new watch` or `accessibility`.
+- Issues planned for a version get its milestone, such as `Aft Station 1.3.0`. Ideas
+  without a version get none.
 
 ## Things to know
 
