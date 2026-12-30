@@ -96,9 +96,11 @@ class AftStationView extends WatchUi.WatchFace {
     // AMOLED watches may light only a few pixels while asleep, and not the
     // same ones for long, so this moves a little every minute.
     private function drawAlwaysOn(dc as Dc) as Void {
-        var shift = (System.getClockTime().min % 5 - 2) * 6;
-        drawText(dc, 130 + shift, 110 + shift, _timeFont, timeText(), GREEN);
-        drawText(dc, 130 + shift, 155 + shift, _dateFont, dateText(), BLUE);
+        var offset = AlwaysOn.offset(Time.now().value() / 60);
+        var x = 130 + offset[0] / _scale;
+        var y = offset[1] / _scale;
+        drawText(dc, x, 110 + y, _timeFont, timeText(), GREEN);
+        drawText(dc, x, 155 + y, _dateFont, dateText(), GREEN);
     }
 
     // Steps climb the left side and battery the right, both from the bottom.
@@ -171,7 +173,7 @@ class AftStationView extends WatchUi.WatchFace {
         dc.drawRoundedRectangle(px(x), px(y), px(width), px(height), px(radius));
     }
 
-    private function drawText(dc as Dc, x as Numeric, y as Number, font as FontResource,
+    private function drawText(dc as Dc, x as Numeric, y as Numeric, font as FontResource,
             text as String, color as Number) as Void {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(px(x), px(y), font, text, CENTERED);

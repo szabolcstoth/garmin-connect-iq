@@ -48,7 +48,9 @@ Aft Station. Build commands and release steps are in the main
 ## 3. Always-on screen (AMOLED)
 
 - **Draw it separately:** only the time and date, in darker colours.
-- **Move it a little every minute,** so no pixel stays lit for long.
+- **Move it a little every minute,** so no pixel stays lit for long. Garmin advises up
+  to four pixels. A small circle works better than a line, and a jump back to the start
+  is distracting.
 - **Stay under 10% of the screen's luminance.** The limit is not a share of the
   pixels. The simulator checks it with File > View Screen Heat Map in low power
   mode.

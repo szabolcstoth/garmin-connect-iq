@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The always-on screen moves in a small, slow circle instead of jumping back every
+  five minutes.
+- The always-on date is green like the time, which is easier to read.
+
 ## 1.1.0 (2026-12-29)
 
 - Support for 11 more watch models: Venu 3 and 3S, Forerunner 165, 255 and 265, epix

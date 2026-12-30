@@ -11,6 +11,7 @@ list is in `manifest.xml`.
   screen and scaled with `px()`.
 - `source/Readings.mc`: sensor values, and the arithmetic behind the ring, zones
   and move strikes. No drawing.
+- `source/AlwaysOn.mc`: where the always-on text moves each minute.
 - `source/PanelLayout.mc`: widths of the three configurable panels.
 - `source/PanelSettings.mc`: the settings menu on the watch. It uses the same
   properties as the phone settings.
@@ -81,10 +82,10 @@ These steps are still done by hand:
 ## Things to know
 
 - The AMOLED always-on screen is drawn separately in `drawAlwaysOn`. It must stay
-  under 10% luminance and shifts every minute. After changing it, run the
-  simulator's File > View Screen Heat Map in low power mode. It peaked at
-  2.06 to 2.11% across all four AMOLED sizes. The result depends on the screen size,
-  not the model.
+  under 10% luminance and moves every minute, in a small circle without jumps
+  (`AlwaysOn.mc`). After changing it, run the simulator's File > View Screen Heat Map
+  with Settings > Display Mode > Always-On. It peaked at 2.11 to 2.15% across all four
+  AMOLED sizes. The result depends on the screen size, not the model.
 - The move strikes reduce Garmin's five move bar levels to three cells: levels 1,
   2-3 and 4-5. The row is hidden at level 0. The simulator reported level 5, so all
   three strikes are lit there, and it has no setting to change that. To see the

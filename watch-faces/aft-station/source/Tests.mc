@@ -177,3 +177,18 @@ function timeAndDateFitTheirFrames(logger as Logger) as Boolean {
     logger.debug("time " + time + " of " + 206 * scale + ", date " + date + " of " + 122 * scale);
     return time <= 190 * scale && date <= 106 * scale;
 }
+
+// The step from the last position back to the first counts too.
+(:test)
+function alwaysOnTextMovesInSmallSteps(logger as Logger) as Boolean {
+    for (var minute = 0; minute < 2 * AlwaysOn.STEPS; minute++) {
+        var from = AlwaysOn.offset(minute);
+        var to = AlwaysOn.offset(minute + 1);
+        for (var axis = 0; axis < 2; axis++) {
+            Test.assert((to[axis] - from[axis]).abs() <= 4);
+            Test.assert(from[axis].abs() <= AlwaysOn.RADIUS);
+        }
+        Test.assert(from[0] != to[0] || from[1] != to[1]);
+    }
+    return true;
+}
