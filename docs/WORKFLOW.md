@@ -143,8 +143,8 @@ Tried with Aft Station, up to the approval of the public version.
     description, "What's New" and any picture that changed. The new texts were public
     right after the upload, while the store still offered the old version and its list
     of watches. This happened with Aft Station 1.1.0 and 1.2.0. The page may show
-    "Version update pending" and say that the approval can take up to 2 hours. For
-    1.1.0, the new version followed within an hour.
+    "Version update pending" and say that the approval can take up to 2 hours. Both
+    times, the new version followed within an hour.
 
 What other developers report on the Garmin forum, not yet tried here:
 

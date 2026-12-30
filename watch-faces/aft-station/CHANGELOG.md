@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 (not released yet)
+## 1.2.0 (2026-12-31)
 
 - Four new readings for the panels: stress, intensity minutes of the week, rain
   chance and recovery time. Some Venu and vívoactive watches have no recovery time.
