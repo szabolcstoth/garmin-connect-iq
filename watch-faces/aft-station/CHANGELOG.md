@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Four new readings for the panels: stress, intensity minutes of the week, rain
+  chance and recovery time. The Venu 3 and 3S have no recovery time.
 - Each panel can be turned off, on the watch or in the phone settings. The
   remaining panels are centred. Without panels, the time moves to the middle of
   the screen.

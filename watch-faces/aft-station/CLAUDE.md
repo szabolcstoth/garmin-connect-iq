@@ -21,6 +21,8 @@ list is in `manifest.xml`.
   the watch needs a larger one. The folders named after a watch,
   such as `resources-venu3/`, only have an icon, because these watches need another
   size than others with the same screen.
+- `resources-no-recovery-time/`: the phone settings for watches without recovery
+  time. `monkey.jungle` says which. Change it together with `resources/settings/`.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
   `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
   See "Font script" below.
@@ -93,8 +95,8 @@ These steps are still done by hand:
 - The values in `resources/settings/settings.xml` and the order of
   `FIELD_NAMES` in `PanelSettings.mc` must match the `FIELD_*` constants in
   `Readings.mc`. `PANEL_OFF` is 100 so that new readings can continue the numbers.
-- The temperature panel hides weather older than three hours. The simulator's
-  weather was about a day old when checked, so the panel shows `--` there.
+- The temperature and rain chance panels hide weather older than three hours. The
+  simulator's weather can be older than that, and the panels then show `--`.
 - To add a watch, add its id to `manifest.xml`. A new screen size also needs an
   entry in `tools/make_fonts.py`, a resource folder with `fonts.xml`, and a watch
   in `test-watches.txt`, since the tests check that the text fits.

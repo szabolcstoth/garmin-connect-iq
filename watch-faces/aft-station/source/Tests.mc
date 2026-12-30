@@ -1,3 +1,4 @@
+import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -84,15 +85,15 @@ function temperatures(logger as Logger) as Boolean {
 (:test)
 function oldWeatherIsHidden(logger as Logger) as Boolean {
     var now = new Time.Moment(1000000);
-    Test.assert(!Readings.isRecent(null, now));
-    Test.assert(Readings.isRecent(new Time.Moment(1000000 - 3 * 3600), now));
-    Test.assert(!Readings.isRecent(new Time.Moment(1000000 - 3 * 3600 - 1), now));
+    Test.assert(!Readings.isRecent(null, now, Readings.WEATHER_MAX_AGE));
+    Test.assert(Readings.isRecent(new Time.Moment(1000000 - 3 * 3600), now, Readings.WEATHER_MAX_AGE));
+    Test.assert(!Readings.isRecent(new Time.Moment(1000000 - 3 * 3600 - 1), now, Readings.WEATHER_MAX_AGE));
     return true;
 }
 
 (:test)
 function everyReadingHasText(logger as Logger) as Boolean {
-    for (var field = 0; field <= 7; field++) {
+    for (var field = 0; field < PanelSettings.FIELD_NAMES.size(); field++) {
         logger.debug(Readings.label(field) + " = " + Readings.value(field));
         Test.assert(Readings.label(field).length() > 0);
         Test.assert(Readings.value(field).length() > 0);
@@ -102,11 +103,41 @@ function everyReadingHasText(logger as Logger) as Boolean {
 
 (:test)
 function everyReadingHasAMenuName(logger as Logger) as Boolean {
-    Test.assertEqual(PanelSettings.FIELD_NAMES.size(), 8);
+    Test.assertEqual(PanelSettings.FIELD_NAMES.size(), 12);
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_HEART_RATE), "Heart rate");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_DISTANCE), "Distance");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_BODY_BATTERY), "Body Battery");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_TEMPERATURE), "Temperature");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_STRESS), "Stress");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_INTENSITY_MINUTES), "Intensity minutes");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_RAIN_CHANCE), "Rain chance");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_RECOVERY_TIME), "Recovery time");
+    return true;
+}
+
+(:test)
+function unitsNeedAValue(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.withUnit(null, "h"), "--");
+    Test.assertEqual(Readings.withUnit(0, "%"), "0%");
+    Test.assertEqual(Readings.withUnit(18, "h"), "18h");
+    return true;
+}
+
+// A stored choice that this watch does not have falls back like a bad one.
+(:test)
+function onlyAvailableReadingsAreOffered(logger as Logger) as Boolean {
+    var hasRecovery = ActivityMonitor.getInfo() has :timeToRecovery;
+    var choices = PanelSettings.choices();
+    logger.debug("recovery time: " + hasRecovery);
+    Test.assertEqual(choices.size(), hasRecovery ? 13 : 12);
+    Test.assertEqual(choices.indexOf(Readings.FIELD_RECOVERY_TIME) != -1, hasRecovery);
+    Test.assertEqual(choices[choices.size() - 1], Readings.PANEL_OFF);
+
+    var saved = PanelSettings.panelField("RightPanel");
+    Application.Properties.setValue("RightPanel", Readings.FIELD_RECOVERY_TIME);
+    var field = PanelSettings.panelField("RightPanel");
+    Application.Properties.setValue("RightPanel", saved);
+    Test.assertEqual(field, hasRecovery ? Readings.FIELD_RECOVERY_TIME : Readings.FIELD_BATTERY);
     return true;
 }
 
@@ -146,18 +177,18 @@ function panelsCanBeOff(logger as Logger) as Boolean {
     Test.assertEqual(two[0], Readings.FIELD_STEPS);
     Test.assertEqual(two[1], Readings.FIELD_CALORIES);
     Test.assertEqual(none.size(), 0);
-    Test.assertEqual(PanelLayout.widths(none, 172).size(), 0);
+    Test.assertEqual(PanelLayout.widths(none).size(), 0);
     Test.assertEqual(PanelSettings.fieldName(Readings.PANEL_OFF), "Off");
     return true;
 }
 
 (:test)
 function panelsFillTheRow(logger as Logger) as Boolean {
-    for (var a = 0; a <= 7; a++) {
-        for (var b = 0; b <= 7; b++) {
-            for (var c = 0; c <= 7; c++) {
-                var widths = PanelLayout.widths([a, b, c] as Array<Number>, 172);
-                Test.assertEqual(widths[0] + widths[1] + widths[2], 172);
+    for (var a = 0; a < PanelSettings.FIELD_NAMES.size(); a++) {
+        for (var b = 0; b < PanelSettings.FIELD_NAMES.size(); b++) {
+            for (var c = 0; c < PanelSettings.FIELD_NAMES.size(); c++) {
+                var widths = PanelLayout.widths([a, b, c] as Array<Number>);
+                Test.assertEqual(widths[0] + widths[1] + widths[2], PanelLayout.ROW_WIDTH);
             }
         }
     }
@@ -173,20 +204,22 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     var bitmap = Graphics.createBufferedBitmap({:width => 8, :height => 8}).get() as Graphics.BufferedBitmap;
     var dc = bitmap.getDc();
     var scale = System.getDeviceSettings().screenWidth / 260.0;
-    var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100", "104°"] as Array<String>;
+    var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100", "104°",
+        "100", "1888", "100%", "96h"] as Array<String>;
+    Test.assertEqual(widest.size(), PanelSettings.FIELD_NAMES.size());
     var ok = true;
-    for (var a = 0; a <= 7; a++) {
+    for (var a = 0; a < PanelSettings.FIELD_NAMES.size(); a++) {
         // One panel. Two panels give each the same width as one.
-        var alone = (PanelLayout.widths([a] as Array<Number>, 172)[0] - 3) * scale;
+        var alone = (PanelLayout.widths([a] as Array<Number>)[0] - 3) * scale;
         if (dc.getTextWidthInPixels(widest[a], valueFont) > alone
                 || dc.getTextWidthInPixels(Readings.label(a), labelFont) > alone) {
             logger.error(a + " alone: in " + alone);
             ok = false;
         }
-        for (var b = 0; b <= 7; b++) {
-            for (var c = 0; c <= 7; c++) {
+        for (var b = 0; b < PanelSettings.FIELD_NAMES.size(); b++) {
+            for (var c = 0; c < PanelSettings.FIELD_NAMES.size(); c++) {
                 if (a == b || b == c || a == c) { continue; }
-                var inside = (PanelLayout.widths([a, b, c] as Array<Number>, 172)[0] - 3) * scale;
+                var inside = (PanelLayout.widths([a, b, c] as Array<Number>)[0] - 3) * scale;
                 var value = dc.getTextWidthInPixels(widest[a], valueFont);
                 var label = dc.getTextWidthInPixels(Readings.label(a), labelFont);
                 if (value > inside || label > inside) {

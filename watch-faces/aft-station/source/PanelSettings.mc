@@ -10,7 +10,8 @@ module PanelSettings {
     const FIELD_NAMES = [
         Rez.Strings.HeartRate, Rez.Strings.Steps, Rez.Strings.Battery, Rez.Strings.Calories,
         Rez.Strings.Distance, Rez.Strings.Floors, Rez.Strings.BodyBattery,
-        Rez.Strings.Temperature
+        Rez.Strings.Temperature, Rez.Strings.Stress, Rez.Strings.IntensityMinutes,
+        Rez.Strings.RainChance, Rez.Strings.RecoveryTime
     ] as Array<ResourceId>;
 
     const DEFAULTS = {
@@ -25,7 +26,7 @@ module PanelSettings {
         try {
             var field = Application.Properties.getValue(property);
             if (field instanceof Number && (field == Readings.PANEL_OFF
-                    || (field >= 0 && field < FIELD_NAMES.size()))) {
+                    || (field >= 0 && field < FIELD_NAMES.size() && Readings.isAvailable(field)))) {
                 return field;
             }
         } catch (e) {
@@ -67,16 +68,24 @@ module PanelSettings {
 
     function fieldMenu(panel as MenuItem) as Menu2 {
         var menu = new WatchUi.Menu2({:title => panel.getLabel()});
-        for (var field = 0; field < FIELD_NAMES.size(); field++) {
-            menu.addItem(new WatchUi.MenuItem(fieldName(field), null, field, null));
+        var fields = choices();
+        for (var i = 0; i < fields.size(); i++) {
+            menu.addItem(new WatchUi.MenuItem(fieldName(fields[i]), null, fields[i], null));
         }
-        var off = Readings.PANEL_OFF;
-        menu.addItem(new WatchUi.MenuItem(fieldName(off), null, off, null));
-
-        // "Off" comes after all the readings.
-        var chosen = panelField(panel.getId() as String);
-        menu.setFocus(chosen == off ? FIELD_NAMES.size() : chosen);
+        menu.setFocus(fields.indexOf(panelField(panel.getId() as String)));
         return menu;
+    }
+
+    // What a panel can show on this watch, with "Off" at the end.
+    function choices() as Array<Number> {
+        var fields = [] as Array<Number>;
+        for (var field = 0; field < FIELD_NAMES.size(); field++) {
+            if (Readings.isAvailable(field)) {
+                fields.add(field);
+            }
+        }
+        fields.add(Readings.PANEL_OFF);
+        return fields;
     }
 }
 

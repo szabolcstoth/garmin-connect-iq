@@ -17,17 +17,34 @@ green readings in blue frames on black.
 
 - Time and date, in 24-hour format or 12-hour with AM and PM, to match the watch.
 - A ring with step goal progress on the left and battery on the right.
-- Three configurable panels. Each can show heart rate, steps, battery, calories,
-  distance, floors climbed, Body Battery or the local temperature, or be
-  turned off. Change them in the watch face settings, on the watch or in the
-  Connect IQ phone app. The temperature comes from the phone and shows `--` when
-  it is more than three hours old. With all three panels off, the time moves to
-  the middle of the screen.
+- Three configurable panels. Each can show one of the readings below, or be turned off.
+  Change them in the watch face settings, on the watch or in the Connect IQ phone
+  app. With all three panels off, the time moves to the middle of the screen.
 - A heart rate zone bar with five cells.
 - Move reminder: up to three red strikes after sitting still too long. The row
   is hidden the rest of the time.
 - Battery display turns red at 20% or below.
 - A dim always-on screen for AMOLED watches.
+
+## Readings
+
+| Reading | Label | Notes |
+|---|---|---|
+| Heart rate | `HR` | |
+| Steps | `STEPS` | |
+| Battery | `BATT` | |
+| Calories | `KCAL` | |
+| Distance | `KM` or `MI` | |
+| Floors climbed | `FLOORS` | |
+| Body Battery | `BODY` | |
+| Temperature | `TEMP` | Local weather from the phone |
+| Stress | `STRESS` | From 0 to 100. The last score of the past hour if there is no current one |
+| Intensity minutes | `INTENS` | This week's total, with vigorous minutes counted twice |
+| Rain chance | `RAIN` | Local weather from the phone |
+| Recovery time | `RECOV` | In hours. Not on the Venu 3 and 3S, which do not offer it to watch faces |
+
+A panel shows `--` when there is no value. The temperature and the rain chance do
+so when the weather is more than three hours old.
 
 ## Supported watches
 

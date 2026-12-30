@@ -20,6 +20,10 @@ module Readings {
     const FIELD_FLOORS = 5;
     const FIELD_BODY_BATTERY = 6;
     const FIELD_TEMPERATURE = 7;
+    const FIELD_STRESS = 8;
+    const FIELD_INTENSITY_MINUTES = 9;
+    const FIELD_RAIN_CHANCE = 10;
+    const FIELD_RECOVERY_TIME = 11;
 
     // Hides the panel. Not next in line, so that readings can still be added.
     const PANEL_OFF = 100;
@@ -27,6 +31,13 @@ module Readings {
     const NO_VALUE = "--";
     const LOW_BATTERY = 20;
     const WEATHER_MAX_AGE = 3 * 3600; // seconds
+    const STRESS_MAX_AGE = 3600;
+
+    // The Venu 3 and 3S have no recovery time. Their phone settings leave it
+    // out too, see resources-no-recovery-time.
+    function isAvailable(field as Number) as Boolean {
+        return field != FIELD_RECOVERY_TIME || ActivityMonitor.getInfo() has :timeToRecovery;
+    }
 
     function heartRate() as Number? {
         var activity = Activity.getActivityInfo();
@@ -58,15 +69,54 @@ module Readings {
     // Local air temperature in Celsius. It comes from the phone, so it is
     // missing or old when the watch has not synced for a while.
     function temperature() as Numeric? {
-        var weather = Weather.getCurrentConditions();
-        if (weather == null || !isRecent(weather.observationTime, Time.now())) {
-            return null;
-        }
-        return weather.temperature;
+        var weather = recentWeather();
+        return weather == null ? null : weather.temperature;
     }
 
-    function isRecent(observed as Time.Moment?, now as Time.Moment) as Boolean {
-        return observed != null && now.value() - observed.value() <= WEATHER_MAX_AGE;
+    function rainChance() as Number? {
+        var weather = recentWeather();
+        return weather == null ? null : weather.precipitationChance;
+    }
+
+    function recentWeather() as Weather.CurrentConditions? {
+        var weather = Weather.getCurrentConditions();
+        if (weather == null || !isRecent(weather.observationTime, Time.now(), WEATHER_MAX_AGE)) {
+            return null;
+        }
+        return weather;
+    }
+
+    function isRecent(observed as Time.Moment?, now as Time.Moment, maxAge as Number) as Boolean {
+        return observed != null && now.value() - observed.value() <= maxAge;
+    }
+
+    // The watch cannot always measure stress, for example while moving, so
+    // this falls back to the last score.
+    function stress() as Number? {
+        var score = ActivityMonitor.getInfo().stressScore;
+        if (score != null) {
+            return score;
+        }
+        var sample = SensorHistory.getStressHistory({
+            :period => 1,
+            :order => SensorHistory.ORDER_NEWEST_FIRST
+        }).next();
+        if (sample == null || sample.data == null
+                || !isRecent(sample.when, Time.now(), STRESS_MAX_AGE)) {
+            return null;
+        }
+        return (sample.data as Numeric).toNumber();
+    }
+
+    // This week's total, like Garmin's weekly goal. The watch has already
+    // counted vigorous minutes twice.
+    function intensityMinutes() as Number? {
+        var week = ActivityMonitor.getInfo().activeMinutesWeek;
+        return week == null ? null : week.total;
+    }
+
+    function recoveryHours() as Number? {
+        return isAvailable(FIELD_RECOVERY_TIME) ? ActivityMonitor.getInfo().timeToRecovery : null;
     }
 
     function label(field as Number) as String {
@@ -79,6 +129,10 @@ module Readings {
             case FIELD_FLOORS: return "FLOORS";
             case FIELD_BODY_BATTERY: return "BODY";
             case FIELD_TEMPERATURE: return "TEMP";
+            case FIELD_STRESS: return "STRESS";
+            case FIELD_INTENSITY_MINUTES: return "INTENS";
+            case FIELD_RAIN_CHANCE: return "RAIN";
+            case FIELD_RECOVERY_TIME: return "RECOV";
         }
         return "";
     }
@@ -94,6 +148,10 @@ module Readings {
             case FIELD_FLOORS: return orNoValue(info.floorsClimbed);
             case FIELD_BODY_BATTERY: return orNoValue(bodyBattery());
             case FIELD_TEMPERATURE: return formatTemperature(temperature(), usesFahrenheit());
+            case FIELD_STRESS: return orNoValue(stress());
+            case FIELD_INTENSITY_MINUTES: return orNoValue(intensityMinutes());
+            case FIELD_RAIN_CHANCE: return withUnit(rainChance(), "%");
+            case FIELD_RECOVERY_TIME: return withUnit(recoveryHours(), "h");
         }
         return NO_VALUE;
     }
@@ -112,6 +170,10 @@ module Readings {
 
     function orNoValue(number as Number?) as String {
         return number == null ? NO_VALUE : number.toString();
+    }
+
+    function withUnit(number as Number?, unit as String) as String {
+        return number == null ? NO_VALUE : number + unit;
     }
 
     // From 100 up there is no room for the decimal. 99.95 already rounds to 100.0.

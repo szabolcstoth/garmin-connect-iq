@@ -1,1 +1,5 @@
 project.manifest = manifest.xml
+
+# These watches have no recovery time, so their phone settings do not offer it.
+venu3.resourcePath = $(venu3.resourcePath);resources-no-recovery-time
+venu3s.resourcePath = $(venu3s.resourcePath);resources-no-recovery-time

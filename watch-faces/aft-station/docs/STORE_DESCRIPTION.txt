@@ -2,7 +2,7 @@ Aft Station is a digital watch face styled like a glowing control console: green
 
 • Large time and date, in 24-hour format or 12-hour with AM and PM, to match your watch
 • Step goal progress on the left of the ring, battery on the right
-• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery or local temperature. Each one can also be turned off
+• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery, temperature, stress, intensity minutes, rain chance or recovery time (not on the Venu 3 and 3S). Each one can also be turned off
 • Heart rate zone bar with five cells
 • Move reminder: up to three red strikes when you have been still too long, hidden the rest of the time
 • Battery display turns red at 20% or below
@@ -12,7 +12,7 @@ How to change the panels
 • On the watch: hold UP (button B on the Venu 3), choose Watch Face, select Aft Station, then Customize or the edit icon. Pick a panel, then what it should show, or Off to hide it.
 • On the phone: open Aft Station in the Connect IQ app, tap Settings, choose the readings and save. The watch must be connected to the phone.
 
-Temperature shows "--"? The last weather update is more than three hours old, or there is none yet. Sync the watch with your phone.
+Temperature or rain chance shows "--"? The last weather update is more than three hours old, or there is none yet. Sync the watch with your phone.
 
 Supported watches
 • Forerunner 70, 165, 170, 255, 265, 570, 955, 965 and 970, including the Music versions (not the smaller 255S and 265S)
@@ -24,7 +24,7 @@ Supported watches
 • Venu 3 and 3S
 
 Privacy: the watch face reads your activity data, sensor history, heart rate zones and local weather only to show them on the watch. It does not store or send anything.
-The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery, and your profile only for heart rate zones.
+The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery and stress, and your profile only for heart rate zones.
 Privacy notice: https://github.com/szabolcstoth/garmin-connect-iq/blob/main/watch-faces/aft-station/README.md#privacy
 
 Questions or problems? Open an issue on GitHub: https://github.com/szabolcstoth/garmin-connect-iq

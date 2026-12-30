@@ -1,3 +1,4 @@
+<!-- Change resources-no-recovery-time/settings/settings.xml too. -->
 <settings>
     <setting propertyKey="@Properties.LeftPanel" title="@Strings.LeftPanel">
         <settingConfig type="list">
@@ -9,6 +10,10 @@
             <listEntry value="5">@Strings.Floors</listEntry>
             <listEntry value="6">@Strings.BodyBattery</listEntry>
             <listEntry value="7">@Strings.Temperature</listEntry>
+            <listEntry value="8">@Strings.Stress</listEntry>
+            <listEntry value="9">@Strings.IntensityMinutes</listEntry>
+            <listEntry value="10">@Strings.RainChance</listEntry>
+            <listEntry value="11">@Strings.RecoveryTime</listEntry>
             <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
@@ -22,6 +27,10 @@
             <listEntry value="5">@Strings.Floors</listEntry>
             <listEntry value="6">@Strings.BodyBattery</listEntry>
             <listEntry value="7">@Strings.Temperature</listEntry>
+            <listEntry value="8">@Strings.Stress</listEntry>
+            <listEntry value="9">@Strings.IntensityMinutes</listEntry>
+            <listEntry value="10">@Strings.RainChance</listEntry>
+            <listEntry value="11">@Strings.RecoveryTime</listEntry>
             <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
@@ -35,6 +44,10 @@
             <listEntry value="5">@Strings.Floors</listEntry>
             <listEntry value="6">@Strings.BodyBattery</listEntry>
             <listEntry value="7">@Strings.Temperature</listEntry>
+            <listEntry value="8">@Strings.Stress</listEntry>
+            <listEntry value="9">@Strings.IntensityMinutes</listEntry>
+            <listEntry value="10">@Strings.RainChance</listEntry>
+            <listEntry value="11">@Strings.RecoveryTime</listEntry>
             <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>

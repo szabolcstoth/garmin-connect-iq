@@ -11,5 +11,9 @@
     <string id="Floors">Floors climbed</string>
     <string id="BodyBattery">Body Battery</string>
     <string id="Temperature">Temperature</string>
+    <string id="Stress">Stress</string>
+    <string id="IntensityMinutes">Intensity minutes</string>
+    <string id="RainChance">Rain chance</string>
+    <string id="RecoveryTime">Recovery time</string>
     <string id="Off">Off</string>
 </strings>

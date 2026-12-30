@@ -25,7 +25,6 @@ class AftStationView extends WatchUi.WatchFace {
 
     private const DESIGN_SIZE = 260.0;
     private const RING_SEGMENTS = 16;
-    private const PANELS_WIDTH = 172;
     private const PANEL_GAP = 4;
 
     // Without panels, the time moves down to the middle of the screen with the
@@ -136,7 +135,7 @@ class AftStationView extends WatchUi.WatchFace {
 
     private function drawPanels(dc as Dc, fields as Array<Number>,
             lowBattery as Boolean) as Void {
-        var widths = PanelLayout.widths(fields, PANELS_WIDTH);
+        var widths = PanelLayout.widths(fields);
         var rowWidth = PANEL_GAP * (fields.size() - 1);
         for (var i = 0; i < widths.size(); i++) {
             rowWidth += widths[i];

@@ -2,13 +2,17 @@ import Toybox.Lang;
 
 module PanelLayout {
 
+    // Three panels together, without the gaps. Steps, battery and rain chance
+    // need all of it.
+    const ROW_WIDTH = 174;
+
     // Room around the text when there are only one or two panels.
     const PADDING = 12;
 
     // Gives each panel the room its longest reading needs. Three panels share
-    // what is left of `total` equally, so a five-digit step count fits in any
+    // what is left of the row equally, so a five-digit step count fits in any
     // of them. Fewer panels stay about that size instead of filling the row.
-    function widths(fields as Array<Number>, total as Number) as Array<Number> {
+    function widths(fields as Array<Number>) as Array<Number> {
         if (fields.size() < 3) {
             var few = [] as Array<Number>;
             for (var i = 0; i < fields.size(); i++) {
@@ -16,7 +20,7 @@ module PanelLayout {
             }
             return few;
         }
-        var spare = total;
+        var spare = ROW_WIDTH;
         for (var i = 0; i < fields.size(); i++) {
             spare -= textWidth(fields[i]);
         }
@@ -27,7 +31,7 @@ module PanelLayout {
             result.add(width);
             used += width;
         }
-        result.add(total - used);
+        result.add(ROW_WIDTH - used);
         return result;
     }
 
@@ -42,6 +46,10 @@ module PanelLayout {
             case Readings.FIELD_DISTANCE: return 43;
             case Readings.FIELD_FLOORS: return 43;
             case Readings.FIELD_TEMPERATURE: return 43;
+            case Readings.FIELD_STRESS: return 43;
+            case Readings.FIELD_INTENSITY_MINUTES: return 49;
+            case Readings.FIELD_RAIN_CHANCE: return 52;
+            case Readings.FIELD_RECOVERY_TIME: return 38;
         }
         return 36;
     }
