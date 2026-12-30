@@ -40,7 +40,7 @@ Aft Station. Build commands and release steps are in the main
 - **Expect bad settings.** Fall back to a default, so a stored value can never crash
   the watch face.
 - **Offer the settings on the watch as well as on the phone.** A watch face copied
-  over by USB has no settings in the phone app.
+  over manually has no settings in the phone app.
 - **Follow the settings of the watch:** 12 or 24 hours, kilometres or miles, Celsius
   or Fahrenheit.
 - **Ask for as few permissions as possible.**
@@ -131,8 +131,10 @@ Tried with Aft Station, up to the approval of the public version.
    "pending", which is normal. Open the link of its store page in the Connect IQ app
    on the phone; a browser may say that the page cannot be found. Install it and test
    the settings from the phone. A beta can be updated as often as you like.
-   A beta copied to the watch by USB is quicker, but it has no phone settings. If a
-   version changes those, upload a beta to the store as well.
+   A beta copied to the watch manually is quicker, but it has no phone settings. If a
+   version changes those, upload a beta to the store as well. Build the manual copy
+   with the app id from `beta-id.txt` and its own name, such as "Aft Station Beta", so
+   that it does not replace the store version.
 8. **Tag the version and create the GitHub release.**
 9. **Publish `1.0.0` when the beta works,** as a new app with the production app id
    and "Beta App" unchecked, not as a new version of the beta. The page is visible only
@@ -145,6 +147,9 @@ Tried with Aft Station, up to the approval of the public version.
     of watches. This happened with Aft Station 1.1.0 and 1.2.0. The page may show
     "Version update pending" and say that the approval can take up to 2 hours. Both
     times, the new version followed within an hour.
+    The Connect IQ Store app on the watch may show "Version: Unknown" for an app. That
+    is not a mistake in the manifest: the version is in the store package, but not in
+    the program on the watch.
 
 What other developers report on the Garmin forum, not yet tried here:
 

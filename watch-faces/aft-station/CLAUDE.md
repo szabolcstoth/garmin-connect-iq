@@ -103,6 +103,8 @@ These steps are still done by hand:
   "Symbol Not Found". The compiler does not warn about it, and the lists in Garmin's
   documentation are not always right. `everyReadingHasText` and
   `onlyAvailableReadingsAreOffered` find it, so run the tests on each new watch.
+  The `.debug.xml` file of each watch, in the `Devices` folder that the SDK Manager
+  downloads to, lists what it supports. For 1.2.0, it agreed with every test.
 - To add a watch, add its id to `manifest.xml`. If it lacks a reading, add it to
   `Readings.isAvailable` and `monkey.jungle`. If its launcher icon has another size
   than the one for its screen, add a folder such as `resources-venu3/`. A new
