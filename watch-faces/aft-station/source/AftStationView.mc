@@ -99,7 +99,7 @@ class AftStationView extends WatchUi.WatchFace {
                 Readings.halfOfDay(System.getClockTime().hour), CYAN);
         }
 
-        drawPanels(dc, fields, lowBattery);
+        drawPanels(dc, fields, info, lowBattery);
         drawZones(dc, 212 - up, Readings.currentZone());
         drawStrikes(dc, 226 - up, Readings.moveStrikes(info.moveBarLevel));
     }
@@ -134,7 +134,7 @@ class AftStationView extends WatchUi.WatchFace {
     }
 
     private function drawPanels(dc as Dc, fields as Array<Number>,
-            lowBattery as Boolean) as Void {
+            info as ActivityMonitor.Info, lowBattery as Boolean) as Void {
         var widths = PanelLayout.widths(fields);
         var rowWidth = PANEL_GAP * (fields.size() - 1);
         for (var i = 0; i < widths.size(); i++) {
@@ -153,7 +153,7 @@ class AftStationView extends WatchUi.WatchFace {
             }
             drawFrame(dc, left, 156, widths[i], 48, 13, BLUE);
             drawText(dc, center, 169, _labelFont, Readings.label(field), CYAN);
-            drawText(dc, center, 188, _valueFont, Readings.value(field), color);
+            drawText(dc, center, 188, _valueFont, Readings.value(field, info), color);
             left += widths[i] + PANEL_GAP;
         }
     }

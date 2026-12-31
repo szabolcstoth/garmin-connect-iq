@@ -38,10 +38,9 @@ module Readings {
     // Some watches do not have every reading, and asking for a missing one
     // crashes. monkey.jungle lists them, for the phone settings.
     function isAvailable(field as Number) as Boolean {
-        var info = ActivityMonitor.getInfo();
         switch (field) {
-            case FIELD_FLOORS: return info has :floorsClimbed;
-            case FIELD_RECOVERY_TIME: return info has :timeToRecovery;
+            case FIELD_FLOORS: return ActivityMonitor.getInfo() has :floorsClimbed;
+            case FIELD_RECOVERY_TIME: return ActivityMonitor.getInfo() has :timeToRecovery;
         }
         return true;
     }
@@ -99,8 +98,8 @@ module Readings {
 
     // The watch cannot always measure stress, for example while moving, so
     // this falls back to the last score.
-    function stress() as Number? {
-        var score = ActivityMonitor.getInfo().stressScore;
+    function stress(info as ActivityMonitor.Info) as Number? {
+        var score = info.stressScore;
         if (score != null) {
             return score;
         }
@@ -117,8 +116,8 @@ module Readings {
 
     // This week's total, like Garmin's weekly goal. The watch has already
     // counted vigorous minutes twice.
-    function intensityMinutes() as Number? {
-        var week = ActivityMonitor.getInfo().activeMinutesWeek;
+    function intensityMinutes(info as ActivityMonitor.Info) as Number? {
+        var week = info.activeMinutesWeek;
         return week == null ? null : week.total;
     }
 
@@ -140,11 +139,12 @@ module Readings {
         return "";
     }
 
-    function value(field as Number) as String {
+    // The caller passes the activity data, so that a redraw reads it only once
+    // for all panels.
+    function value(field as Number, info as ActivityMonitor.Info) as String {
         if (!isAvailable(field)) {
             return NO_VALUE;
         }
-        var info = ActivityMonitor.getInfo();
         switch (field) {
             case FIELD_HEART_RATE: return orNoValue(heartRate());
             case FIELD_STEPS: return orNoValue(info.steps);
@@ -154,8 +154,8 @@ module Readings {
             case FIELD_FLOORS: return orNoValue(info.floorsClimbed);
             case FIELD_BODY_BATTERY: return orNoValue(bodyBattery());
             case FIELD_TEMPERATURE: return formatTemperature(temperature(), usesFahrenheit());
-            case FIELD_STRESS: return orNoValue(stress());
-            case FIELD_INTENSITY_MINUTES: return orNoValue(intensityMinutes());
+            case FIELD_STRESS: return orNoValue(stress(info));
+            case FIELD_INTENSITY_MINUTES: return orNoValue(intensityMinutes(info));
             case FIELD_RAIN_CHANCE: return withUnit(rainChance(), "%");
             case FIELD_RECOVERY_TIME: return withUnit(info.timeToRecovery, "h");
         }

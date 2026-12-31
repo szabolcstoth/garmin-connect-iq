@@ -1,3 +1,4 @@
+import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -92,10 +93,11 @@ function oldWeatherIsHidden(logger as Logger) as Boolean {
 
 (:test)
 function everyReadingHasText(logger as Logger) as Boolean {
+    var info = ActivityMonitor.getInfo();
     for (var field = 0; field < PanelSettings.FIELD_NAMES.size(); field++) {
-        logger.debug(Readings.label(field) + " = " + Readings.value(field));
+        logger.debug(Readings.label(field) + " = " + Readings.value(field, info));
         Test.assert(Readings.label(field).length() > 0);
-        Test.assert(Readings.value(field).length() > 0);
+        Test.assert(Readings.value(field, info).length() > 0);
     }
     return true;
 }
