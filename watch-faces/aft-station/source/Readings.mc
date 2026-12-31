@@ -33,7 +33,11 @@ module Readings {
     const NO_VALUE = "--";
     const LOW_BATTERY = 20;
     const WEATHER_MAX_AGE = 3 * 3600; // seconds
-    const STRESS_MAX_AGE = 3600;
+    const HISTORY_MAX_AGE = 3600;
+
+    typedef Samples as interface {
+        function next() as SensorHistory.SensorSample?;
+    };
 
     // Some watches do not have every reading, and asking for a missing one
     // crashes. monkey.jungle lists them, for the phone settings.
@@ -62,14 +66,28 @@ module Readings {
     }
 
     function bodyBattery() as Number? {
-        var sample = SensorHistory.getBodyBatteryHistory({
-            :period => 1,
+        return newestValue(SensorHistory.getBodyBatteryHistory(lastHour()), Time.now());
+    }
+
+    function lastHour() as { :period as Time.Duration, :order as SensorHistory.Order } {
+        return {
+            :period => new Time.Duration(HISTORY_MAX_AGE),
             :order => SensorHistory.ORDER_NEWEST_FIRST
-        }).next();
-        if (sample == null || sample.data == null) {
-            return null;
+        };
+    }
+
+    // The newest sample can be empty although an earlier one has a value, for
+    // example while moving. `samples` starts with the newest.
+    function newestValue(samples as Samples, now as Time.Moment) as Number? {
+        var sample = samples.next();
+        while (sample != null && isRecent(sample.when, now, HISTORY_MAX_AGE)) {
+            var data = sample.data;
+            if (data != null) {
+                return data.toNumber();
+            }
+            sample = samples.next();
         }
-        return (sample.data as Numeric).toNumber();
+        return null;
     }
 
     // Local air temperature in Celsius. It comes from the phone, so it is
@@ -103,15 +121,7 @@ module Readings {
         if (score != null) {
             return score;
         }
-        var sample = SensorHistory.getStressHistory({
-            :period => 1,
-            :order => SensorHistory.ORDER_NEWEST_FIRST
-        }).next();
-        if (sample == null || sample.data == null
-                || !isRecent(sample.when, Time.now(), STRESS_MAX_AGE)) {
-            return null;
-        }
-        return (sample.data as Numeric).toNumber();
+        return newestValue(SensorHistory.getStressHistory(lastHour()), Time.now());
     }
 
     // This week's total, like Garmin's weekly goal. The watch has already

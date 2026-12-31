@@ -95,6 +95,9 @@ Raise the version for each upload to the store, not for each commit:
 - Before writing a function, look for one that already does the job.
 - Read sensor and activity data once per redraw where possible, and pass it on to the
   functions that need it.
+- For a reading that the watch does not always have, such as stress, show the newest
+  value that is still recent, not only the newest sample, which can be empty. Set an
+  age limit for each reading, and show `--` only if there is no value within it.
 - Measure before changing code only to make it faster. Reading the activity data once
   instead of ten times made no measurable difference in the simulator.
 

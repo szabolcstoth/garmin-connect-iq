@@ -2,6 +2,7 @@ import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Test;
 import Toybox.Time;
@@ -88,6 +89,41 @@ function oldWeatherIsHidden(logger as Logger) as Boolean {
     Test.assert(!Readings.isRecent(null, now, Readings.WEATHER_MAX_AGE));
     Test.assert(Readings.isRecent(new Time.Moment(1000000 - 3 * 3600), now, Readings.WEATHER_MAX_AGE));
     Test.assert(!Readings.isRecent(new Time.Moment(1000000 - 3 * 3600 - 1), now, Readings.WEATHER_MAX_AGE));
+    return true;
+}
+
+// Stands in for the history of a watch: a value or null for each age in seconds.
+(:test)
+class FakeSamples {
+    private var _samples as Array<[Number, Numeric?]>;
+    private var _next as Number = 0;
+
+    function initialize(samples as Array<[Number, Numeric?]>) {
+        _samples = samples;
+    }
+
+    function next() as SensorHistory.SensorSample? {
+        if (_next >= _samples.size()) {
+            return null;
+        }
+        var sample = new SensorHistory.SensorSample();
+        sample.when = new Time.Moment(1000000 - _samples[_next][0]);
+        sample.data = _samples[_next][1] as Number or Float or Null;
+        _next++;
+        return sample;
+    }
+}
+
+(:test)
+function emptySamplesAreSkipped(logger as Logger) as Boolean {
+    var now = new Time.Moment(1000000);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, 25], [240, 31]]), now), 25);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, null], [240, null], [420, 31.0]]), now), 31);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, 0], [240, 31]]), now), 0);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, null], [3600, 31]]), now), 31);
+    Test.assert(Readings.newestValue(new FakeSamples([[60, null], [3601, 31]]), now) == null);
+    Test.assert(Readings.newestValue(new FakeSamples([[60, null]]), now) == null);
+    Test.assert(Readings.newestValue(new FakeSamples([]), now) == null);
     return true;
 }
 

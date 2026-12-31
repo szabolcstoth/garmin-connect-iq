@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (not released yet)
+
+- Fixed: stress and Body Battery could show `--` although there was a value a few
+  minutes earlier. They now show the newest value of the last hour.
+- Body Battery no longer shows a value that is older than an hour.
+
 ## 1.2.0 (2026-12-31)
 
 - Four new readings for the panels: stress, intensity minutes of the week, rain
