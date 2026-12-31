@@ -1,6 +1,7 @@
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Test;
@@ -443,6 +444,26 @@ function timeAndDateFitTheirFrames(logger as Logger) as Boolean {
     var date = dc.getTextWidthInPixels("MON 28 MAY", dateFont);
     logger.debug("time " + time + " of " + 206 * scale + ", date " + date + " of " + 122 * scale);
     return time <= 190 * scale && date <= 106 * scale;
+}
+
+// The gap at the top of the ring is 11 degrees wide on each side of 12 o'clock. It is
+// narrower further down, so this looks at the lower edge of each text. The positions
+// are those in drawNotifications.
+(:test)
+function notificationsFitTheGap(logger as Logger) as Boolean {
+    var labelFont = WatchUi.loadResource(Rez.Fonts.Label) as WatchUi.FontResource;
+    var dateFont = WatchUi.loadResource(Rez.Fonts.Date) as WatchUi.FontResource;
+    var bitmap = Graphics.createBufferedBitmap({:width => 8, :height => 8}).get() as Graphics.BufferedBitmap;
+    var dc = bitmap.getDc();
+    var scale = System.getDeviceSettings().screenWidth / 260.0;
+    var count = Readings.notificationText(100) as String;
+    var label = dc.getTextWidthInPixels("MSG", labelFont) / scale;
+    var number = dc.getTextWidthInPixels(count, dateFont) / scale;
+    var slope = 2 * Math.tan(Math.toRadians(11));
+    var labelRoom = (130 - 11 - 5) * slope - 4;
+    var numberRoom = (130 - 25 - 5) * slope - 4;
+    logger.debug("MSG " + label + " of " + labelRoom + ", " + count + " " + number + " of " + numberRoom);
+    return label <= labelRoom && number <= numberRoom;
 }
 
 // The step from the last position back to the first counts too.
