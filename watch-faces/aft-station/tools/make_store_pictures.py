@@ -14,13 +14,11 @@ Replace them when the look changes.
 """
 
 import math
-import re
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
+from make_settings import FACE, choices
 from PIL import Image, ImageDraw, ImageFont
 
-FACE = Path(__file__).resolve().parent.parent
 TTF = FACE / "tools" / "fonts"
 SCREENSHOTS = FACE / "tools" / "pictures"
 DOCS = FACE / "docs"
@@ -105,14 +103,9 @@ class Canvas:
 
 
 def count_readings():
-    code = (FACE / "source" / "Readings.mc").read_text()
-    return len(re.findall(r"\bFIELD_\w+\s*=", code))
-
-
-def count_ring_readings():
-    code = (FACE / "source" / "Readings.mc").read_text()
-    listed = re.search(r"const RING_FIELDS = \[(.*?)\]", code, re.DOTALL)[1]
-    return len(re.findall(r"FIELD_\w+", listed))
+    """Return how many readings a panel and a side of the ring can show."""
+    panel, ring = choices()
+    return len(panel) - 1, len(ring)  # a panel also offers "Off"
 
 
 def count_watches():
@@ -147,7 +140,7 @@ def make_hero_image():
 
     panels = (
         ("PANELS", 3, BRIGHT),
-        ("READINGS", count_readings(), BRIGHT),
+        ("READINGS", count_readings()[0], BRIGHT),
         ("WATCHES", count_watches(), SKY),
     )
     for i, (label, value, colour) in enumerate(panels):
@@ -173,7 +166,8 @@ def make_guide():
 
     # The points are on the 260 px screen that the watch face is written for. The last
     # number moves a box up, to make room for the one below it.
-    others = count_ring_readings() - 1
+    readings, ring_readings = count_readings()
+    others = ring_readings - 1
     notes = (
         ("left", 69, 50, "DATE", "day and month", 0),
         ("left", 27, 108, "TIME", "12 or 24 hours", 0),
@@ -187,7 +181,7 @@ def make_guide():
             224,
             175,
             "3 PANELS",
-            f"{count_readings()} readings, or turned off",
+            f"{readings} readings, or turned off",
             38,
         ),
         ("right", 180, 229.5, "MOVE REMINDER", "after sitting too long", 64),
