@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.1 (not released yet)
+## 1.3.1 (2026-12-31)
 
 - Each side of the ring can show another reading: steps, battery, Body Battery, stress,
   rain chance, floors climbed or intensity minutes. Steps and battery are the default.

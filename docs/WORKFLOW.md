@@ -73,7 +73,8 @@ Aft Station. Build commands and release steps are in the main
 - **Start with a labelled picture** that explains every part. New users do not know
   what an unlabelled ring or bar means.
 - **Add plain screenshots:** the normal screen, other settings, alerts, always-on.
-  The upload form takes screen images under 150 KB, the labelled picture included.
+  The upload form takes up to five screen images under 150 KB each, the labelled
+  picture included.
 - **Make a cover of 500 x 500,** under 300 KB. It is the icon in the store's lists.
   Garmin's [guidelines](https://developer.garmin.com/brand-guidelines/connect-iq)
   ask for a solid background that is not black, 10 px of space around the edge and
@@ -144,9 +145,9 @@ Tried with Aft Station, up to the approval of the public version.
     has no "Beta App" checkbox. It keeps the old texts and pictures, so replace the
     description, "What's New" and any picture that changed. The new texts were public
     right after the upload, while the store still offered the old version and its list
-    of watches. This happened with Aft Station 1.1.0 and 1.2.0. The page may show
-    "Version update pending" and say that the approval can take up to 2 hours. Both
-    times, the new version followed within an hour.
+    of watches. This happened with Aft Station 1.1.0, 1.2.0 and 1.3.1. The page may show
+    "Version update pending" and say that the approval can take up to 2 hours, but it did
+    not for 1.3.1. Each time, the new version followed within an hour.
     The Connect IQ Store app on the watch may show "Version: Unknown" for an app. That
     is not a mistake in the manifest: the version is in the store package, but not in
     the program on the watch.
