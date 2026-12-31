@@ -96,6 +96,7 @@ background to the design is in `docs/DESIGN_REFERENCES.md`.
 ## Privacy
 
 The watch face reads your activity data, sensor history, heart rate zones, local
-weather, and sunrise and sunset times only to display them. It does not store or
-send anything. The watch may ask to "Read and display data from other apps": this is only
-for the sunrise and sunset times, which come from the watch itself.
+weather, sunrise and sunset times, the number of notifications and whether the phone is
+connected, only to display them. It does not store or send anything. The watch may ask
+to "Read and display data from other apps": this is only for the sunrise and sunset
+times, which come from the watch itself.

@@ -30,8 +30,8 @@ Supported watches
 
 Not every watch offers all readings: floors climbed is missing on the Forerunner 70 and vívoactive 5 and 6, and recovery time on the Venu 2, 2S, 2 Plus, 3 and 3S and the vívoactive 5. The settings leave them out there.
 
-Privacy: the watch face reads your activity data, sensor history, heart rate zones, local weather, and sunrise and sunset times only to show them on the watch. It does not store or send anything.
-The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery and stress, and your profile only for heart rate zones. The watch may ask to "Read and display data from other apps": this is only for the sunrise and sunset times, which come from the watch itself.
+Privacy: the watch face reads your activity data, sensor history, heart rate zones, local weather, sunrise and sunset times, the number of notifications and whether the phone is connected, only to show them on the watch. It does not store or send anything.
+The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery, stress and heart rate, and your profile only for heart rate zones. The watch may ask to "Read and display data from other apps": this is only for the sunrise and sunset times, which come from the watch itself.
 Privacy notice: https://github.com/szabolcstoth/garmin-connect-iq/blob/main/watch-faces/aft-station/README.md#privacy
 
 Questions or problems? Open an issue on GitHub: https://github.com/szabolcstoth/garmin-connect-iq
