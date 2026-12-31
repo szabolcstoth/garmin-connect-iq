@@ -62,7 +62,8 @@ as `1.2.0`. The compiler rejects `1.2`.
 - First number: a redesign, or settings that no longer carry over.
 - `0.9.x` is for beta versions. The first public release is `1.0.0`.
 
-Raise the version for each upload to the store, not for each commit:
+Raise the version for each upload to the store, not for each commit. The store refuses
+a version that it already has, also for a beta:
 
 1. Run the unit tests, even if the last change was small.
 2. Set the version in `manifest.xml` and describe the changes in the `CHANGELOG.md` of
