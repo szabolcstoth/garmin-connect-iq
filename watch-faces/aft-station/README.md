@@ -45,7 +45,7 @@ green readings in blue frames on black.
 | Stress | `STRESS` | From 0 to 100. The last score of the past hour if there is no current one |
 | Intensity minutes | `INTENS` | This week's total, with vigorous minutes counted twice |
 | Rain chance | `RAIN` | Local weather from the phone |
-| Recovery time | `RECOV` | In hours. Not on the Venu 2, 2 Plus, 3 and 3S, and the vívoactive 5 |
+| Recovery time | `RECOV` | In hours. Not on the Venu 2, 2S, 2 Plus, 3 and 3S, and the vívoactive 5 |
 | Sunrise and sunset | `SUNRISE` or `SUNSET` | The time of whichever comes next. `SUN` if the watch knows neither |
 
 The settings leave out the readings that a watch does not offer to watch faces. A
@@ -56,8 +56,8 @@ so when the weather is more than three hours old.
 
 | Series | Models | Screen |
 |---|---|---|
-| Forerunner | 255, 255 Music, 955 | MIP |
-| Forerunner | 70, 165, 165 Music, 170, 170 Music, 265, 570, 965, 970 | AMOLED |
+| Forerunner | 255, 255S and their Music versions, 955 | MIP |
+| Forerunner | 70, 165, 165 Music, 170, 170 Music, 265, 265S, 570, 965, 970 | AMOLED |
 | fēnix 7 | 7, 7S, 7X and their Pro versions | MIP |
 | fēnix 8 | Solar 47 and 51 mm | MIP |
 | fēnix 8 | 8, 8 Pro, E | AMOLED |
@@ -71,7 +71,7 @@ so when the weather is more than three hours old.
 | Enduro | 2, 3 | MIP |
 | D2 | Air X15, Mach 1 Pro | AMOLED |
 | Instinct | 3 AMOLED 45 and 50 mm | AMOLED |
-| Venu | 2, 2 Plus, 3, 3S, 4 | AMOLED |
+| Venu | 2, 2S, 2 Plus, 3, 3S, 4 | AMOLED |
 | vívoactive | 5, 6 | AMOLED |
 
 `manifest.xml` has the exact list. It has no separate entries for the tactix,

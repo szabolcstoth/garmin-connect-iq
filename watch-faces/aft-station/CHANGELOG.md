@@ -8,6 +8,8 @@
   watch, so Aft Station does not need your position, but it asks for the permission to
   read complications.
 - The row of three panels is slightly wider, to make room for the time.
+- Support for four more watch models: Forerunner 255S, 255S Music and 265S, and Venu 2S.
+  The Venu 2S has no recovery time.
 - Body Battery turns red at 20 or below, and stress above 75, like a low battery.
 - If the battery is not on the ring or in a panel, a red battery icon appears at the
   bottom at 20% or below.

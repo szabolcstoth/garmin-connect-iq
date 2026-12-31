@@ -6,6 +6,7 @@ fr70.resourcePath = $(fr70.resourcePath);resources-no-floors
 vivoactive6.resourcePath = $(vivoactive6.resourcePath);resources-no-floors
 venu2.resourcePath = $(venu2.resourcePath);resources-no-recovery-time
 venu2plus.resourcePath = $(venu2plus.resourcePath);resources-no-recovery-time
+venu2s.resourcePath = $(venu2s.resourcePath);resources-no-recovery-time
 venu3.resourcePath = $(venu3.resourcePath);resources-no-recovery-time
 venu3s.resourcePath = $(venu3s.resourcePath);resources-no-recovery-time
 vivoactive5.resourcePath = $(vivoactive5.resourcePath);resources-no-floors-no-recovery-time

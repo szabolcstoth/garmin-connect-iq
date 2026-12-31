@@ -48,10 +48,15 @@ FONTS = {
     },
 }
 SCREENS = {"resources": 260} | {
-    f"resources-round-{size}x{size}": size for size in (240, 280, 390, 416, 454, 466)
+    f"resources-round-{size}x{size}": size
+    for size in (218, 240, 280, 360, 390, 416, 454, 466)
 }
 # Rounding to whole pixels makes these too wide for the tightest panels.
-CAPS_OVERRIDE = {("console_value", 466): 26}
+CAPS_OVERRIDE = {
+    ("console_value", 218): 12,
+    ("console_value", 360): 20,
+    ("console_value", 466): 26,
+}
 SHEET_WIDTH = 512
 OVERSAMPLE = 8
 MARGIN = 4  # px around a glyph while drawing it
