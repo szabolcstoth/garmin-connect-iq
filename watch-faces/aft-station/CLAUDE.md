@@ -25,7 +25,9 @@ and Enduro watches with MIP screens (218, 240, 260 and 280 px) and AMOLED screen
 - `resources-no-.../`: the phone settings for watches that lack a reading.
   `monkey.jungle` says which watch uses which.
 - `tools/make_settings.py`: generates the phone settings, in `resources/` and in the
-  folders above. Do not edit the `settings.xml` files by hand.
+  folders above, and the defaults in `properties.xml`, from `Readings.mc` and
+  `PanelSettings.mc`. Do not edit the `settings.xml` and `properties.xml` files by hand.
+  With `--check`, it only says whether they are up to date.
 - `tools/check_readings.py`: compares `monkey.jungle` with the device files of the SDK,
   and finds watches that lack a reading.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in

@@ -83,16 +83,16 @@ class AftStationView extends WatchUi.WatchFace {
         }
 
         var snapshot = new Readings.Snapshot();
-        var left = PanelSettings.chosenField("LeftRing");
-        var right = PanelSettings.chosenField("RightRing");
+        var left = PanelSettings.chosenField(PanelSettings.LEFT_RING);
+        var right = PanelSettings.chosenField(PanelSettings.RIGHT_RING);
 
         // Both sides start at the bottom.
         drawRingSide(dc, left, snapshot, 191, 10, GREEN, DARK_GREEN);
         drawRingSide(dc, right, snapshot, 161, -10, SKY, NAVY);
         drawStatusIcons(dc,
             Readings.needsBatteryIcon([left, right].addAll(fields), Readings.battery()),
-            PanelSettings.isOn("PhoneConnection") && Readings.phoneIsAway());
-        if (PanelSettings.isOn("Notifications")) {
+            PanelSettings.isOn(PanelSettings.PHONE_CONNECTION) && Readings.phoneIsAway());
+        if (PanelSettings.isOn(PanelSettings.NOTIFICATIONS)) {
             drawNotifications(dc,
                 Readings.notificationText(System.getDeviceSettings().notificationCount));
         }

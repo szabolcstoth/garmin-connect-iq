@@ -6,6 +6,20 @@ import Toybox.WatchUi;
 // in the phone app, which are not available for faces copied over by USB.
 module PanelSettings {
 
+    // The names of the settings. tools/make_settings.py reads these, the lists and the
+    // defaults, and generates properties.xml and the phone settings from them.
+    const LEFT_PANEL = "LeftPanel";
+    const MIDDLE_PANEL = "MiddlePanel";
+    const RIGHT_PANEL = "RightPanel";
+    const LEFT_RING = "LeftRing";
+    const RIGHT_RING = "RightRing";
+    const NOTIFICATIONS = "Notifications";
+    const PHONE_CONNECTION = "PhoneConnection";
+
+    const PANELS = [LEFT_PANEL, MIDDLE_PANEL, RIGHT_PANEL] as Array<String>;
+    const RINGS = [LEFT_RING, RIGHT_RING] as Array<String>;
+    const SWITCHES = [NOTIFICATIONS, PHONE_CONNECTION] as Array<String>; // on by default
+
     // Every reading needs an entry here.
     const FIELD_NAMES = {
         Readings.FIELD_HEART_RATE => Rez.Strings.HeartRate,
@@ -24,11 +38,11 @@ module PanelSettings {
     } as Dictionary<Number, ResourceId>;
 
     const DEFAULTS = {
-        "LeftPanel" => Readings.FIELD_HEART_RATE,
-        "MiddlePanel" => Readings.FIELD_STEPS,
-        "RightPanel" => Readings.FIELD_BATTERY,
-        "LeftRing" => Readings.FIELD_STEPS,
-        "RightRing" => Readings.FIELD_BATTERY
+        LEFT_PANEL => Readings.FIELD_HEART_RATE,
+        MIDDLE_PANEL => Readings.FIELD_STEPS,
+        RIGHT_PANEL => Readings.FIELD_BATTERY,
+        LEFT_RING => Readings.FIELD_STEPS,
+        RIGHT_RING => Readings.FIELD_BATTERY
     } as Dictionary<String, Number>;
 
     // The reading chosen for a panel or a side of the ring, or its default if the
@@ -46,8 +60,7 @@ module PanelSettings {
         return fallback == null ? Readings.FIELD_HEART_RATE : fallback;
     }
 
-    // Whether the switch "Notifications" or "PhoneConnection" is on. It is, unless it was
-    // turned off.
+    // Whether one of the SWITCHES is on. It is, unless it was turned off.
     function isOn(property as String) as Boolean {
         try {
             var chosen = Application.Properties.getValue(property);
@@ -59,23 +72,18 @@ module PanelSettings {
         return true;
     }
 
-    function isRing(property as String) as Boolean {
-        return property.equals("LeftRing") || property.equals("RightRing");
-    }
-
     // A side of the ring cannot be off, and shows only some of the readings.
     function isChoice(property as String, field as Number) as Boolean {
-        var known = isRing(property) ? Readings.RING_FIELDS.indexOf(field) != -1
+        var known = RINGS.indexOf(property) != -1 ? Readings.RING_FIELDS.indexOf(field) != -1
             : field == Readings.PANEL_OFF || FIELD_NAMES.hasKey(field);
         return known && Readings.isAvailable(field);
     }
 
     // The readings to show in the panels from left to right, without the panels that are off.
     function shownFields() as Array<Number> {
-        var panels = ["LeftPanel", "MiddlePanel", "RightPanel"] as Array<String>;
         var fields = [] as Array<Number>;
-        for (var i = 0; i < panels.size(); i++) {
-            var field = chosenField(panels[i]);
+        for (var i = 0; i < PANELS.size(); i++) {
+            var field = chosenField(PANELS[i]);
             if (field != Readings.PANEL_OFF) {
                 fields.add(field);
             }
@@ -100,13 +108,13 @@ module PanelSettings {
 
     function panelMenu() as Menu2 {
         var menu = new WatchUi.Menu2({:title => WatchUi.loadResource(Rez.Strings.AppName) as String});
-        menu.addItem(panelItem(Rez.Strings.LeftPanel, "LeftPanel"));
-        menu.addItem(panelItem(Rez.Strings.MiddlePanel, "MiddlePanel"));
-        menu.addItem(panelItem(Rez.Strings.RightPanel, "RightPanel"));
-        menu.addItem(panelItem(Rez.Strings.LeftRing, "LeftRing"));
-        menu.addItem(panelItem(Rez.Strings.RightRing, "RightRing"));
-        menu.addItem(switchItem(Rez.Strings.Notifications, "Notifications"));
-        menu.addItem(switchItem(Rez.Strings.PhoneConnection, "PhoneConnection"));
+        menu.addItem(panelItem(Rez.Strings.LeftPanel, LEFT_PANEL));
+        menu.addItem(panelItem(Rez.Strings.MiddlePanel, MIDDLE_PANEL));
+        menu.addItem(panelItem(Rez.Strings.RightPanel, RIGHT_PANEL));
+        menu.addItem(panelItem(Rez.Strings.LeftRing, LEFT_RING));
+        menu.addItem(panelItem(Rez.Strings.RightRing, RIGHT_RING));
+        menu.addItem(switchItem(Rez.Strings.Notifications, NOTIFICATIONS));
+        menu.addItem(switchItem(Rez.Strings.PhoneConnection, PHONE_CONNECTION));
         return menu;
     }
 

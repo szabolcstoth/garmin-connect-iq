@@ -220,13 +220,13 @@ function unitsNeedAValue(logger as Logger) as Boolean {
 // A stored choice that this watch does not have falls back like a bad one.
 (:test)
 function onlyAvailableReadingsAreOffered(logger as Logger) as Boolean {
-    var choices = PanelSettings.choices("RightPanel");
-    var saved = PanelSettings.chosenField("RightPanel");
+    var choices = PanelSettings.choices(PanelSettings.RIGHT_PANEL);
+    var saved = PanelSettings.chosenField(PanelSettings.RIGHT_PANEL);
     var ok = choices[choices.size() - 1] == Readings.PANEL_OFF;
     for (var field = 0; field < PanelSettings.FIELD_NAMES.size(); field++) {
         var available = Readings.isAvailable(field);
-        Application.Properties.setValue("RightPanel", field);
-        var used = PanelSettings.chosenField("RightPanel");
+        Application.Properties.setValue(PanelSettings.RIGHT_PANEL, field);
+        var used = PanelSettings.chosenField(PanelSettings.RIGHT_PANEL);
         if (!available) {
             logger.debug("not on this watch: " + PanelSettings.fieldName(field));
         }
@@ -236,28 +236,28 @@ function onlyAvailableReadingsAreOffered(logger as Logger) as Boolean {
             ok = false;
         }
     }
-    Application.Properties.setValue("RightPanel", saved);
+    Application.Properties.setValue(PanelSettings.RIGHT_PANEL, saved);
     return ok;
 }
 
 (:test)
 function ringOffersOnlyItsReadings(logger as Logger) as Boolean {
-    var choices = PanelSettings.choices("LeftRing");
-    var saved = PanelSettings.chosenField("LeftRing");
+    var choices = PanelSettings.choices(PanelSettings.LEFT_RING);
+    var saved = PanelSettings.chosenField(PanelSettings.LEFT_RING);
     var ok = choices.indexOf(Readings.PANEL_OFF) == -1;
     var fields = PanelSettings.FIELD_NAMES.keys() as Array<Number>;
     fields.add(Readings.PANEL_OFF);
     for (var i = 0; i < fields.size(); i++) {
         var field = fields[i];
         var offered = Readings.RING_FIELDS.indexOf(field) != -1 && Readings.isAvailable(field);
-        Application.Properties.setValue("LeftRing", field);
+        Application.Properties.setValue(PanelSettings.LEFT_RING, field);
         if ((choices.indexOf(field) != -1) != offered
-                || PanelSettings.chosenField("LeftRing") != (offered ? field : Readings.FIELD_STEPS)) {
+                || PanelSettings.chosenField(PanelSettings.LEFT_RING) != (offered ? field : Readings.FIELD_STEPS)) {
             logger.error(PanelSettings.fieldName(field) + " is wrong");
             ok = false;
         }
     }
-    Application.Properties.setValue("LeftRing", saved);
+    Application.Properties.setValue(PanelSettings.LEFT_RING, saved);
     return ok;
 }
 
@@ -322,7 +322,7 @@ function notificationCounts(logger as Logger) as Boolean {
 
 (:test)
 function switchesCanBeOff(logger as Logger) as Boolean {
-    var switches = ["Notifications", "PhoneConnection"] as Array<String>;
+    var switches = PanelSettings.SWITCHES;
     for (var i = 0; i < switches.size(); i++) {
         var saved = PanelSettings.isOn(switches[i]);
         Application.Properties.setValue(switches[i], false);
@@ -340,12 +340,12 @@ function switchesCanBeOff(logger as Logger) as Boolean {
 
 (:test)
 function badSettingsFallBack(logger as Logger) as Boolean {
-    var saved = PanelSettings.chosenField("RightPanel");
-    Application.Properties.setValue("RightPanel", Readings.FIELD_DISTANCE);
-    var valid = PanelSettings.chosenField("RightPanel");
-    Application.Properties.setValue("RightPanel", 99);
-    var invalid = PanelSettings.chosenField("RightPanel");
-    Application.Properties.setValue("RightPanel", saved);
+    var saved = PanelSettings.chosenField(PanelSettings.RIGHT_PANEL);
+    Application.Properties.setValue(PanelSettings.RIGHT_PANEL, Readings.FIELD_DISTANCE);
+    var valid = PanelSettings.chosenField(PanelSettings.RIGHT_PANEL);
+    Application.Properties.setValue(PanelSettings.RIGHT_PANEL, 99);
+    var invalid = PanelSettings.chosenField(PanelSettings.RIGHT_PANEL);
+    Application.Properties.setValue(PanelSettings.RIGHT_PANEL, saved);
     Test.assertEqual(valid, Readings.FIELD_DISTANCE);
     Test.assertEqual(invalid, Readings.FIELD_BATTERY);
     Test.assertEqual(PanelSettings.chosenField("NoSuchPanel"), Readings.FIELD_HEART_RATE);
@@ -354,17 +354,17 @@ function badSettingsFallBack(logger as Logger) as Boolean {
 
 (:test)
 function panelsCanBeOff(logger as Logger) as Boolean {
-    var panels = ["LeftPanel", "MiddlePanel", "RightPanel"] as Array<String>;
+    var panels = PanelSettings.PANELS;
     var saved = [] as Array<Number>;
     for (var i = 0; i < 3; i++) {
         saved.add(PanelSettings.chosenField(panels[i]));
         Application.Properties.setValue(panels[i], Readings.FIELD_STEPS + i);
     }
     var three = PanelSettings.shownFields();
-    Application.Properties.setValue("MiddlePanel", Readings.PANEL_OFF);
+    Application.Properties.setValue(PanelSettings.MIDDLE_PANEL, Readings.PANEL_OFF);
     var two = PanelSettings.shownFields();
-    Application.Properties.setValue("LeftPanel", Readings.PANEL_OFF);
-    Application.Properties.setValue("RightPanel", Readings.PANEL_OFF);
+    Application.Properties.setValue(PanelSettings.LEFT_PANEL, Readings.PANEL_OFF);
+    Application.Properties.setValue(PanelSettings.RIGHT_PANEL, Readings.PANEL_OFF);
     var none = PanelSettings.shownFields();
     for (var i = 0; i < 3; i++) {
         Application.Properties.setValue(panels[i], saved[i]);
