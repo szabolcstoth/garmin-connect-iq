@@ -87,6 +87,17 @@ Raise the version for each upload to the store, not for each commit:
 - Issues planned for a version get its milestone, such as `Aft Station 1.3.0`. Ideas
   without a version get none.
 
+## Code rules
+
+- Keep each fact in one place, such as a list, a number or a calculation. If a script
+  or another file needs it too, read it from there or generate it. If a copy can't be
+  avoided, add a test or a check that fails when the two differ.
+- Before writing a function, look for one that already does the job.
+- Read sensor and activity data once per redraw where possible, and pass it on to the
+  functions that need it.
+- Measure before changing code only to make it faster. Reading the activity data once
+  instead of ten times made no measurable difference in the simulator.
+
 ## Things to know
 
 - The simulator can stay in test mode after a test run. The next normal build then
