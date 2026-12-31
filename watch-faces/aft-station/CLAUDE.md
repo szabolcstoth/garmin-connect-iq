@@ -25,6 +25,8 @@ and Enduro watches with MIP screens (240, 260 and 280 px) and AMOLED screens (39
   `monkey.jungle` says which watch uses which.
 - `tools/make_settings.py`: generates the phone settings, in `resources/` and in the
   folders above. Do not edit the `settings.xml` files by hand.
+- `tools/check_readings.py`: compares `monkey.jungle` with the device files of the SDK,
+  and finds watches that lack a reading.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
   `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
   See "Font script" below.
@@ -111,9 +113,11 @@ These steps are still done by hand:
   documentation are not always right. `everyReadingHasText` and
   `onlyAvailableReadingsAreOffered` find it, so run the tests on each new watch.
   The `.debug.xml` file of each watch, in the `Devices` folder that the SDK Manager
-  downloads to, lists what it supports. For 1.2.0, it agreed with every test.
+  downloads to, lists what it supports. `tools/check_readings.py` reads it for all
+  watches at once. For 1.2.0, it agreed with every test.
 - To add a watch, add its id to `manifest.xml`. If it lacks a reading, add it to
-  `Readings.isAvailable` and `monkey.jungle`. If its launcher icon has another size
+  `Readings.isAvailable` and `monkey.jungle`; `tools/check_readings.py` says which
+  ones it lacks. If its launcher icon has another size
   than the one for its screen, add a folder such as `resources-venu3/`. A new
   screen size also needs an entry in `tools/make_fonts.py`, a resource folder with
   `fonts.xml`, and a watch in `test-watches.txt`, since the tests check that the text
