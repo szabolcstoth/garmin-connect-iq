@@ -1,15 +1,18 @@
 Aft Station is a digital watch face styled like a glowing control console: green readings in blue frames on black.
 
 • Large time and date, in 24-hour format or 12-hour with AM and PM, to match your watch
-• Step goal progress on the left of the ring, battery on the right
-• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery, temperature, stress, intensity minutes, rain chance or recovery time. Each one can also be turned off
+• A ring with step goal progress on the left and battery on the right. Each side can show another reading instead: steps, battery, Body Battery, stress, rain chance, floors climbed or intensity minutes
+• Three configurable panels: heart rate, steps, battery, calories, distance, floors climbed, Body Battery, temperature, stress, intensity minutes, rain chance, recovery time, or the next sunrise or sunset. Each one can also be turned off
 • Heart rate zone bar with five cells
 • Move reminder: up to three red strikes when you have been still too long, hidden the rest of the time
-• Battery display turns red at 20% or below
+• Battery and Body Battery turn red at 20 or below, and stress above 75
+• A red battery icon at 20% or below, if the battery is not on the ring or in a panel
+• Number of phone notifications at the top, under MSG. It is hidden when there are none, and can be turned off
+• A crossed-out phone while the watch has no connection to the phone. It can be turned off
 • Dim always-on screen for AMOLED watches
 
-How to change the panels
-• On the watch: hold UP (button B on the Venu 3), choose Watch Face, select Aft Station, then Customize or the edit icon. Pick a panel, then what it should show, or Off to hide it.
+How to change the panels, the ring and the icons
+• On the watch: hold UP (button B on the Venu 3), choose Watch Face, select Aft Station, then Customize or the edit icon. Pick a panel or a side of the ring, then what it should show. A panel can also be Off. Notifications and Phone connection are switches.
 • On the phone: open Aft Station in the Connect IQ app, tap Settings, choose the readings and save. The watch must be connected to the phone.
 
 Temperature or rain chance shows "--"? The last weather update is more than three hours old, or there is none yet. Sync the watch with your phone.
@@ -27,8 +30,8 @@ Supported watches
 
 Not every watch offers all readings: floors climbed is missing on the Forerunner 70 and vívoactive 5 and 6, and recovery time on the Venu 2, 2S, 2 Plus, 3 and 3S and the vívoactive 5. The settings leave them out there.
 
-Privacy: the watch face reads your activity data, sensor history, heart rate zones and local weather only to show them on the watch. It does not store or send anything.
-The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery and stress, and your profile only for heart rate zones.
+Privacy: the watch face reads your activity data, sensor history, heart rate zones, local weather, and sunrise and sunset times only to show them on the watch. It does not store or send anything.
+The Connect IQ app may ask for more than this, because Garmin groups the permissions. Aft Station uses sensor history only for Body Battery and stress, and your profile only for heart rate zones. The watch may ask to "Read and display data from other apps": this is only for the sunrise and sunset times, which come from the watch itself.
 Privacy notice: https://github.com/szabolcstoth/garmin-connect-iq/blob/main/watch-faces/aft-station/README.md#privacy
 
 Questions or problems? Open an issue on GitHub: https://github.com/szabolcstoth/garmin-connect-iq

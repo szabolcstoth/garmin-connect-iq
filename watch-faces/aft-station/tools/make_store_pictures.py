@@ -8,8 +8,8 @@ counts in the pictures come from the code and the manifest.
 The pictures of the watch face itself are screenshots from the simulator, on the
 fr965, cut to the round screen and converted to sRGB:
 - tools/pictures/face.png: the normal screen
-- tools/pictures/face-all-parts.png: with a heart rate and all move strikes, so that
-  the guide can point at every part
+- tools/pictures/face-all-parts.png: with a heart rate, move strikes, notifications, a
+  low battery and no phone, so that the guide can point at every part
 Replace them when the look changes.
 """
 
@@ -109,6 +109,12 @@ def count_readings():
     return len(re.findall(r"\bFIELD_\w+\s*=", code))
 
 
+def count_ring_readings():
+    code = (FACE / "source" / "Readings.mc").read_text()
+    listed = re.search(r"const RING_FIELDS = \[(.*?)\]", code, re.DOTALL)[1]
+    return len(re.findall(r"FIELD_\w+", listed))
+
+
 def count_watches():
     return len(ET.parse(FACE / "manifest.xml").findall(".//{*}product"))
 
@@ -165,25 +171,40 @@ def make_guide():
     guide.circle(720, 360, size // 2 + 9, "black", outline=BLUE, line=4)
     guide.screenshot("face-all-parts.png", left, top, size)
 
-    # The points are on the 260 px screen that the watch face is written for.
+    # The points are on the 260 px screen that the watch face is written for. The last
+    # number moves a box up, to make room for the one below it.
+    others = count_ring_readings() - 1
     notes = (
-        ("left", 69, 50, "DATE", "day and month"),
-        ("left", 27, 108, "TIME", "12 or 24 hours"),
-        ("left", 12, 163, "STEP GOAL", "fills up from the bottom"),
-        ("left", 70, 216.5, "HEART RATE ZONE", "zones 1 to 5"),
-        ("right", 248, 95, "BATTERY", "turns red at 20%"),
-        ("right", 219, 170, "3 PANELS", f"{count_readings()} readings, or turned off"),
-        ("right", 180, 229.5, "MOVE REMINDER", "after sitting too long"),
+        ("left", 69, 50, "DATE", "day and month", 0),
+        ("left", 27, 108, "TIME", "12 or 24 hours", 0),
+        ("left", 12, 155, "LEFT RING", f"step goal or {others} others", 0),
+        ("left", 70, 216.5, "HEART RATE ZONE", "zones 1 to 5", 34),
+        ("left", 106.5, 245.5, "LOW BATTERY", "if not shown elsewhere", 0),
+        ("right", 143, 25, "NOTIFICATIONS", "hidden if there are none", 0),
+        ("right", 248, 95, "RIGHT RING", f"battery or {others} others", 0),
+        (
+            "right",
+            224,
+            175,
+            "3 PANELS",
+            f"{count_readings()} readings, or turned off",
+            38,
+        ),
+        ("right", 180, 229.5, "MOVE REMINDER", "after sitting too long", 64),
+        ("right", 153, 245.5, "NO PHONE", "while it is not connected", 0),
     )
     width, height = 330, 88
-    for side, x, y, title, description in notes:
+    for side, x, y, title, description, up in notes:
         x, y = left + x * size / 260, top + y * size / 260
         box = 24 if side == "left" else 1440 - 24 - width
         edge = box + width if side == "left" else box
-        guide.line([(edge, y), (x, y)], "black", 11)
-        guide.line([(edge, y), (x, y)], CYAN, 4)
-        guide.circle(x, y, 12, "black")
-        guide.circle(x, y, 8, CYAN)
+        bend = x - 2.5 * up if side == "left" else x + 2.5 * up
+        points = [(edge, y - up), (bend, y - up), (x, y)]
+        guide.line(points, "black", 11)
+        guide.line(points, CYAN, 4)
+        guide.circle(x, y, 9, "black")
+        guide.circle(x, y, 6, CYAN)
+        y -= up
         guide.block(box, y - height / 2, width, height, 24, "black")
         guide.frame(box, y - height / 2, width, height, 24)
         guide.text(box + width / 2, y - 15, title, 31, BRIGHT)
@@ -191,7 +212,7 @@ def make_guide():
 
     # Fewer colours, to stay under the store's limit of 150 KB.
     save(
-        guide.finish().point(lambda v: round(round(v / 255 * 31) * 255 / 31)),
+        guide.finish().point(lambda v: round(round(v / 255 * 15) * 255 / 15)),
         "store-guide.png",
     )
 

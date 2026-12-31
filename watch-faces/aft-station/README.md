@@ -5,13 +5,15 @@ green readings in blue frames on black.
 
 [Get it in the Connect IQ Store](https://apps.garmin.com/en-US/apps/2adec477-abf2-4bd0-9c0a-c1ed97920518)
 
-<img src="docs/store-guide.png" width="800" alt="The watch face with its parts labelled: date, time, step goal, heart rate zone, battery, three panels and move reminder">
+<img src="docs/store-guide.png" width="800" alt="The watch face with its parts labelled: date, time, both sides of the ring, heart rate zone, three panels, move reminder, notifications, low battery and no phone">
 
 | Normal | Other panels | Two panels |
 |---|---|---|
-| <img src="docs/screenshot.png" width="200" alt="Green time and date in blue frames, three panels below, and a segmented ring around the edge"> | <img src="docs/screenshot-other-panels.png" width="200" alt="The same screen with the panels set to calories, distance and Body Battery"> | <img src="docs/screenshot-two-panels.png" width="200" alt="The same screen with only two panels, heart rate and steps, centred below the time"> |
+| <img src="docs/screenshot.png" width="200" alt="Green time and date in blue frames, three panels below, and a segmented ring around the edge"> | <img src="docs/screenshot-other-panels.png" width="200" alt="The same screen with the panels set to calories, sunset and Body Battery"> | <img src="docs/screenshot-two-panels.png" width="200" alt="The same screen with only two panels, heart rate and steps, centred below the time"> |
 | **No panels** | **Move reminder** | **Always-on (AMOLED)** |
 | <img src="docs/screenshot-no-panels.png" width="200" alt="The same screen without panels, with the time in the middle and the heart rate zone bar right below it"> | <img src="docs/screenshot-move-reminder.png" width="200" alt="The same screen with two of three red strikes lit under the heart rate zone bar"> | <img src="docs/screenshot-always-on.png" width="200" alt="Only the time and date in dim green, on black"> |
+| **Alerts and icons** | | |
+| <img src="docs/screenshot-alerts.png" width="200" alt="Stress and Body Battery in red in the panels and on the ring, three notifications at the top, and a red battery and a crossed-out phone at the bottom"> | | |
 
 ## Features
 
@@ -95,4 +97,5 @@ background to the design is in `docs/DESIGN_REFERENCES.md`.
 
 The watch face reads your activity data, sensor history, heart rate zones, local
 weather, and sunrise and sunset times only to display them. It does not store or
-send anything.
+send anything. The watch may ask to "Read and display data from other apps": this is only
+for the sunrise and sunset times, which come from the watch itself.

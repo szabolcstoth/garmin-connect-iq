@@ -81,10 +81,12 @@ The watch face in them comes from two simulator screenshots in `tools/pictures/`
 After a change to the look, take new ones, and new `docs/screenshot*.png` files too.
 These steps are still done by hand:
 
-1. Run the watch face on the fr965, like the current ones. For the guide, temporarily
-   use a fixed heart rate, such as 128, so that some zone cells are lit.
+1. Run the watch face on the fr965, like the current ones. Use a
+   temporary copy with fixed values. For the guide, they have to show every part: a
+   heart rate zone, move strikes, notifications, the low battery icon and the phone icon.
 2. Capture the simulator window and convert it from the colour profile of the
-   display to sRGB.
+   display to sRGB. Set values a few steps next to 0, 85, 170 or 255 to exactly those,
+   which also makes the files much smaller.
 3. Cut out the round screen with a transparent background: 906 x 906 px for
    `tools/pictures/`, 454 x 454 px for `docs/`.
 
