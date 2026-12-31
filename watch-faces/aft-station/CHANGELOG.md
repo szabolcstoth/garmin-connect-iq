@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.2 (not released yet)
+## 1.3.2 (2026-12-31)
 
 - Fixed: without a live heart rate, the watch face could show an old one, or `--` although
   there was a value a few minutes earlier. It now shows the newest value of the last 10
