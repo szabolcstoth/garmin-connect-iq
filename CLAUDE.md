@@ -70,7 +70,7 @@ a version that it already has, also for a beta:
    the watch face, under a heading like `## 1.0.0 (not released yet)`.
 3. Export the package, and type the same version in the store's upload form. For a
    beta, upload the beta package and check "Beta App". For a public version, upload
-   the normal package and leave it unchecked.
+   the normal package. An update of the public app has no "Beta App" option.
    Commit the new version as `Prepare Aft Station 1.0.0`.
 4. Once the store has accepted the upload, tag the commit with the name of the
    watch face, such as `aft-station-v1.0.0`.
