@@ -300,15 +300,20 @@ function notificationCounts(logger as Logger) as Boolean {
 }
 
 (:test)
-function notificationsCanBeOff(logger as Logger) as Boolean {
-    var saved = PanelSettings.showsNotifications();
-    Application.Properties.setValue("Notifications", false);
-    var off = PanelSettings.showsNotifications();
-    Application.Properties.setValue("Notifications", true);
-    var on = PanelSettings.showsNotifications();
-    Application.Properties.setValue("Notifications", saved);
-    Test.assert(on);
-    Test.assert(!off);
+function switchesCanBeOff(logger as Logger) as Boolean {
+    var switches = ["Notifications", "PhoneConnection"] as Array<String>;
+    for (var i = 0; i < switches.size(); i++) {
+        var saved = PanelSettings.isOn(switches[i]);
+        Application.Properties.setValue(switches[i], false);
+        var off = PanelSettings.isOn(switches[i]);
+        Application.Properties.setValue(switches[i], true);
+        var on = PanelSettings.isOn(switches[i]);
+        Application.Properties.setValue(switches[i], saved);
+        logger.debug(switches[i]);
+        Test.assert(on);
+        Test.assert(!off);
+    }
+    Test.assert(PanelSettings.isOn("NoSuchSwitch"));
     return true;
 }
 

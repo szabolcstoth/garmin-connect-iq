@@ -15,7 +15,7 @@ from pathlib import Path
 FACE = Path(__file__).resolve().parent.parent
 PANELS = ("LeftPanel", "MiddlePanel", "RightPanel")
 RINGS = ("LeftRing", "RightRing")
-SWITCHES = ("Notifications",)
+SWITCHES = ("Notifications", "PhoneConnection")
 MISSING = {
     "resources": (),
     "resources-no-floors": ("Floors",),

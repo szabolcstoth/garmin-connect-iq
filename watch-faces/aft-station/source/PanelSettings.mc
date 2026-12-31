@@ -46,10 +46,11 @@ module PanelSettings {
         return fallback == null ? Readings.FIELD_HEART_RATE : fallback;
     }
 
-    // On unless it was turned off.
-    function showsNotifications() as Boolean {
+    // Whether the switch "Notifications" or "PhoneConnection" is on. It is, unless it was
+    // turned off.
+    function isOn(property as String) as Boolean {
         try {
-            var chosen = Application.Properties.getValue("Notifications");
+            var chosen = Application.Properties.getValue(property);
             if (chosen instanceof Boolean) {
                 return chosen;
             }
@@ -92,6 +93,11 @@ module PanelSettings {
             fieldName(chosenField(property)), property, null);
     }
 
+    function switchItem(name as ResourceId, property as String) as ToggleMenuItem {
+        return new WatchUi.ToggleMenuItem(WatchUi.loadResource(name) as String,
+            null, property, isOn(property), null);
+    }
+
     function panelMenu() as Menu2 {
         var menu = new WatchUi.Menu2({:title => WatchUi.loadResource(Rez.Strings.AppName) as String});
         menu.addItem(panelItem(Rez.Strings.LeftPanel, "LeftPanel"));
@@ -99,9 +105,8 @@ module PanelSettings {
         menu.addItem(panelItem(Rez.Strings.RightPanel, "RightPanel"));
         menu.addItem(panelItem(Rez.Strings.LeftRing, "LeftRing"));
         menu.addItem(panelItem(Rez.Strings.RightRing, "RightRing"));
-        menu.addItem(new WatchUi.ToggleMenuItem(
-            WatchUi.loadResource(Rez.Strings.Notifications) as String,
-            null, "Notifications", showsNotifications(), null));
+        menu.addItem(switchItem(Rez.Strings.Notifications, "Notifications"));
+        menu.addItem(switchItem(Rez.Strings.PhoneConnection, "PhoneConnection"));
         return menu;
     }
 

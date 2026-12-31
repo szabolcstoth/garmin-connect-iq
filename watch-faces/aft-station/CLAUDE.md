@@ -14,7 +14,7 @@ and Enduro watches with MIP screens (218, 240, 260 and 280 px) and AMOLED screen
 - `source/AlwaysOn.mc`: where the always-on text moves each minute.
 - `source/PanelLayout.mc`: widths of the three configurable panels.
 - `source/PanelSettings.mc`: the settings menu on the watch, for the panels, the ring and
-  the notifications.
+  the switches.
   It uses the same properties as the phone settings.
 - `source/Tests.mc`: unit tests.
 - `resources/`: strings, settings, icon and 260 px fonts. The
@@ -107,6 +107,8 @@ These steps are still done by hand:
 - Sunrise and sunset come from the watch's complications, which need the
   `ComplicationSubscriber` permission but no position. All supported watches have them.
   The simulator's times are made up, with sunrise in the afternoon.
+- The Forerunner 955 reports the phone as not connected even when its phone connection is
+  turned off, unlike the simulator's "Not Initialized". So the phone icon has a switch.
 - The temperature and rain chance panels hide weather older than three hours. The
   simulator's weather can be older than that, and the panels then show `--`.
 - Not every watch has every reading, and asking for a missing one crashes with

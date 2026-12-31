@@ -92,8 +92,8 @@ class AftStationView extends WatchUi.WatchFace {
         drawRingSide(dc, right, info, 161, -10, SKY, NAVY);
         drawStatusIcons(dc,
             Readings.needsBatteryIcon([left, right].addAll(fields), Readings.battery()),
-            Readings.phoneIsAway());
-        if (PanelSettings.showsNotifications()) {
+            PanelSettings.isOn("PhoneConnection") && Readings.phoneIsAway());
+        if (PanelSettings.isOn("Notifications")) {
             drawNotifications(dc,
                 Readings.notificationText(System.getDeviceSettings().notificationCount));
         }
@@ -152,7 +152,7 @@ class AftStationView extends WatchUi.WatchFace {
             drawBatteryIcon(dc, phone ? 111 : 119);
         }
         if (phone) {
-            drawPhoneIcon(dc, battery ? 138 : 125);
+            drawPhoneIcon(dc, battery ? 138 : 124);
         }
     }
 
@@ -165,17 +165,14 @@ class AftStationView extends WatchUi.WatchFace {
         dc.fillRectangle(px(x + 3), px(243), px(3), px(5));
     }
 
-    // A crossed-out phone, 11 wide. The wide black line keeps the stroke apart from it.
+    // A phone with a line through it, 12 wide. It is filled, because an outline looks
+    // like a battery at this size.
     private function drawPhoneIcon(dc as Dc, x as Number) as Void {
         dc.setColor(SKY, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(px(2));
-        dc.drawRoundedRectangle(px(x + 1), px(238), px(9), px(15), px(2));
+        dc.fillRoundedRectangle(px(x + 1), px(237), px(10), px(17), px(2));
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(px(5));
-        dc.drawLine(px(x), px(251), px(x + 11), px(240));
-        dc.setColor(SKY, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(px(2));
-        dc.drawLine(px(x), px(251), px(x + 11), px(240));
+        dc.setPenWidth(px(3));
+        dc.drawLine(px(x), px(252), px(x + 12), px(239));
     }
 
     // An 8 degree piece of the ring, starting `angle` degrees clockwise from

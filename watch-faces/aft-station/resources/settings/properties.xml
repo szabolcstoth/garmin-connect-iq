@@ -6,4 +6,5 @@
     <property id="LeftRing" type="number">1</property>
     <property id="RightRing" type="number">2</property>
     <property id="Notifications" type="boolean">true</property>
+    <property id="PhoneConnection" type="boolean">true</property>
 </properties>

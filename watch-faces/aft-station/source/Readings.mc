@@ -286,8 +286,9 @@ module Readings {
         return bluetooth != null && isAway(bluetooth.state);
     }
 
-    // CONNECTION_STATE_NOT_INITIALIZED means that Bluetooth is off or no phone was
-    // ever paired, which is no reason for a sign.
+    // CONNECTION_STATE_NOT_INITIALIZED should mean that Bluetooth is off or no phone was
+    // ever paired. The Forerunner 955 reports NOT_CONNECTED even when its phone
+    // connection is turned off, so the icon also has a switch in the settings.
     function isAway(state as System.ConnectionState) as Boolean {
         return state == System.CONNECTION_STATE_NOT_CONNECTED;
     }

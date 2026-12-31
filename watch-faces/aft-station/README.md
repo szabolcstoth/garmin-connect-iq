@@ -30,7 +30,8 @@ green readings in blue frames on black.
   below.
 - The number of phone notifications at the top, under `MSG`. It is hidden when there are
   none, and can be turned off in the settings.
-- A crossed-out phone at the bottom while the watch has no connection to the phone.
+- A crossed-out phone at the bottom while the watch has no connection to the phone. It
+  can be turned off in the settings.
 - A dim always-on screen for AMOLED watches.
 
 ## Readings
