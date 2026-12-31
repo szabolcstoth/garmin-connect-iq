@@ -43,7 +43,7 @@ FONTS = {
     "console_label": {
         "ttf": "Roboto.ttf",
         "weight": 700,
-        "cap": 8,
+        "cap": 9,
         "chars": " " + CAPS,
     },
 }

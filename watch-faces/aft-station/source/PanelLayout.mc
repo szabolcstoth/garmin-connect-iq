@@ -44,12 +44,12 @@ module PanelLayout {
             case Readings.FIELD_BATTERY: return 52;
             case Readings.FIELD_CALORIES: return 49;
             case Readings.FIELD_DISTANCE: return 43;
-            case Readings.FIELD_FLOORS: return 43;
+            case Readings.FIELD_FLOORS: return 51;
             case Readings.FIELD_TEMPERATURE: return 43;
-            case Readings.FIELD_STRESS: return 43;
+            case Readings.FIELD_STRESS: return 50;
             case Readings.FIELD_INTENSITY_MINUTES: return 49;
             case Readings.FIELD_RAIN_CHANCE: return 52;
-            case Readings.FIELD_RECOVERY_TIME: return 38;
+            case Readings.FIELD_RECOVERY_TIME: return 43;
             case Readings.FIELD_SUN: return 55;
         }
         return 36;

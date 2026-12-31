@@ -349,10 +349,13 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     Test.assertEqual(widest.size(), PanelSettings.FIELD_NAMES.size());
     var ok = true;
     for (var a = 0; a < PanelSettings.FIELD_NAMES.size(); a++) {
+        // The sun panel says SUNRISE or SUNSET, and SUNRISE is wider.
+        var name = a == Readings.FIELD_SUN ? "SUNRISE" : Readings.label(a);
+        var label = dc.getTextWidthInPixels(name, labelFont);
         // One panel. Two panels give each the same width as one.
         var alone = (PanelLayout.widths([a] as Array<Number>)[0] - 3) * scale;
         if (dc.getTextWidthInPixels(widest[a], valueFont) > alone
-                || dc.getTextWidthInPixels(Readings.label(a), labelFont) > alone) {
+                || label > alone) {
             logger.error(a + " alone: in " + alone);
             ok = false;
         }
@@ -361,7 +364,6 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
                 if (a == b || b == c || a == c) { continue; }
                 var inside = (PanelLayout.widths([a, b, c] as Array<Number>)[0] - 3) * scale;
                 var value = dc.getTextWidthInPixels(widest[a], valueFont);
-                var label = dc.getTextWidthInPixels(Readings.label(a), labelFont);
                 if (value > inside || label > inside) {
                     logger.error([a, b, c] + ": " + value + "/" + label + " in " + inside);
                     ok = false;
