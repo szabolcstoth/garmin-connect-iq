@@ -1,4 +1,3 @@
-import Toybox.ActivityMonitor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -83,13 +82,13 @@ class AftStationView extends WatchUi.WatchFace {
             return;
         }
 
-        var info = ActivityMonitor.getInfo();
+        var snapshot = new Readings.Snapshot();
         var left = PanelSettings.chosenField("LeftRing");
         var right = PanelSettings.chosenField("RightRing");
 
         // Both sides start at the bottom.
-        drawRingSide(dc, left, info, 191, 10, GREEN, DARK_GREEN);
-        drawRingSide(dc, right, info, 161, -10, SKY, NAVY);
+        drawRingSide(dc, left, snapshot, 191, 10, GREEN, DARK_GREEN);
+        drawRingSide(dc, right, snapshot, 161, -10, SKY, NAVY);
         drawStatusIcons(dc,
             Readings.needsBatteryIcon([left, right].addAll(fields), Readings.battery()),
             PanelSettings.isOn("PhoneConnection") && Readings.phoneIsAway());
@@ -107,9 +106,9 @@ class AftStationView extends WatchUi.WatchFace {
                 Readings.halfOfDay(System.getClockTime().hour), CYAN);
         }
 
-        drawPanels(dc, fields, info);
-        drawZones(dc, 212 - up, Readings.currentZone());
-        drawStrikes(dc, 226 - up, Readings.moveStrikes(info.moveBarLevel));
+        drawPanels(dc, fields, snapshot);
+        drawZones(dc, 212 - up, Readings.currentZone(snapshot.heartRate));
+        drawStrikes(dc, 226 - up, Readings.moveStrikes(snapshot.info.moveBarLevel));
     }
 
     // AMOLED watches may light only a few pixels while asleep, and not the
@@ -124,10 +123,10 @@ class AftStationView extends WatchUi.WatchFace {
     }
 
     // The first segment starts at `angle`, and each next one is `step` further.
-    private function drawRingSide(dc as Dc, field as Number, info as ActivityMonitor.Info,
+    private function drawRingSide(dc as Dc, field as Number, snapshot as Readings.Snapshot,
             angle as Number, step as Number, litColor as Number, unlitColor as Number) as Void {
-        var value = Readings.value(field, info);
-        var lit = Readings.ringSegments(field, value, info, RING_SEGMENTS);
+        var value = Readings.value(field, snapshot);
+        var lit = Readings.ringSegments(field, value, snapshot.info, RING_SEGMENTS);
         var firstRed = Readings.isAlert(field, value)
             ? Readings.firstRedSegment(field, RING_SEGMENTS) : RING_SEGMENTS;
         dc.setPenWidth(px(12));
@@ -184,7 +183,7 @@ class AftStationView extends WatchUi.WatchFace {
     }
 
     private function drawPanels(dc as Dc, fields as Array<Number>,
-            info as ActivityMonitor.Info) as Void {
+            snapshot as Readings.Snapshot) as Void {
         var widths = PanelLayout.widths(fields);
         var rowWidth = PANEL_GAP * (fields.size() - 1);
         for (var i = 0; i < widths.size(); i++) {
@@ -195,7 +194,7 @@ class AftStationView extends WatchUi.WatchFace {
         for (var i = 0; i < fields.size(); i++) {
             var field = fields[i];
             var center = left + widths[i] / 2.0;
-            var value = Readings.value(field, info);
+            var value = Readings.value(field, snapshot);
             var color = BRIGHT;
             if (Readings.isAlert(field, value)) {
                 color = RED;
@@ -203,7 +202,7 @@ class AftStationView extends WatchUi.WatchFace {
                 color = SKY;
             }
             drawFrame(dc, left, 156, widths[i], 48, 13, BLUE);
-            drawText(dc, center, 169, _labelFont, Readings.label(field), CYAN);
+            drawText(dc, center, 169, _labelFont, Readings.label(field, snapshot), CYAN);
             drawText(dc, center, 188, _valueFont, Readings.text(field, value), color);
             left += widths[i] + PANEL_GAP;
         }

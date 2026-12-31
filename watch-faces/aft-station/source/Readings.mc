@@ -44,10 +44,34 @@ module Readings {
     const HIGH_STRESS = 75;
     const WEATHER_MAX_AGE = 3 * 3600; // seconds
     const HISTORY_MAX_AGE = 3600;
+    const HEART_RATE_MAX_AGE = 600; // it changes faster than the others
 
     typedef Samples as interface {
         function next() as SensorHistory.SensorSample?;
     };
+
+    // What one redraw shows. It reads the heart rate and the sun times only once, so
+    // that the parts of the screen that use them always match.
+    class Snapshot {
+        var info as ActivityMonitor.Info;
+        var heartRate as Number?;
+        private var _sunEvent as [String, Number?]?;
+
+        function initialize() {
+            info = ActivityMonitor.getInfo();
+            heartRate = Readings.heartRate();
+        }
+
+        // Read only when a panel shows it.
+        function sunEvent() as [String, Number?] {
+            var event = _sunEvent;
+            if (event == null) {
+                event = nextSunEvent();
+                _sunEvent = event;
+            }
+            return event;
+        }
+    }
 
     // Some watches do not have every reading, and asking for a missing one
     // crashes. monkey.jungle lists them, for the phone settings.
@@ -64,11 +88,8 @@ module Readings {
         if (activity != null && activity.currentHeartRate != null) {
             return activity.currentHeartRate;
         }
-        var sample = ActivityMonitor.getHeartRateHistory(1, true).next();
-        if (sample != null && sample.heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
-            return sample.heartRate;
-        }
-        return null;
+        return newestValue(SensorHistory.getHeartRateHistory(newestFirst(HEART_RATE_MAX_AGE)),
+            Time.now(), HEART_RATE_MAX_AGE);
     }
 
     function battery() as Number {
@@ -76,21 +97,24 @@ module Readings {
     }
 
     function bodyBattery() as Number? {
-        return newestValue(SensorHistory.getBodyBatteryHistory(lastHour()), Time.now());
+        return newestValue(SensorHistory.getBodyBatteryHistory(newestFirst(HISTORY_MAX_AGE)),
+            Time.now(), HISTORY_MAX_AGE);
     }
 
-    function lastHour() as { :period as Time.Duration, :order as SensorHistory.Order } {
+    // Options for the history of the last `maxAge` seconds.
+    function newestFirst(maxAge as Number)
+            as { :period as Time.Duration, :order as SensorHistory.Order } {
         return {
-            :period => new Time.Duration(HISTORY_MAX_AGE),
+            :period => new Time.Duration(maxAge),
             :order => SensorHistory.ORDER_NEWEST_FIRST
         };
     }
 
     // The newest sample can be empty although an earlier one has a value, for
     // example while moving. `samples` starts with the newest.
-    function newestValue(samples as Samples, now as Time.Moment) as Number? {
+    function newestValue(samples as Samples, now as Time.Moment, maxAge as Number) as Number? {
         var sample = samples.next();
-        while (sample != null && isRecent(sample.when, now, HISTORY_MAX_AGE)) {
+        while (sample != null && isRecent(sample.when, now, maxAge)) {
             var data = sample.data;
             if (data != null) {
                 return data.toNumber();
@@ -131,7 +155,8 @@ module Readings {
         if (score != null) {
             return score;
         }
-        return newestValue(SensorHistory.getStressHistory(lastHour()), Time.now());
+        return newestValue(SensorHistory.getStressHistory(newestFirst(HISTORY_MAX_AGE)),
+            Time.now(), HISTORY_MAX_AGE);
     }
 
     // This week's total, like Garmin's weekly goal. The watch has already
@@ -177,7 +202,7 @@ module Readings {
         return time == null ? day + 1 : (time - now + day - 1) % day + 1;
     }
 
-    function label(field as Number) as String {
+    function label(field as Number, snapshot as Snapshot) as String {
         switch (field) {
             case FIELD_HEART_RATE: return "HR";
             case FIELD_STEPS: return "STEPS";
@@ -191,20 +216,20 @@ module Readings {
             case FIELD_INTENSITY_MINUTES: return "INTENS";
             case FIELD_RAIN_CHANCE: return "RAIN";
             case FIELD_RECOVERY_TIME: return "RECOV";
-            case FIELD_SUN: return nextSunEvent()[0];
+            case FIELD_SUN: return snapshot.sunEvent()[0];
         }
         return "";
     }
 
     // The value as the watch gives it: distance in centimetres, temperature in
-    // Celsius, sunrise and sunset in seconds since midnight. The caller passes the
-    // activity data, so that a redraw reads it only once.
-    function value(field as Number, info as ActivityMonitor.Info) as Numeric? {
+    // Celsius, sunrise and sunset in seconds since midnight.
+    function value(field as Number, snapshot as Snapshot) as Numeric? {
         if (!isAvailable(field)) {
             return null;
         }
+        var info = snapshot.info;
         switch (field) {
-            case FIELD_HEART_RATE: return heartRate();
+            case FIELD_HEART_RATE: return snapshot.heartRate;
             case FIELD_STEPS: return info.steps;
             case FIELD_BATTERY: return battery();
             case FIELD_CALORIES: return info.calories;
@@ -216,7 +241,7 @@ module Readings {
             case FIELD_INTENSITY_MINUTES: return intensityMinutes(info);
             case FIELD_RAIN_CHANCE: return rainChance();
             case FIELD_RECOVERY_TIME: return info.timeToRecovery;
-            case FIELD_SUN: return nextSunEvent()[1];
+            case FIELD_SUN: return snapshot.sunEvent()[1];
         }
         return null;
     }
@@ -355,8 +380,8 @@ module Readings {
         return 5;
     }
 
-    function currentZone() as Number {
-        return heartRateZone(heartRate(),
+    function currentZone(rate as Number?) as Number {
+        return heartRateZone(rate,
             UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_GENERIC));
     }
 

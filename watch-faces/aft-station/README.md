@@ -40,7 +40,7 @@ green readings in blue frames on black.
 
 | Reading | Label | Notes |
 |---|---|---|
-| Heart rate | `HR` | |
+| Heart rate | `HR` | The last value of the past 10 minutes if there is no live one |
 | Steps | `STEPS` | |
 | Battery | `BATT` | |
 | Calories | `KCAL` | |

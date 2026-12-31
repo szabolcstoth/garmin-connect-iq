@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2 (not released yet)
+
+- Fixed: without a live heart rate, the watch face could show an old one, or `--` although
+  there was a value a few minutes earlier. It now shows the newest value of the last 10
+  minutes. The heart rate zone bar follows it.
+
 ## 1.3.1 (2026-12-31)
 
 - Each side of the ring can show another reading: steps, battery, Body Battery, stress,

@@ -1,4 +1,3 @@
-import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -152,23 +151,45 @@ class FakeSamples {
 (:test)
 function emptySamplesAreSkipped(logger as Logger) as Boolean {
     var now = new Time.Moment(1000000);
-    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, 25], [240, 31]]), now), 25);
-    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, null], [240, null], [420, 31.0]]), now), 31);
-    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, 0], [240, 31]]), now), 0);
-    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, null], [3600, 31]]), now), 31);
-    Test.assert(Readings.newestValue(new FakeSamples([[60, null], [3601, 31]]), now) == null);
-    Test.assert(Readings.newestValue(new FakeSamples([[60, null]]), now) == null);
-    Test.assert(Readings.newestValue(new FakeSamples([]), now) == null);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, 25], [240, 31]]), now, 3600), 25);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, null], [240, null], [420, 31.0]]), now, 3600), 31);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, 0], [240, 31]]), now, 3600), 0);
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[60, null], [3600, 31]]), now, 3600), 31);
+    Test.assert(Readings.newestValue(new FakeSamples([[60, null], [3601, 31]]), now, 3600) == null);
+    Test.assert(Readings.newestValue(new FakeSamples([[60, null]]), now, 3600) == null);
+    Test.assert(Readings.newestValue(new FakeSamples([]), now, 3600) == null);
+    return true;
+}
+
+// A heart rate goes out of date sooner than stress or Body Battery.
+(:test)
+function oldHeartRateIsHidden(logger as Logger) as Boolean {
+    var now = new Time.Moment(1000000);
+    var limit = Readings.HEART_RATE_MAX_AGE;
+    Test.assertEqual(Readings.newestValue(new FakeSamples([[30, null], [600, 72]]), now, limit), 72);
+    Test.assert(Readings.newestValue(new FakeSamples([[30, null], [601, 72]]), now, limit) == null);
+    logger.debug("now: " + Readings.heartRate());
+    return true;
+}
+
+// The heart rate panel and the zone bar use one value, and so do the label and the
+// time of the sun panel.
+(:test)
+function snapshotDoesNotChange(logger as Logger) as Boolean {
+    var now = new Readings.Snapshot();
+    Test.assertEqual(now.sunEvent(), now.sunEvent());
+    now.heartRate = 123;
+    Test.assertEqual(Readings.value(Readings.FIELD_HEART_RATE, now), 123);
     return true;
 }
 
 (:test)
 function everyReadingHasText(logger as Logger) as Boolean {
-    var info = ActivityMonitor.getInfo();
+    var now = new Readings.Snapshot();
     for (var field = 0; field < PanelSettings.FIELD_NAMES.size(); field++) {
-        logger.debug(Readings.label(field) + " = " + Readings.text(field, Readings.value(field, info)));
-        Test.assert(Readings.label(field).length() > 0);
-        Test.assert(Readings.text(field, Readings.value(field, info)).length() > 0);
+        logger.debug(Readings.label(field, now) + " = " + Readings.text(field, Readings.value(field, now)));
+        Test.assert(Readings.label(field, now).length() > 0);
+        Test.assert(Readings.text(field, Readings.value(field, now)).length() > 0);
     }
     return true;
 }
@@ -242,15 +263,15 @@ function ringOffersOnlyItsReadings(logger as Logger) as Boolean {
 
 (:test)
 function ringLightsEachReading(logger as Logger) as Boolean {
-    var info = ActivityMonitor.getInfo();
+    var now = new Readings.Snapshot();
     for (var i = 0; i < Readings.RING_FIELDS.size(); i++) {
         var field = Readings.RING_FIELDS[i];
-        Test.assertEqual(Readings.ringSegments(field, null, info, 16), 0);
-        var lit = Readings.ringSegments(field, Readings.value(field, info), info, 16);
-        logger.debug(Readings.label(field) + " lights " + lit);
+        Test.assertEqual(Readings.ringSegments(field, null, now.info, 16), 0);
+        var lit = Readings.ringSegments(field, Readings.value(field, now), now.info, 16);
+        logger.debug(Readings.label(field, now) + " lights " + lit);
         Test.assert(lit >= 0 && lit <= 16);
     }
-    Test.assertEqual(Readings.ringSegments(Readings.FIELD_RAIN_CHANCE, 50, info, 16), 8);
+    Test.assertEqual(Readings.ringSegments(Readings.FIELD_RAIN_CHANCE, 50, now.info, 16), 8);
     return true;
 }
 
@@ -383,10 +404,11 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100", "104°",
         "100", "1888", "100%", "96h", "20:08"] as Array<String>;
     Test.assertEqual(widest.size(), PanelSettings.FIELD_NAMES.size());
+    var now = new Readings.Snapshot();
     var ok = true;
     for (var a = 0; a < PanelSettings.FIELD_NAMES.size(); a++) {
         // The sun panel says SUNRISE or SUNSET, and SUNRISE is wider.
-        var name = a == Readings.FIELD_SUN ? "SUNRISE" : Readings.label(a);
+        var name = a == Readings.FIELD_SUN ? "SUNRISE" : Readings.label(a, now);
         var label = dc.getTextWidthInPixels(name, labelFont);
         // One panel. Two panels give each the same width as one.
         var alone = (PanelLayout.widths([a] as Array<Number>)[0] - 3) * scale;
