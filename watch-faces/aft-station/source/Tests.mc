@@ -53,6 +53,40 @@ function moveStrikes(logger as Logger) as Boolean {
 }
 
 (:test)
+function clockTimes(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.formatClock(0, 5, true), "00:05");
+    Test.assertEqual(Readings.formatClock(16, 2, true), "16:02");
+    Test.assertEqual(Readings.formatClock(0, 5, false), "12:05");
+    Test.assertEqual(Readings.formatClock(12, 0, false), "12:00");
+    Test.assertEqual(Readings.formatClock(16, 2, false), "4:02");
+    Test.assertEqual(Readings.formatTimeOfDay(null, true), "--");
+    Test.assertEqual(Readings.formatTimeOfDay(27179, true), "07:32");
+    Test.assertEqual(Readings.formatTimeOfDay(86399, true), "23:59");
+    return true;
+}
+
+(:test)
+function nextSunEvents(logger as Logger) as Boolean {
+    var rise = 7 * 3600;
+    var set = 16 * 3600;
+    Test.assertEqual(Readings.nextOf(rise, set, 0)[0], "SUNRISE");
+    Test.assertEqual(Readings.nextOf(rise, set, rise - 1)[0], "SUNRISE");
+    Test.assertEqual(Readings.nextOf(rise, set, rise)[0], "SUNSET");
+    Test.assertEqual(Readings.nextOf(rise, set, set - 1)[1], set);
+    Test.assertEqual(Readings.nextOf(rise, set, set)[1], rise);
+    Test.assertEqual(Readings.nextOf(rise, set, 23 * 3600)[0], "SUNRISE");
+    // The sun sets at 00:30 and rises at 03:00.
+    Test.assertEqual(Readings.nextOf(3 * 3600, 1800, 23 * 3600)[0], "SUNSET");
+    Test.assertEqual(Readings.nextOf(3 * 3600, 1800, 3600)[0], "SUNRISE");
+    // One or both are missing.
+    Test.assertEqual(Readings.nextOf(rise, null, rise)[0], "SUNRISE");
+    Test.assertEqual(Readings.nextOf(null, set, set)[0], "SUNSET");
+    Test.assertEqual(Readings.nextOf(null, null, 0)[0], "SUN");
+    Test.assert(Readings.nextOf(null, null, 0)[1] == null);
+    return true;
+}
+
+(:test)
 function halvesOfDay(logger as Logger) as Boolean {
     Test.assertEqual(Readings.halfOfDay(0), "AM");
     Test.assertEqual(Readings.halfOfDay(11), "AM");
@@ -141,7 +175,7 @@ function everyReadingHasText(logger as Logger) as Boolean {
 
 (:test)
 function everyReadingHasAMenuName(logger as Logger) as Boolean {
-    Test.assertEqual(PanelSettings.FIELD_NAMES.size(), 12);
+    Test.assertEqual(PanelSettings.FIELD_NAMES.size(), 13);
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_HEART_RATE), "Heart rate");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_DISTANCE), "Distance");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_BODY_BATTERY), "Body Battery");
@@ -150,6 +184,7 @@ function everyReadingHasAMenuName(logger as Logger) as Boolean {
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_INTENSITY_MINUTES), "Intensity minutes");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_RAIN_CHANCE), "Rain chance");
     Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_RECOVERY_TIME), "Recovery time");
+    Test.assertEqual(PanelSettings.fieldName(Readings.FIELD_SUN), "Sunrise and sunset");
     return true;
 }
 
@@ -310,7 +345,7 @@ function readingsFitTheirPanels(logger as Logger) as Boolean {
     var dc = bitmap.getDc();
     var scale = System.getDeviceSettings().screenWidth / 260.0;
     var widest = ["200", "40000", "100%", "4888", "28.8", "88", "100", "104°",
-        "100", "1888", "100%", "96h"] as Array<String>;
+        "100", "1888", "100%", "96h", "20:08"] as Array<String>;
     Test.assertEqual(widest.size(), PanelSettings.FIELD_NAMES.size());
     var ok = true;
     for (var a = 0; a < PanelSettings.FIELD_NAMES.size(); a++) {

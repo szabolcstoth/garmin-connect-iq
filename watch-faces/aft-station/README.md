@@ -46,6 +46,7 @@ green readings in blue frames on black.
 | Intensity minutes | `INTENS` | This week's total, with vigorous minutes counted twice |
 | Rain chance | `RAIN` | Local weather from the phone |
 | Recovery time | `RECOV` | In hours. Not on the Venu 2, 2 Plus, 3 and 3S, and the vívoactive 5 |
+| Sunrise and sunset | `SUNRISE` or `SUNSET` | The time of whichever comes next. `SUN` if the watch knows neither |
 
 The settings leave out the readings that a watch does not offer to watch faces. A
 panel shows `--` when there is no value. The temperature and the rain chance do
@@ -88,5 +89,6 @@ background to the design is in `docs/DESIGN_REFERENCES.md`.
 
 ## Privacy
 
-The watch face reads your activity data, sensor history, heart rate zones and
-local weather only to display them. It does not store or send anything.
+The watch face reads your activity data, sensor history, heart rate zones, local
+weather, and sunrise and sunset times only to display them. It does not store or
+send anything.

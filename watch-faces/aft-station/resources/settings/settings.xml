@@ -14,6 +14,7 @@
             <listEntry value="9">@Strings.IntensityMinutes</listEntry>
             <listEntry value="10">@Strings.RainChance</listEntry>
             <listEntry value="11">@Strings.RecoveryTime</listEntry>
+            <listEntry value="12">@Strings.Sun</listEntry>
             <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
@@ -31,6 +32,7 @@
             <listEntry value="9">@Strings.IntensityMinutes</listEntry>
             <listEntry value="10">@Strings.RainChance</listEntry>
             <listEntry value="11">@Strings.RecoveryTime</listEntry>
+            <listEntry value="12">@Strings.Sun</listEntry>
             <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
@@ -48,6 +50,7 @@
             <listEntry value="9">@Strings.IntensityMinutes</listEntry>
             <listEntry value="10">@Strings.RainChance</listEntry>
             <listEntry value="11">@Strings.RecoveryTime</listEntry>
+            <listEntry value="12">@Strings.Sun</listEntry>
             <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>

@@ -17,5 +17,6 @@
     <string id="IntensityMinutes">Intensity minutes</string>
     <string id="RainChance">Rain chance</string>
     <string id="RecoveryTime">Recovery time</string>
+    <string id="Sun">Sunrise and sunset</string>
     <string id="Off">Off</string>
 </strings>

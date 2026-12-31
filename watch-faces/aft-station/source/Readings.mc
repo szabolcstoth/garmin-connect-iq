@@ -1,5 +1,6 @@
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
+import Toybox.Complications;
 import Toybox.Lang;
 import Toybox.Math;
 import Toybox.SensorHistory;
@@ -26,6 +27,7 @@ module Readings {
     const FIELD_INTENSITY_MINUTES = 9;
     const FIELD_RAIN_CHANCE = 10;
     const FIELD_RECOVERY_TIME = 11;
+    const FIELD_SUN = 12;
 
     // Hides the panel. Not next in line, so that readings can still be added.
     const PANEL_OFF = 100;
@@ -139,6 +141,42 @@ module Readings {
         return week == null ? null : week.total;
     }
 
+    // Sunrise or sunset, whichever comes next. The watch knows both by itself, so
+    // this needs no position.
+    function nextSunEvent() as [String, Number?] {
+        var clock = System.getClockTime();
+        return nextOf(sunTime(Complications.COMPLICATION_TYPE_SUNRISE),
+            sunTime(Complications.COMPLICATION_TYPE_SUNSET),
+            clock.hour * 3600 + clock.min * 60 + clock.sec);
+    }
+
+    // Seconds since midnight, or null if the watch has no time.
+    function sunTime(type as Complications.Type) as Number? {
+        try {
+            var time = Complications.getComplication(new Complications.Id(type)).value;
+            return time instanceof Number ? time : null;
+        } catch (e instanceof Complications.ComplicationNotFoundException) {
+            return null;
+        }
+    }
+
+    // The label and time of the next event. All times are seconds since midnight.
+    // In a northern summer the sun can set after midnight, so this does not assume
+    // that sunrise comes first.
+    function nextOf(sunrise as Number?, sunset as Number?, now as Number) as [String, Number?] {
+        if (sunrise == null && sunset == null) {
+            return ["SUN", null];
+        }
+        return secondsUntil(sunrise, now) < secondsUntil(sunset, now)
+            ? ["SUNRISE", sunrise] : ["SUNSET", sunset];
+    }
+
+    // An event that is happening right now counts as past.
+    function secondsUntil(time as Number?, now as Number) as Number {
+        var day = 24 * 3600;
+        return time == null ? day + 1 : (time - now + day - 1) % day + 1;
+    }
+
     function label(field as Number) as String {
         switch (field) {
             case FIELD_HEART_RATE: return "HR";
@@ -153,13 +191,14 @@ module Readings {
             case FIELD_INTENSITY_MINUTES: return "INTENS";
             case FIELD_RAIN_CHANCE: return "RAIN";
             case FIELD_RECOVERY_TIME: return "RECOV";
+            case FIELD_SUN: return nextSunEvent()[0];
         }
         return "";
     }
 
     // The value as the watch gives it: distance in centimetres, temperature in
-    // Celsius. The caller passes the activity data, so that a redraw reads it only
-    // once.
+    // Celsius, sunrise and sunset in seconds since midnight. The caller passes the
+    // activity data, so that a redraw reads it only once.
     function value(field as Number, info as ActivityMonitor.Info) as Numeric? {
         if (!isAvailable(field)) {
             return null;
@@ -177,6 +216,7 @@ module Readings {
             case FIELD_INTENSITY_MINUTES: return intensityMinutes(info);
             case FIELD_RAIN_CHANCE: return rainChance();
             case FIELD_RECOVERY_TIME: return info.timeToRecovery;
+            case FIELD_SUN: return nextSunEvent()[1];
         }
         return null;
     }
@@ -189,6 +229,7 @@ module Readings {
             case FIELD_BATTERY:
             case FIELD_RAIN_CHANCE: return withUnit(value, "%");
             case FIELD_RECOVERY_TIME: return withUnit(value, "h");
+            case FIELD_SUN: return formatTimeOfDay(value, System.getDeviceSettings().is24Hour);
         }
         return withUnit(value, "");
     }
@@ -245,6 +286,21 @@ module Readings {
 
     function withUnit(number as Numeric?, unit as String) as String {
         return number == null ? NO_VALUE : number + unit;
+    }
+
+    function formatTimeOfDay(seconds as Numeric?, is24Hour as Boolean) as String {
+        if (seconds == null) {
+            return NO_VALUE;
+        }
+        var minutes = seconds.toNumber() / 60;
+        return formatClock(minutes / 60, minutes % 60, is24Hour);
+    }
+
+    function formatClock(hour as Number, minute as Number, is24Hour as Boolean) as String {
+        if (is24Hour) {
+            return hour.format("%02d") + ":" + minute.format("%02d");
+        }
+        return (hour % 12 == 0 ? 12 : hour % 12) + ":" + minute.format("%02d");
     }
 
     // From 100 up there is no room for the decimal. 99.95 already rounds to 100.0.

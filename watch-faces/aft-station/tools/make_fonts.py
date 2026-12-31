@@ -38,7 +38,7 @@ FONTS = {
         "ttf": "Roboto.ttf",
         "weight": 700,
         "cap": 15,
-        "chars": "%-.°h" + DIGITS,
+        "chars": "%-.°h:" + DIGITS,
     },
     "console_label": {
         "ttf": "Roboto.ttf",

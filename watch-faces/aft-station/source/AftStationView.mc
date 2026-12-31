@@ -215,11 +215,7 @@ class AftStationView extends WatchUi.WatchFace {
 
     private function timeText() as String {
         var clock = System.getClockTime();
-        if (System.getDeviceSettings().is24Hour) {
-            return clock.hour.format("%02d") + ":" + clock.min.format("%02d");
-        }
-        var hour = clock.hour % 12;
-        return (hour == 0 ? 12 : hour) + ":" + clock.min.format("%02d");
+        return Readings.formatClock(clock.hour, clock.min, System.getDeviceSettings().is24Hour);
     }
 
     private function dateText() as String {

@@ -19,7 +19,8 @@ module PanelSettings {
         Readings.FIELD_STRESS => Rez.Strings.Stress,
         Readings.FIELD_INTENSITY_MINUTES => Rez.Strings.IntensityMinutes,
         Readings.FIELD_RAIN_CHANCE => Rez.Strings.RainChance,
-        Readings.FIELD_RECOVERY_TIME => Rez.Strings.RecoveryTime
+        Readings.FIELD_RECOVERY_TIME => Rez.Strings.RecoveryTime,
+        Readings.FIELD_SUN => Rez.Strings.Sun
     } as Dictionary<Number, ResourceId>;
 
     const DEFAULTS = {

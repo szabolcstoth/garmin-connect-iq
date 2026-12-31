@@ -101,6 +101,9 @@ These steps are still done by hand:
   `tools/make_settings.py`. It takes the numbers from `Readings.mc`. If the reading has
   a goal or runs from 0 to 100, it can also go in `RING_FIELDS`. `PANEL_OFF` is
   100 so that new readings can continue the numbers.
+- Sunrise and sunset come from the watch's complications, which need the
+  `ComplicationSubscriber` permission but no position. All supported watches have them.
+  The simulator's times are made up, with sunrise in the afternoon.
 - The temperature and rain chance panels hide weather older than three hours. The
   simulator's weather can be older than that, and the panels then show `--`.
 - Not every watch has every reading, and asking for a missing one crashes with

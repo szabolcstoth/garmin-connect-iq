@@ -2,9 +2,9 @@ import Toybox.Lang;
 
 module PanelLayout {
 
-    // Three panels together, without the gaps. Steps, battery and rain chance
-    // need all of it.
-    const ROW_WIDTH = 174;
+    // Three panels together, without the gaps. Steps, battery and a sun time need
+    // all of it. A wider row would come too close to the ring.
+    const ROW_WIDTH = 178;
 
     // Room around the text when there are only one or two panels.
     const PADDING = 12;
@@ -50,6 +50,7 @@ module PanelLayout {
             case Readings.FIELD_INTENSITY_MINUTES: return 49;
             case Readings.FIELD_RAIN_CHANCE: return 52;
             case Readings.FIELD_RECOVERY_TIME: return 38;
+            case Readings.FIELD_SUN: return 55;
         }
         return 36;
     }
