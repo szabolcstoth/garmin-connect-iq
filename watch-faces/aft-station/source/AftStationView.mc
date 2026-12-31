@@ -83,12 +83,16 @@ class AftStationView extends WatchUi.WatchFace {
             return;
         }
 
-        var battery = Readings.battery();
-        var lowBattery = battery <= Readings.LOW_BATTERY;
         var info = ActivityMonitor.getInfo();
+        var left = PanelSettings.chosenField("LeftRing");
+        var right = PanelSettings.chosenField("RightRing");
 
-        drawRing(dc, Readings.stepSegments(info.steps, info.stepGoal, RING_SEGMENTS),
-            Readings.batterySegments(battery, RING_SEGMENTS), lowBattery ? RED : SKY);
+        // Both sides start at the bottom.
+        drawRingSide(dc, left, info, 191, 10, GREEN, DARK_GREEN);
+        drawRingSide(dc, right, info, 161, -10, SKY, NAVY);
+        if (Readings.needsBatteryIcon([left, right].addAll(fields), Readings.battery())) {
+            drawBatteryIcon(dc);
+        }
 
         drawFrame(dc, 69, 36 + down, 122, 28, 14, BLUE);
         drawText(dc, 130, 50 + down, _dateFont, dateText(), BRIGHT);
@@ -99,7 +103,7 @@ class AftStationView extends WatchUi.WatchFace {
                 Readings.halfOfDay(System.getClockTime().hour), CYAN);
         }
 
-        drawPanels(dc, fields, info, lowBattery);
+        drawPanels(dc, fields, info);
         drawZones(dc, 212 - up, Readings.currentZone());
         drawStrikes(dc, 226 - up, Readings.moveStrikes(info.moveBarLevel));
     }
@@ -115,14 +119,27 @@ class AftStationView extends WatchUi.WatchFace {
         drawText(dc, x, 155 + y, _dateFont, dateText(), GREEN);
     }
 
-    // Steps climb the left side and battery the right, both from the bottom.
-    private function drawRing(dc as Dc, steps as Number, battery as Number,
-            batteryColor as Number) as Void {
+    // The first segment starts at `angle`, and each next one is `step` further.
+    private function drawRingSide(dc as Dc, field as Number, info as ActivityMonitor.Info,
+            angle as Number, step as Number, litColor as Number, unlitColor as Number) as Void {
+        var value = Readings.value(field, info);
+        var lit = Readings.ringSegments(field, value, info, RING_SEGMENTS);
+        var firstRed = Readings.isAlert(field, value)
+            ? Readings.firstRedSegment(field, RING_SEGMENTS) : RING_SEGMENTS;
         dc.setPenWidth(px(12));
         for (var i = 0; i < RING_SEGMENTS; i++) {
-            drawSegment(dc, 191 + i * 10, i < steps ? GREEN : DARK_GREEN);
-            drawSegment(dc, 161 - i * 10, i < battery ? batteryColor : NAVY);
+            var color = i >= lit ? unlitColor : (i >= firstRed ? RED : litColor);
+            drawSegment(dc, angle + i * step, color);
         }
+    }
+
+    // A nearly empty battery in the gap at the bottom of the ring.
+    private function drawBatteryIcon(dc as Dc) as Void {
+        dc.setColor(RED, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(px(2));
+        dc.drawRoundedRectangle(px(118), px(239), px(22), px(12), px(2));
+        dc.fillRectangle(px(141), px(243), px(3), px(4));
+        dc.fillRectangle(px(121), px(242), px(4), px(6));
     }
 
     // An 8 degree piece of the ring, starting `angle` degrees clockwise from
@@ -134,7 +151,7 @@ class AftStationView extends WatchUi.WatchFace {
     }
 
     private function drawPanels(dc as Dc, fields as Array<Number>,
-            info as ActivityMonitor.Info, lowBattery as Boolean) as Void {
+            info as ActivityMonitor.Info) as Void {
         var widths = PanelLayout.widths(fields);
         var rowWidth = PANEL_GAP * (fields.size() - 1);
         for (var i = 0; i < widths.size(); i++) {
@@ -145,15 +162,16 @@ class AftStationView extends WatchUi.WatchFace {
         for (var i = 0; i < fields.size(); i++) {
             var field = fields[i];
             var center = left + widths[i] / 2.0;
+            var value = Readings.value(field, info);
             var color = BRIGHT;
-            if (field == Readings.FIELD_BATTERY) {
-                color = lowBattery ? RED : SKY;
-            } else if (field == Readings.FIELD_BODY_BATTERY) {
+            if (Readings.isAlert(field, value)) {
+                color = RED;
+            } else if (field == Readings.FIELD_BATTERY || field == Readings.FIELD_BODY_BATTERY) {
                 color = SKY;
             }
             drawFrame(dc, left, 156, widths[i], 48, 13, BLUE);
             drawText(dc, center, 169, _labelFont, Readings.label(field), CYAN);
-            drawText(dc, center, 188, _valueFont, Readings.value(field, info), color);
+            drawText(dc, center, 188, _valueFont, Readings.text(field, value), color);
             left += widths[i] + PANEL_GAP;
         }
     }

@@ -23,21 +23,22 @@ function zoneBoundaries(logger as Logger) as Boolean {
 }
 
 (:test)
-function stepArc(logger as Logger) as Boolean {
-    Test.assertEqual(Readings.stepSegments(null, 10000, 16), 0);
-    Test.assertEqual(Readings.stepSegments(500, 0, 16), 0);
-    Test.assertEqual(Readings.stepSegments(5000, 10000, 16), 8);
-    Test.assertEqual(Readings.stepSegments(9999, 10000, 16), 15);
-    Test.assertEqual(Readings.stepSegments(24888, 10000, 16), 16);
+function goalArc(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.goalSegments(null, 10000, 16), 0);
+    Test.assertEqual(Readings.goalSegments(500, 0, 16), 0);
+    Test.assertEqual(Readings.goalSegments(5000, 10000, 16), 8);
+    Test.assertEqual(Readings.goalSegments(9999, 10000, 16), 15);
+    Test.assertEqual(Readings.goalSegments(24888, 10000, 16), 16);
     return true;
 }
 
 (:test)
-function batteryArc(logger as Logger) as Boolean {
-    Test.assertEqual(Readings.batterySegments(0, 16), 0);
-    Test.assertEqual(Readings.batterySegments(1, 16), 1);
-    Test.assertEqual(Readings.batterySegments(50, 16), 8);
-    Test.assertEqual(Readings.batterySegments(100, 16), 16);
+function percentArc(logger as Logger) as Boolean {
+    Test.assertEqual(Readings.percentSegments(null, 16), 0);
+    Test.assertEqual(Readings.percentSegments(0, 16), 0);
+    Test.assertEqual(Readings.percentSegments(1, 16), 1);
+    Test.assertEqual(Readings.percentSegments(50, 16), 8);
+    Test.assertEqual(Readings.percentSegments(100, 16), 16);
     return true;
 }
 
@@ -131,9 +132,9 @@ function emptySamplesAreSkipped(logger as Logger) as Boolean {
 function everyReadingHasText(logger as Logger) as Boolean {
     var info = ActivityMonitor.getInfo();
     for (var field = 0; field < PanelSettings.FIELD_NAMES.size(); field++) {
-        logger.debug(Readings.label(field) + " = " + Readings.value(field, info));
+        logger.debug(Readings.label(field) + " = " + Readings.text(field, Readings.value(field, info)));
         Test.assert(Readings.label(field).length() > 0);
-        Test.assert(Readings.value(field, info).length() > 0);
+        Test.assert(Readings.text(field, Readings.value(field, info)).length() > 0);
     }
     return true;
 }
@@ -163,13 +164,13 @@ function unitsNeedAValue(logger as Logger) as Boolean {
 // A stored choice that this watch does not have falls back like a bad one.
 (:test)
 function onlyAvailableReadingsAreOffered(logger as Logger) as Boolean {
-    var choices = PanelSettings.choices();
-    var saved = PanelSettings.panelField("RightPanel");
+    var choices = PanelSettings.choices("RightPanel");
+    var saved = PanelSettings.chosenField("RightPanel");
     var ok = choices[choices.size() - 1] == Readings.PANEL_OFF;
     for (var field = 0; field < PanelSettings.FIELD_NAMES.size(); field++) {
         var available = Readings.isAvailable(field);
         Application.Properties.setValue("RightPanel", field);
-        var used = PanelSettings.panelField("RightPanel");
+        var used = PanelSettings.chosenField("RightPanel");
         if (!available) {
             logger.debug("not on this watch: " + PanelSettings.fieldName(field));
         }
@@ -184,16 +185,78 @@ function onlyAvailableReadingsAreOffered(logger as Logger) as Boolean {
 }
 
 (:test)
+function ringOffersOnlyItsReadings(logger as Logger) as Boolean {
+    var choices = PanelSettings.choices("LeftRing");
+    var saved = PanelSettings.chosenField("LeftRing");
+    var ok = choices.indexOf(Readings.PANEL_OFF) == -1;
+    var fields = PanelSettings.FIELD_NAMES.keys() as Array<Number>;
+    fields.add(Readings.PANEL_OFF);
+    for (var i = 0; i < fields.size(); i++) {
+        var field = fields[i];
+        var offered = Readings.RING_FIELDS.indexOf(field) != -1 && Readings.isAvailable(field);
+        Application.Properties.setValue("LeftRing", field);
+        if ((choices.indexOf(field) != -1) != offered
+                || PanelSettings.chosenField("LeftRing") != (offered ? field : Readings.FIELD_STEPS)) {
+            logger.error(PanelSettings.fieldName(field) + " is wrong");
+            ok = false;
+        }
+    }
+    Application.Properties.setValue("LeftRing", saved);
+    return ok;
+}
+
+(:test)
+function ringLightsEachReading(logger as Logger) as Boolean {
+    var info = ActivityMonitor.getInfo();
+    for (var i = 0; i < Readings.RING_FIELDS.size(); i++) {
+        var field = Readings.RING_FIELDS[i];
+        Test.assertEqual(Readings.ringSegments(field, null, info, 16), 0);
+        var lit = Readings.ringSegments(field, Readings.value(field, info), info, 16);
+        logger.debug(Readings.label(field) + " lights " + lit);
+        Test.assert(lit >= 0 && lit <= 16);
+    }
+    Test.assertEqual(Readings.ringSegments(Readings.FIELD_RAIN_CHANCE, 50, info, 16), 8);
+    return true;
+}
+
+(:test)
+function alerts(logger as Logger) as Boolean {
+    Test.assert(Readings.isAlert(Readings.FIELD_BATTERY, 20));
+    Test.assert(!Readings.isAlert(Readings.FIELD_BATTERY, 21));
+    Test.assert(Readings.isAlert(Readings.FIELD_BODY_BATTERY, 20));
+    Test.assert(!Readings.isAlert(Readings.FIELD_BODY_BATTERY, 21));
+    Test.assert(!Readings.isAlert(Readings.FIELD_BODY_BATTERY, null));
+    Test.assert(Readings.isAlert(Readings.FIELD_STRESS, 76));
+    Test.assert(!Readings.isAlert(Readings.FIELD_STRESS, 75));
+    Test.assert(!Readings.isAlert(Readings.FIELD_RAIN_CHANCE, 100));
+    // Stress 76 lights one segment more than 75, and that one is red.
+    Test.assertEqual(Readings.firstRedSegment(Readings.FIELD_STRESS, 16), 12);
+    Test.assertEqual(Readings.percentSegments(76, 16), 13);
+    Test.assertEqual(Readings.firstRedSegment(Readings.FIELD_BATTERY, 16), 0);
+    return true;
+}
+
+(:test)
+function batteryIconOnlyWhenNotShown(logger as Logger) as Boolean {
+    var with = [Readings.FIELD_STEPS, Readings.FIELD_BATTERY] as Array<Number>;
+    var without = [Readings.FIELD_STEPS, Readings.FIELD_STRESS] as Array<Number>;
+    Test.assert(Readings.needsBatteryIcon(without, 20));
+    Test.assert(!Readings.needsBatteryIcon(without, 21));
+    Test.assert(!Readings.needsBatteryIcon(with, 20));
+    return true;
+}
+
+(:test)
 function badSettingsFallBack(logger as Logger) as Boolean {
-    var saved = PanelSettings.panelField("RightPanel");
+    var saved = PanelSettings.chosenField("RightPanel");
     Application.Properties.setValue("RightPanel", Readings.FIELD_DISTANCE);
-    var valid = PanelSettings.panelField("RightPanel");
+    var valid = PanelSettings.chosenField("RightPanel");
     Application.Properties.setValue("RightPanel", 99);
-    var invalid = PanelSettings.panelField("RightPanel");
+    var invalid = PanelSettings.chosenField("RightPanel");
     Application.Properties.setValue("RightPanel", saved);
     Test.assertEqual(valid, Readings.FIELD_DISTANCE);
     Test.assertEqual(invalid, Readings.FIELD_BATTERY);
-    Test.assertEqual(PanelSettings.panelField("NoSuchPanel"), Readings.FIELD_HEART_RATE);
+    Test.assertEqual(PanelSettings.chosenField("NoSuchPanel"), Readings.FIELD_HEART_RATE);
     return true;
 }
 
@@ -202,7 +265,7 @@ function panelsCanBeOff(logger as Logger) as Boolean {
     var panels = ["LeftPanel", "MiddlePanel", "RightPanel"] as Array<String>;
     var saved = [] as Array<Number>;
     for (var i = 0; i < 3; i++) {
-        saved.add(PanelSettings.panelField(panels[i]));
+        saved.add(PanelSettings.chosenField(panels[i]));
         Application.Properties.setValue(panels[i], Readings.FIELD_STEPS + i);
     }
     var three = PanelSettings.shownFields();

@@ -16,14 +16,18 @@ green readings in blue frames on black.
 ## Features
 
 - Time and date, in 24-hour format or 12-hour with AM and PM, to match the watch.
-- A ring with step goal progress on the left and battery on the right.
+- A ring with step goal progress on the left and battery on the right. Each side can
+  show another reading instead: steps, battery, Body Battery, stress, rain chance,
+  floors climbed or intensity minutes. Change them in the same settings as the panels.
 - Three configurable panels. Each can show one of the readings below, or be turned off.
   Change them in the watch face settings, on the watch or in the Connect IQ phone
   app. With all three panels off, the time moves to the middle of the screen.
 - A heart rate zone bar with five cells.
 - Move reminder: up to three red strikes after sitting still too long. The row
   is hidden the rest of the time.
-- Battery display turns red at 20% or below.
+- Battery and Body Battery turn red at 20 or below, and stress above 75. If the battery
+  is not on the ring or in a panel, a red battery icon appears at the bottom at 20% or
+  below.
 - A dim always-on screen for AMOLED watches.
 
 ## Readings
@@ -36,7 +40,7 @@ green readings in blue frames on black.
 | Calories | `KCAL` | |
 | Distance | `KM` or `MI` | |
 | Floors climbed | `FLOORS` | Not on the Forerunner 70, vívoactive 5 and 6 |
-| Body Battery | `BODY` | |
+| Body Battery | `BODY` | From 0 to 100. The last value of the past hour |
 | Temperature | `TEMP` | Local weather from the phone |
 | Stress | `STRESS` | From 0 to 100. The last score of the past hour if there is no current one |
 | Intensity minutes | `INTENS` | This week's total, with vigorous minutes counted twice |

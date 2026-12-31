@@ -45,4 +45,24 @@
             <listEntry value="100">@Strings.Off</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.LeftRing" title="@Strings.LeftRing">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.Steps</listEntry>
+            <listEntry value="2">@Strings.Battery</listEntry>
+            <listEntry value="6">@Strings.BodyBattery</listEntry>
+            <listEntry value="8">@Strings.Stress</listEntry>
+            <listEntry value="9">@Strings.IntensityMinutes</listEntry>
+            <listEntry value="10">@Strings.RainChance</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.RightRing" title="@Strings.RightRing">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.Steps</listEntry>
+            <listEntry value="2">@Strings.Battery</listEntry>
+            <listEntry value="6">@Strings.BodyBattery</listEntry>
+            <listEntry value="8">@Strings.Stress</listEntry>
+            <listEntry value="9">@Strings.IntensityMinutes</listEntry>
+            <listEntry value="10">@Strings.RainChance</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

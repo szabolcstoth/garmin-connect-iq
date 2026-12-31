@@ -2,6 +2,11 @@
 
 ## 1.3.0 (not released yet)
 
+- Each side of the ring can show another reading: steps, battery, Body Battery, stress,
+  rain chance, floors climbed or intensity minutes. Steps and battery are the default.
+- Body Battery turns red at 20 or below, and stress above 75, like a low battery.
+- If the battery is not on the ring or in a panel, a red battery icon appears at the
+  bottom at 20% or below.
 - Fixed: stress and Body Battery could show `--` although there was a value a few
   minutes earlier. They now show the newest value of the last hour.
 - Body Battery no longer shows a value that is older than an hour.

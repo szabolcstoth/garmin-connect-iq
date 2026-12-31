@@ -30,8 +30,16 @@ module Readings {
     // Hides the panel. Not next in line, so that readings can still be added.
     const PANEL_OFF = 100;
 
+    // The readings that a side of the ring can show. These have a natural end: a
+    // goal or 100. tools/make_settings.py reads this list too.
+    const RING_FIELDS = [
+        FIELD_STEPS, FIELD_BATTERY, FIELD_BODY_BATTERY, FIELD_STRESS,
+        FIELD_RAIN_CHANCE, FIELD_FLOORS, FIELD_INTENSITY_MINUTES
+    ] as Array<Number>;
+
     const NO_VALUE = "--";
-    const LOW_BATTERY = 20;
+    const LOW_BATTERY = 20; // also for Body Battery
+    const HIGH_STRESS = 75;
     const WEATHER_MAX_AGE = 3 * 3600; // seconds
     const HISTORY_MAX_AGE = 3600;
 
@@ -149,27 +157,78 @@ module Readings {
         return "";
     }
 
-    // The caller passes the activity data, so that a redraw reads it only once
-    // for all panels.
-    function value(field as Number, info as ActivityMonitor.Info) as String {
+    // The value as the watch gives it: distance in centimetres, temperature in
+    // Celsius. The caller passes the activity data, so that a redraw reads it only
+    // once.
+    function value(field as Number, info as ActivityMonitor.Info) as Numeric? {
         if (!isAvailable(field)) {
-            return NO_VALUE;
+            return null;
         }
         switch (field) {
-            case FIELD_HEART_RATE: return orNoValue(heartRate());
-            case FIELD_STEPS: return orNoValue(info.steps);
-            case FIELD_BATTERY: return battery() + "%";
-            case FIELD_CALORIES: return orNoValue(info.calories);
-            case FIELD_DISTANCE: return formatDistance(info.distance, usesMiles());
-            case FIELD_FLOORS: return orNoValue(info.floorsClimbed);
-            case FIELD_BODY_BATTERY: return orNoValue(bodyBattery());
-            case FIELD_TEMPERATURE: return formatTemperature(temperature(), usesFahrenheit());
-            case FIELD_STRESS: return orNoValue(stress(info));
-            case FIELD_INTENSITY_MINUTES: return orNoValue(intensityMinutes(info));
-            case FIELD_RAIN_CHANCE: return withUnit(rainChance(), "%");
-            case FIELD_RECOVERY_TIME: return withUnit(info.timeToRecovery, "h");
+            case FIELD_HEART_RATE: return heartRate();
+            case FIELD_STEPS: return info.steps;
+            case FIELD_BATTERY: return battery();
+            case FIELD_CALORIES: return info.calories;
+            case FIELD_DISTANCE: return info.distance;
+            case FIELD_FLOORS: return info.floorsClimbed;
+            case FIELD_BODY_BATTERY: return bodyBattery();
+            case FIELD_TEMPERATURE: return temperature();
+            case FIELD_STRESS: return stress(info);
+            case FIELD_INTENSITY_MINUTES: return intensityMinutes(info);
+            case FIELD_RAIN_CHANCE: return rainChance();
+            case FIELD_RECOVERY_TIME: return info.timeToRecovery;
         }
-        return NO_VALUE;
+        return null;
+    }
+
+    // The value as it is written on a panel.
+    function text(field as Number, value as Numeric?) as String {
+        switch (field) {
+            case FIELD_DISTANCE: return formatDistance(value, usesMiles());
+            case FIELD_TEMPERATURE: return formatTemperature(value, usesFahrenheit());
+            case FIELD_BATTERY:
+            case FIELD_RAIN_CHANCE: return withUnit(value, "%");
+            case FIELD_RECOVERY_TIME: return withUnit(value, "h");
+        }
+        return withUnit(value, "");
+    }
+
+    // Whether the value is shown in red.
+    function isAlert(field as Number, value as Numeric?) as Boolean {
+        if (value == null) {
+            return false;
+        }
+        switch (field) {
+            case FIELD_BATTERY:
+            case FIELD_BODY_BATTERY: return value <= LOW_BATTERY;
+            case FIELD_STRESS: return value > HIGH_STRESS;
+        }
+        return false;
+    }
+
+    // How many of `count` segments a side of the ring lights for this value.
+    function ringSegments(field as Number, value as Numeric?, info as ActivityMonitor.Info,
+            count as Number) as Number {
+        switch (field) {
+            case FIELD_STEPS: return goalSegments(value, info.stepGoal, count);
+            case FIELD_INTENSITY_MINUTES:
+                return goalSegments(value, info.activeMinutesWeekGoal, count);
+            case FIELD_FLOORS:
+                return isAvailable(field) ? goalSegments(value, info.floorsClimbedGoal, count) : 0;
+        }
+        return percentSegments(value, count);
+    }
+
+    // The first segment that is red in an alert. A low battery is red as a whole,
+    // high stress only at the top.
+    function firstRedSegment(field as Number, count as Number) as Number {
+        return field == FIELD_STRESS ? percentSegments(HIGH_STRESS, count) : 0;
+    }
+
+    // The ring and the panels show the battery themselves, so the icon is only for
+    // when neither does.
+    function needsBatteryIcon(shown as Array<Number>, battery as Number) as Boolean {
+        return isAlert(FIELD_BATTERY, battery) && shown.indexOf(FIELD_BATTERY) == -1;
     }
 
     function halfOfDay(hour as Number) as String {
@@ -184,16 +243,12 @@ module Readings {
         return System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE;
     }
 
-    function orNoValue(number as Number?) as String {
-        return number == null ? NO_VALUE : number.toString();
-    }
-
-    function withUnit(number as Number?, unit as String) as String {
+    function withUnit(number as Numeric?, unit as String) as String {
         return number == null ? NO_VALUE : number + unit;
     }
 
     // From 100 up there is no room for the decimal. 99.95 already rounds to 100.0.
-    function formatDistance(centimeters as Number?, miles as Boolean) as String {
+    function formatDistance(centimeters as Numeric?, miles as Boolean) as String {
         if (centimeters == null) {
             return NO_VALUE;
         }
@@ -228,13 +283,13 @@ module Readings {
             UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_GENERIC));
     }
 
-    // Steps fill a segment only once it is earned, so a full arc means the
-    // goal is reached.
-    function stepSegments(steps as Number?, goal as Number?, count as Number) as Number {
-        if (steps == null || goal == null || goal <= 0) {
+    // A segment lights only once it is earned, so a full arc means the goal is
+    // reached.
+    function goalSegments(value as Numeric?, goal as Number?, count as Number) as Number {
+        if (value == null || goal == null || goal <= 0) {
             return 0;
         }
-        return steps >= goal ? count : (steps.toFloat() * count / goal).toNumber();
+        return value >= goal ? count : (value.toFloat() * count / goal).toNumber();
     }
 
     // Move bar levels 1-5 as one to three strikes: 1, 2-3 and 4-5.
@@ -242,8 +297,8 @@ module Readings {
         return level == null || level <= 0 ? 0 : level / 2 + 1;
     }
 
-    // Battery rounds up, so the arc is empty only at 0%.
-    function batterySegments(percent as Number, count as Number) as Number {
-        return (percent * count + 99) / 100;
+    // Rounds up, so the arc is empty only at 0% or without a value.
+    function percentSegments(percent as Numeric?, count as Number) as Number {
+        return percent == null ? 0 : (percent.toNumber() * count + 99) / 100;
     }
 }

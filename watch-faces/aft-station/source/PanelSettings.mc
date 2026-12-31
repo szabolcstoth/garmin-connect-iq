@@ -25,16 +25,18 @@ module PanelSettings {
     const DEFAULTS = {
         "LeftPanel" => Readings.FIELD_HEART_RATE,
         "MiddlePanel" => Readings.FIELD_STEPS,
-        "RightPanel" => Readings.FIELD_BATTERY
+        "RightPanel" => Readings.FIELD_BATTERY,
+        "LeftRing" => Readings.FIELD_STEPS,
+        "RightRing" => Readings.FIELD_BATTERY
     } as Dictionary<String, Number>;
 
-    // The reading chosen for a panel, or its default if the stored setting is
-    // missing or invalid, so that a bad setting cannot crash the watch face.
-    function panelField(property as String) as Number {
+    // The reading chosen for a panel or a side of the ring, or its default if the
+    // stored setting is missing or invalid, so that a bad setting cannot crash the
+    // watch face.
+    function chosenField(property as String) as Number {
         try {
             var field = Application.Properties.getValue(property);
-            if (field instanceof Number && (field == Readings.PANEL_OFF
-                    || (FIELD_NAMES.hasKey(field) && Readings.isAvailable(field)))) {
+            if (field instanceof Number && isChoice(property, field)) {
                 return field;
             }
         } catch (e) {
@@ -43,12 +45,23 @@ module PanelSettings {
         return fallback == null ? Readings.FIELD_HEART_RATE : fallback;
     }
 
-    // The readings to show from left to right, without the panels that are off.
+    function isRing(property as String) as Boolean {
+        return property.equals("LeftRing") || property.equals("RightRing");
+    }
+
+    // A side of the ring cannot be off, and shows only some of the readings.
+    function isChoice(property as String, field as Number) as Boolean {
+        var known = isRing(property) ? Readings.RING_FIELDS.indexOf(field) != -1
+            : field == Readings.PANEL_OFF || FIELD_NAMES.hasKey(field);
+        return known && Readings.isAvailable(field);
+    }
+
+    // The readings to show in the panels from left to right, without the panels that are off.
     function shownFields() as Array<Number> {
         var panels = ["LeftPanel", "MiddlePanel", "RightPanel"] as Array<String>;
         var fields = [] as Array<Number>;
         for (var i = 0; i < panels.size(); i++) {
-            var field = panelField(panels[i]);
+            var field = chosenField(panels[i]);
             if (field != Readings.PANEL_OFF) {
                 fields.add(field);
             }
@@ -63,7 +76,7 @@ module PanelSettings {
 
     function panelItem(name as ResourceId, property as String) as MenuItem {
         return new WatchUi.MenuItem(WatchUi.loadResource(name) as String,
-            fieldName(panelField(property)), property, null);
+            fieldName(chosenField(property)), property, null);
     }
 
     function panelMenu() as Menu2 {
@@ -71,33 +84,38 @@ module PanelSettings {
         menu.addItem(panelItem(Rez.Strings.LeftPanel, "LeftPanel"));
         menu.addItem(panelItem(Rez.Strings.MiddlePanel, "MiddlePanel"));
         menu.addItem(panelItem(Rez.Strings.RightPanel, "RightPanel"));
+        menu.addItem(panelItem(Rez.Strings.LeftRing, "LeftRing"));
+        menu.addItem(panelItem(Rez.Strings.RightRing, "RightRing"));
         return menu;
     }
 
     function fieldMenu(panel as MenuItem) as Menu2 {
         var menu = new WatchUi.Menu2({:title => panel.getLabel()});
-        var fields = choices();
+        var property = panel.getId() as String;
+        var fields = choices(property);
         for (var i = 0; i < fields.size(); i++) {
             menu.addItem(new WatchUi.MenuItem(fieldName(fields[i]), null, fields[i], null));
         }
-        menu.setFocus(fields.indexOf(panelField(panel.getId() as String)));
+        menu.setFocus(fields.indexOf(chosenField(property)));
         return menu;
     }
 
-    // What a panel can show on this watch, with "Off" at the end.
-    function choices() as Array<Number> {
+    // What this setting offers on this watch, with "Off" at the end for a panel.
+    function choices(property as String) as Array<Number> {
         var fields = [] as Array<Number>;
         for (var field = 0; field < FIELD_NAMES.size(); field++) {
-            if (Readings.isAvailable(field)) {
+            if (isChoice(property, field)) {
                 fields.add(field);
             }
         }
-        fields.add(Readings.PANEL_OFF);
+        if (isChoice(property, Readings.PANEL_OFF)) {
+            fields.add(Readings.PANEL_OFF);
+        }
         return fields;
     }
 }
 
-// Opens the list of readings for the chosen panel.
+// Opens the list of readings for the chosen panel or side of the ring.
 class PanelMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function initialize() {
@@ -110,7 +128,7 @@ class PanelMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-// Saves the chosen reading and returns to the list of panels.
+// Saves the chosen reading and returns to the first menu.
 class FieldMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     private var _panel as MenuItem;

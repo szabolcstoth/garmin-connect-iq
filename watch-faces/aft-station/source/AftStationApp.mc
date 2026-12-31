@@ -17,7 +17,7 @@ class AftStationApp extends Application.AppBase {
         return [PanelSettings.panelMenu(), new PanelMenuDelegate()];
     }
 
-    // Called when the panels are changed in the Connect IQ app.
+    // Called when the settings are changed in the Connect IQ app.
     function onSettingsChanged() as Void {
         WatchUi.requestUpdate();
     }

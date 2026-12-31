@@ -3,4 +3,6 @@
     <property id="LeftPanel" type="number">0</property>
     <property id="MiddlePanel" type="number">1</property>
     <property id="RightPanel" type="number">2</property>
+    <property id="LeftRing" type="number">1</property>
+    <property id="RightRing" type="number">2</property>
 </properties>

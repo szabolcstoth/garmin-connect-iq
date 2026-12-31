@@ -13,8 +13,8 @@ and Enduro watches with MIP screens (240, 260 and 280 px) and AMOLED screens (39
   and move strikes. No drawing.
 - `source/AlwaysOn.mc`: where the always-on text moves each minute.
 - `source/PanelLayout.mc`: widths of the three configurable panels.
-- `source/PanelSettings.mc`: the settings menu on the watch. It uses the same
-  properties as the phone settings.
+- `source/PanelSettings.mc`: the settings menu on the watch, for the panels and the ring.
+  It uses the same properties as the phone settings.
 - `source/Tests.mc`: unit tests.
 - `resources/`: strings, settings, icon and 260 px fonts. The
   `resources-round-<size>x<size>/` folders override the fonts, and the icon where
@@ -39,7 +39,9 @@ and Enduro watches with MIP screens (240, 260 and 280 px) and AMOLED screens (39
 ## Design rules
 
 - Stay within blue and green on black. Red is only for alerts: bright red for a
-  low battery, deep red for move strikes.
+  low battery, low Body Battery or high stress, deep red for move strikes.
+- The left side of the ring is green and the right side light blue, whichever reading
+  they show. A side cannot be off.
 - Use only the 64 MIP colours: each channel is `00`, `55`, `AA` or `FF`.
 - The Forerunner 955 screen washes colours out, so greens with red or blue mixed
   in look white. The simulator does not show this; check colours on a watch.
@@ -96,7 +98,8 @@ These steps are still done by hand:
   other states, temporarily pass a fixed number to `drawStrikes`.
 - To add a reading, add a `FIELD_*` constant to `Readings.mc` and its name to
   `strings.xml` and `FIELD_NAMES` in `PanelSettings.mc`, then run
-  `tools/make_settings.py`. It takes the numbers from `Readings.mc`. `PANEL_OFF` is
+  `tools/make_settings.py`. It takes the numbers from `Readings.mc`. If the reading has
+  a goal or runs from 0 to 100, it can also go in `RING_FIELDS`. `PANEL_OFF` is
   100 so that new readings can continue the numbers.
 - The temperature and rain chance panels hide weather older than three hours. The
   simulator's weather can be older than that, and the panels then show `--`.
