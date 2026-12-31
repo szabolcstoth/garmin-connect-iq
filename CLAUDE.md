@@ -98,6 +98,9 @@ Raise the version for each upload to the store, not for each commit:
 - For a reading that the watch does not always have, such as stress, show the newest
   value that is still recent, not only the newest sample, which can be empty. Set an
   age limit for each reading, and show `--` only if there is no value within it.
+- In Python scripts, read and write XML with `xml.etree.ElementTree`, not with regular
+  expressions or by putting strings together. This includes `manifest.xml`, the
+  resources and the device files of the SDK.
 - Measure before changing code only to make it faster. Reading the activity data once
   instead of ten times made no measurable difference in the simulator.
 

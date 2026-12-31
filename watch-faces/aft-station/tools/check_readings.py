@@ -11,6 +11,7 @@ those, and they list everything that a watch supports.
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from make_settings import FACE, MISSING, string_id
@@ -33,8 +34,8 @@ def find_devices_folder():
 def supported(watch, devices_folder):
     """Return the names that the watch knows, or nothing without its files."""
     files = (devices_folder / watch).glob("*.debug.xml")
-    text = "".join(file.read_text(errors="ignore") for file in files)
-    return set(re.findall(r'symbol="(\w+)"', text))
+    entries = [e for file in files for e in ET.parse(file).findall(".//entry[@symbol]")]
+    return {entry.get("symbol") for entry in entries}
 
 
 def left_out(watch, jungle):
@@ -61,11 +62,13 @@ def check(watch, names, optional, needed, jungle):
 
 def main():
     devices_folder = find_devices_folder()
-    manifest = (FACE / "manifest.xml").read_text()
+    manifest = ET.parse(FACE / "manifest.xml")
     jungle = (FACE / "monkey.jungle").read_text()
     code = (FACE / "source" / "Readings.mc").read_text()
 
-    watches = re.findall(r'<iq:product id="(\w+)"', manifest)
+    watches = [product.get("id") for product in manifest.findall(".//{*}product")]
+    if not watches:
+        sys.exit("No watches found in manifest.xml")
     # Readings.isAvailable names what each optional reading needs.
     found = re.findall(r"case (FIELD_\w+): return .* has :(\w+);", code)
     optional = {string_id(field): name for field, name in found}

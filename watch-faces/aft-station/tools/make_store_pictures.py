@@ -15,6 +15,7 @@ Replace them when the look changes.
 
 import math
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -109,7 +110,7 @@ def count_readings():
 
 
 def count_watches():
-    return (FACE / "manifest.xml").read_text().count("<iq:product ")
+    return len(ET.parse(FACE / "manifest.xml").findall(".//{*}product"))
 
 
 def save(image, name):
