@@ -1,40 +1,32 @@
 """Generate the phone settings of Aft Station, without the readings a watch lacks.
 
 Usage, from the watch face folder: python3 tools/make_settings.py
-Run again after changing a list below.
+Run again after adding a reading to source/Readings.mc or changing a list below.
 
 A settings file cannot leave out a choice on some watches only, so each
 combination of missing readings has its own file. monkey.jungle says which watch
 uses which folder. On the watch, Readings.isAvailable does the same.
 """
 
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 FACE = Path(__file__).resolve().parent.parent
 PANELS = ("LeftPanel", "MiddlePanel", "RightPanel")
-# Names from strings.xml, with the Readings.FIELD_* constants or PANEL_OFF.
-CHOICES = {
-    "HeartRate": 0,
-    "Steps": 1,
-    "Battery": 2,
-    "Calories": 3,
-    "Distance": 4,
-    "Floors": 5,
-    "BodyBattery": 6,
-    "Temperature": 7,
-    "Stress": 8,
-    "IntensityMinutes": 9,
-    "RainChance": 10,
-    "RecoveryTime": 11,
-    "Off": 100,
-}
 MISSING = {
     "resources": (),
     "resources-no-floors": ("Floors",),
     "resources-no-recovery-time": ("RecoveryTime",),
     "resources-no-floors-no-recovery-time": ("Floors", "RecoveryTime"),
 }
+
+
+def choices():
+    """Return the numbers in Readings.mc by their name in strings.xml."""
+    code = (FACE / "source" / "Readings.mc").read_text()
+    found = re.findall(r"const (?:FIELD|PANEL)_(\w+) = (\d+);", code)
+    return {name.title().replace("_", ""): int(value) for name, value in found}
 
 
 def settings(missing):
@@ -48,7 +40,7 @@ def settings(missing):
             title=f"@Strings.{panel}",
         )
         config = ET.SubElement(setting, "settingConfig", type="list")
-        for name, value in CHOICES.items():
+        for name, value in choices().items():
             if name not in missing:
                 entry = ET.SubElement(config, "listEntry", value=str(value))
                 entry.text = f"@Strings.{name}"

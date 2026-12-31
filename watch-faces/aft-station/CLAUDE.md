@@ -94,9 +94,10 @@ These steps are still done by hand:
   2-3 and 4-5. The row is hidden at level 0. The simulator reported level 5, so all
   three strikes are lit there, and it has no setting to change that. To see the
   other states, temporarily pass a fixed number to `drawStrikes`.
-- The values in `tools/make_settings.py` and the order of
-  `FIELD_NAMES` in `PanelSettings.mc` must match the `FIELD_*` constants in
-  `Readings.mc`. `PANEL_OFF` is 100 so that new readings can continue the numbers.
+- To add a reading, add a `FIELD_*` constant to `Readings.mc` and its name to
+  `strings.xml` and `FIELD_NAMES` in `PanelSettings.mc`, then run
+  `tools/make_settings.py`. It takes the numbers from `Readings.mc`. `PANEL_OFF` is
+  100 so that new readings can continue the numbers.
 - The temperature and rain chance panels hide weather older than three hours. The
   simulator's weather can be older than that, and the panels then show `--`.
 - Not every watch has every reading, and asking for a missing one crashes with

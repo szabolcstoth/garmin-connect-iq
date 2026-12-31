@@ -11,7 +11,9 @@ import Toybox.Weather;
 // Where the numbers come from, and how they are written on the panels.
 module Readings {
 
-    // These match the values in resources/settings/settings.xml.
+    // tools/make_settings.py reads these numbers for the phone settings, and finds
+    // the name in strings.xml from the constant: FIELD_HEART_RATE is HeartRate.
+    // The numbers have no gaps. Do not change one: watches store them.
     const FIELD_HEART_RATE = 0;
     const FIELD_STEPS = 1;
     const FIELD_BATTERY = 2;

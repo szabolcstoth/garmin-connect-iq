@@ -6,13 +6,21 @@ import Toybox.WatchUi;
 // in the phone app, which are not available for faces copied over by USB.
 module PanelSettings {
 
-    // In the order of the Readings.FIELD_* constants.
-    const FIELD_NAMES = [
-        Rez.Strings.HeartRate, Rez.Strings.Steps, Rez.Strings.Battery, Rez.Strings.Calories,
-        Rez.Strings.Distance, Rez.Strings.Floors, Rez.Strings.BodyBattery,
-        Rez.Strings.Temperature, Rez.Strings.Stress, Rez.Strings.IntensityMinutes,
-        Rez.Strings.RainChance, Rez.Strings.RecoveryTime
-    ] as Array<ResourceId>;
+    // Every reading needs an entry here.
+    const FIELD_NAMES = {
+        Readings.FIELD_HEART_RATE => Rez.Strings.HeartRate,
+        Readings.FIELD_STEPS => Rez.Strings.Steps,
+        Readings.FIELD_BATTERY => Rez.Strings.Battery,
+        Readings.FIELD_CALORIES => Rez.Strings.Calories,
+        Readings.FIELD_DISTANCE => Rez.Strings.Distance,
+        Readings.FIELD_FLOORS => Rez.Strings.Floors,
+        Readings.FIELD_BODY_BATTERY => Rez.Strings.BodyBattery,
+        Readings.FIELD_TEMPERATURE => Rez.Strings.Temperature,
+        Readings.FIELD_STRESS => Rez.Strings.Stress,
+        Readings.FIELD_INTENSITY_MINUTES => Rez.Strings.IntensityMinutes,
+        Readings.FIELD_RAIN_CHANCE => Rez.Strings.RainChance,
+        Readings.FIELD_RECOVERY_TIME => Rez.Strings.RecoveryTime
+    } as Dictionary<Number, ResourceId>;
 
     const DEFAULTS = {
         "LeftPanel" => Readings.FIELD_HEART_RATE,
@@ -26,7 +34,7 @@ module PanelSettings {
         try {
             var field = Application.Properties.getValue(property);
             if (field instanceof Number && (field == Readings.PANEL_OFF
-                    || (field >= 0 && field < FIELD_NAMES.size() && Readings.isAvailable(field)))) {
+                    || (FIELD_NAMES.hasKey(field) && Readings.isAvailable(field)))) {
                 return field;
             }
         } catch (e) {
@@ -49,7 +57,7 @@ module PanelSettings {
     }
 
     function fieldName(field as Number) as String {
-        var name = field == Readings.PANEL_OFF ? Rez.Strings.Off : FIELD_NAMES[field];
+        var name = field == Readings.PANEL_OFF ? Rez.Strings.Off : FIELD_NAMES[field] as ResourceId;
         return WatchUi.loadResource(name) as String;
     }
 
