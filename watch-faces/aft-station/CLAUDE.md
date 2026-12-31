@@ -1,9 +1,9 @@
 # Aft Station
 
-A Garmin Connect IQ watch face in Monkey C, styled like a blue and green
-control console. Supports round Forerunner, fēnix, epix, Venu, vívoactive, Instinct
-and Enduro watches with MIP screens (218, 240, 260 and 280 px) and AMOLED screens (360,
-390, 416, 454 and 466 px). The full list is in `manifest.xml`.
+A Garmin Connect IQ watch face in Monkey C, styled like a blue and green control
+console. Supports round Forerunner, fēnix, epix, Venu, vívoactive, Instinct and Enduro
+watches with MIP screens (218, 240, 260 and 280 px) and AMOLED screens (360, 390, 416,
+454 and 466 px). The full list is in `manifest.xml`.
 
 ## Layout
 
@@ -13,15 +13,14 @@ and Enduro watches with MIP screens (218, 240, 260 and 280 px) and AMOLED screen
   and move strikes. No drawing.
 - `source/AlwaysOn.mc`: where the always-on text moves each minute.
 - `source/PanelLayout.mc`: widths of the three configurable panels.
-- `source/PanelSettings.mc`: the settings menu on the watch, for the panels, the ring and
-  the switches.
-  It uses the same properties as the phone settings.
+- `source/PanelSettings.mc`: the settings menu on the watch, for the panels, the ring
+  and the switches. It uses the same properties as the phone settings.
 - `source/Tests.mc`: unit tests.
 - `resources/`: strings, settings, icon and 260 px fonts. The
-  `resources-round-<size>x<size>/` folders override the fonts, and the icon where
-  the watch needs a larger one. The folders named after a watch,
-  such as `resources-venu3/`, only have an icon, because these watches need another
-  size than others with the same screen.
+  `resources-round-<size>x<size>/` folders override the fonts, and the icon where the
+  watch needs a larger one. The folders named after a watch, such as `resources-venu3/`,
+  only have an icon, because these watches need another size than others with the same
+  screen.
 - `resources-no-.../`: the phone settings for watches that lack a reading.
   `monkey.jungle` says which watch uses which.
 - `tools/make_settings.py`: generates the phone settings, in `resources/` and in the
@@ -31,8 +30,8 @@ and Enduro watches with MIP screens (218, 240, 260 and 280 px) and AMOLED screen
 - `tools/check_readings.py`: compares `monkey.jungle` with the device files of the SDK,
   and finds watches that lack a reading.
 - `tools/make_fonts.py`: generates the bitmap fonts from the font files in
-  `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand.
-  See "Font script" below.
+  `tools/fonts/`. Do not edit the `.fnt` and `.png` files by hand. See "Font script"
+  below.
 - `tools/make_store_pictures.py`: draws the store cover, hero image, guide and icons
   in `docs/`. See "Store pictures" below.
 - `beta-id.txt`: the app id of the beta, used by `tools/export_beta.sh` at the top of
@@ -83,9 +82,9 @@ The watch face in them comes from two simulator screenshots in `tools/pictures/`
 After a change to the look, take new ones, and new `docs/screenshot*.png` files too.
 These steps are still done by hand:
 
-1. Run the watch face on the fr965, like the current ones. Use a
-   temporary copy with fixed values. For the guide, they have to show every part: a
-   heart rate zone, move strikes, notifications, the low battery icon and the phone icon.
+1. Run the watch face on the fr965, like the current ones. Use a temporary copy with
+   fixed values. For the guide, they have to show every part: a heart rate zone, move
+   strikes, notifications, the low battery icon and the phone icon.
 2. Capture the simulator window and convert it from the colour profile of the
    display to sRGB. Set values a few steps next to 0, 85, 170 or 255 to exactly those,
    which also makes the files much smaller.
@@ -123,9 +122,8 @@ These steps are still done by hand:
   downloads to, lists what it supports. `tools/check_readings.py` reads it for all
   watches at once. For 1.2.0, it agreed with every test.
 - To add a watch, add its id to `manifest.xml`. If it lacks a reading, add it to
-  `Readings.isAvailable` and `monkey.jungle`; `tools/check_readings.py` says which
-  ones it lacks. If its launcher icon has another size
-  than the one for its screen, add a folder such as `resources-venu3/`. A new
-  screen size also needs an entry in `tools/make_fonts.py`, a resource folder with
-  `fonts.xml`, and a watch in `test-watches.txt`, since the tests check that the text
-  fits.
+  `Readings.isAvailable` and `monkey.jungle`; `tools/check_readings.py` says which ones
+  it lacks. If its launcher icon has another size than the one for its screen, add a
+  folder such as `resources-venu3/`. A new screen size also needs an entry in
+  `tools/make_fonts.py`, a resource folder with `fonts.xml`, and a watch in
+  `test-watches.txt`, since the tests check that the text fits.

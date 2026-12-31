@@ -79,9 +79,9 @@ Aft Station. Build commands and release steps are in the main
   Garmin's [guidelines](https://developer.garmin.com/brand-guidelines/connect-iq)
   ask for a solid background that is not black, 10 px of space around the edge and
   no descriptive text. A preview of the watch face works best.
-- **Make a hero image of 1440 x 720,** up to 2048 KB, with the name and a short
-  tagline, in the style of the watch face. The upload form calls it that.
-  With more languages, make one for each.
+- **Make a hero image of 1440 x 720,** up to 2048 KB, with the name and a short tagline,
+  in the style of the watch face. The upload form calls it that. With more languages,
+  make one for each.
 - **Make two icons of 128 x 128** for the store on the watch (optional): one PNG that
   uses only the 64 MIP colours, and one 24-bit PNG without transparency. They have to
   be different files. Keep them simpler than the cover, as they are shown small.
@@ -114,9 +114,9 @@ Tried with Aft Station, up to the approval of the public version.
    - Publish a privacy notice if it collects any data.
 5. **Prepare all texts and pictures before the upload.** We found no official way to
    upload from a script, so this step is done by hand, on
-   [apps-developer.garmin.com](https://apps-developer.garmin.com).
-   The first page takes the package, the version and the "Beta App" checkbox. The
-   second page takes the pictures and asks for:
+   [apps-developer.garmin.com](https://apps-developer.garmin.com). The first page takes
+   the package, the version and the "Beta App" checkbox. The second page takes the
+   pictures and asks for:
    - a title (up to 50 characters), a description and "What's New" (up to 4000 each)
    - a category
    - whether the app collects user data; if so, a link to the privacy policy
@@ -127,15 +127,15 @@ Tried with Aft Station, up to the approval of the public version.
 6. **Give the beta its own app id.** The store keeps a beta and the public version
    apart, so a beta cannot be turned into the public version later. Put the id in
    `beta-id.txt` and export with `tools/export_beta.sh`, which explains both.
-7. **Upload the beta** with "Beta App" checked, from the Garmin account that your
-   watch is paired with, because it is not visible to other accounts. It stays
-   "pending", which is normal. Open the link of its store page in the Connect IQ app
-   on the phone; a browser may say that the page cannot be found. Install it and test
-   the settings from the phone. A beta can be updated as often as you like.
-   A beta copied to the watch manually is quicker, but it has no phone settings. If a
-   version changes those, upload a beta to the store as well. Build the manual copy
-   with the app id from `beta-id.txt` and its own name, such as "Aft Station Beta", so
-   that it does not replace the store version.
+7. **Upload the beta** with "Beta App" checked, from the Garmin account that your watch
+   is paired with, because it is not visible to other accounts. It stays "pending",
+   which is normal. Open the link of its store page in the Connect IQ app on the phone;
+   a browser may say that the page cannot be found. Install it and test the settings
+   from the phone. A beta can be updated as often as you like. A beta copied to the
+   watch manually is quicker, but it has no phone settings. If a version changes those,
+   upload a beta to the store as well. Build the manual copy with the app id from
+   `beta-id.txt` and its own name, such as "Aft Station Beta", so that it does not
+   replace the store version.
 8. **Tag the version and create the GitHub release.**
 9. **Publish `1.0.0` when the beta works,** as a new app with the production app id
    and "Beta App" unchecked, not as a new version of the beta. The page is visible only
@@ -146,11 +146,11 @@ Tried with Aft Station, up to the approval of the public version.
     description, "What's New" and any picture that changed. The new texts were public
     right after the upload, while the store still offered the old version and its list
     of watches. This happened with Aft Station 1.1.0, 1.2.0 and 1.3.1. The page may show
-    "Version update pending" and say that the approval can take up to 2 hours, but it did
-    not for 1.3.1. Each time, the new version followed within an hour.
-    The Connect IQ Store app on the watch may show "Version: Unknown" for an app. That
-    is not a mistake in the manifest: the version is in the store package, but not in
-    the program on the watch.
+    "Version update pending" and say that the approval can take up to 2 hours, but it
+    did not for 1.3.1. Each time, the new version followed within an hour. The Connect
+    IQ Store app on the watch may show "Version: Unknown" for an app. That is not a
+    mistake in the manifest: the version is in the store package, but not in the program
+    on the watch.
 
 What other developers report on the Garmin forum, not yet tried here:
 

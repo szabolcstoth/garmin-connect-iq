@@ -43,9 +43,10 @@ monkeyc -e -r -f monkey.jungle -o bin/AftStation.iq -y "$CONNECTIQ_DEVELOPER_KEY
 
 ## Shell scripts
 
-Scripts follow [Google's Shell Style Guide](https://google.github.io/styleguide/shellguide.html).
-After changing one, format and check it from the top of the repository. Both tools
-are in Homebrew.
+Scripts follow
+[Google's Shell Style Guide](https://google.github.io/styleguide/shellguide.html). After
+changing one, format and check it from the top of the repository. Both tools are in
+Homebrew.
 
 ```sh
 shfmt -i 2 -ci -w tools/*.sh
@@ -72,12 +73,11 @@ a version that it already has, also for a beta:
    beta, upload the beta package and check "Beta App". For a public version, upload
    the normal package. An update of the public app has no "Beta App" option.
    Commit the new version as `Prepare Aft Station 1.0.0`.
-4. Once the store has accepted the upload, tag the commit with the name of the
-   watch face, such as `aft-station-v1.0.0`.
-   For a public version, that is after Garmin's review: replace "not released yet"
-   in the changelog with the date of the approval first. For the first one, also add
-   the store link to the main README and the README of the watch face. Commit this as
-   `Release Aft Station 1.0.0`, and tag that commit.
+4. Once the store has accepted the upload, tag the commit with the name of the watch
+   face, such as `aft-station-v1.0.0`. For a public version, that is after Garmin's
+   review: replace "not released yet" in the changelog with the date of the approval
+   first. For the first one, also add the store link to the main README and the README
+   of the watch face. Commit this as `Release Aft Station 1.0.0`, and tag that commit.
 5. Create a GitHub release from the tag, titled like `Aft Station 1.0.0`, with the
    changelog notes. Mark `0.9.x` versions as pre-releases.
 
