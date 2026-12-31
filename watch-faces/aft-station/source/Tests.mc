@@ -282,6 +282,37 @@ function batteryIconOnlyWhenNotShown(logger as Logger) as Boolean {
 }
 
 (:test)
+function phoneIsAwayOnlyWhenLost(logger as Logger) as Boolean {
+    Test.assert(Readings.isAway(System.CONNECTION_STATE_NOT_CONNECTED));
+    Test.assert(!Readings.isAway(System.CONNECTION_STATE_CONNECTED));
+    Test.assert(!Readings.isAway(System.CONNECTION_STATE_NOT_INITIALIZED));
+    logger.debug("away now: " + Readings.phoneIsAway());
+    return true;
+}
+
+(:test)
+function notificationCounts(logger as Logger) as Boolean {
+    Test.assert(Readings.notificationText(0) == null);
+    Test.assertEqual(Readings.notificationText(1), "1");
+    Test.assertEqual(Readings.notificationText(99), "99");
+    Test.assertEqual(Readings.notificationText(100), "99+");
+    return true;
+}
+
+(:test)
+function notificationsCanBeOff(logger as Logger) as Boolean {
+    var saved = PanelSettings.showsNotifications();
+    Application.Properties.setValue("Notifications", false);
+    var off = PanelSettings.showsNotifications();
+    Application.Properties.setValue("Notifications", true);
+    var on = PanelSettings.showsNotifications();
+    Application.Properties.setValue("Notifications", saved);
+    Test.assert(on);
+    Test.assert(!off);
+    return true;
+}
+
+(:test)
 function badSettingsFallBack(logger as Logger) as Boolean {
     var saved = PanelSettings.chosenField("RightPanel");
     Application.Properties.setValue("RightPanel", Readings.FIELD_DISTANCE);

@@ -32,7 +32,7 @@ FONTS = {
         "weight": 600,
         "cap": 10,
         "stretch": 1.15,
-        "chars": " " + DIGITS + CAPS,
+        "chars": " +" + DIGITS + CAPS,
     },
     "console_value": {
         "ttf": "Roboto.ttf",

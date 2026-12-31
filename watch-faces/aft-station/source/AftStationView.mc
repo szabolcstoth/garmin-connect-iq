@@ -90,8 +90,12 @@ class AftStationView extends WatchUi.WatchFace {
         // Both sides start at the bottom.
         drawRingSide(dc, left, info, 191, 10, GREEN, DARK_GREEN);
         drawRingSide(dc, right, info, 161, -10, SKY, NAVY);
-        if (Readings.needsBatteryIcon([left, right].addAll(fields), Readings.battery())) {
-            drawBatteryIcon(dc);
+        drawStatusIcons(dc,
+            Readings.needsBatteryIcon([left, right].addAll(fields), Readings.battery()),
+            Readings.phoneIsAway());
+        if (PanelSettings.showsNotifications()) {
+            drawNotifications(dc,
+                Readings.notificationText(System.getDeviceSettings().notificationCount));
         }
 
         drawFrame(dc, 69, 36 + down, 122, 28, 14, BLUE);
@@ -133,13 +137,45 @@ class AftStationView extends WatchUi.WatchFace {
         }
     }
 
-    // A nearly empty battery in the gap at the bottom of the ring.
-    private function drawBatteryIcon(dc as Dc) as Void {
+    // The number of notifications in the gap at the top of the ring.
+    private function drawNotifications(dc as Dc, count as String?) as Void {
+        if (count != null) {
+            drawText(dc, 130, 11, _labelFont, "MSG", CYAN);
+            drawText(dc, 130, 25, _dateFont, count, BRIGHT);
+        }
+    }
+
+    // The gap at the bottom of the ring has room for both icons next to each other.
+    // One alone is in the middle.
+    private function drawStatusIcons(dc as Dc, battery as Boolean, phone as Boolean) as Void {
+        if (battery) {
+            drawBatteryIcon(dc, phone ? 111 : 119);
+        }
+        if (phone) {
+            drawPhoneIcon(dc, battery ? 138 : 125);
+        }
+    }
+
+    // A nearly empty battery, 22 wide.
+    private function drawBatteryIcon(dc as Dc, x as Number) as Void {
         dc.setColor(RED, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(px(2));
-        dc.drawRoundedRectangle(px(118), px(239), px(22), px(12), px(2));
-        dc.fillRectangle(px(141), px(243), px(3), px(4));
-        dc.fillRectangle(px(121), px(242), px(4), px(6));
+        dc.drawRoundedRectangle(px(x), px(240), px(19), px(11), px(2));
+        dc.fillRectangle(px(x + 20), px(243), px(2), px(5));
+        dc.fillRectangle(px(x + 3), px(243), px(3), px(5));
+    }
+
+    // A crossed-out phone, 11 wide. The wide black line keeps the stroke apart from it.
+    private function drawPhoneIcon(dc as Dc, x as Number) as Void {
+        dc.setColor(SKY, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(px(2));
+        dc.drawRoundedRectangle(px(x + 1), px(238), px(9), px(15), px(2));
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(px(5));
+        dc.drawLine(px(x), px(251), px(x + 11), px(240));
+        dc.setColor(SKY, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(px(2));
+        dc.drawLine(px(x), px(251), px(x + 11), px(240));
     }
 
     // An 8 degree piece of the ring, starting `angle` degrees clockwise from

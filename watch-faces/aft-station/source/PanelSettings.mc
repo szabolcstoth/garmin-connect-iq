@@ -46,6 +46,18 @@ module PanelSettings {
         return fallback == null ? Readings.FIELD_HEART_RATE : fallback;
     }
 
+    // On unless it was turned off.
+    function showsNotifications() as Boolean {
+        try {
+            var chosen = Application.Properties.getValue("Notifications");
+            if (chosen instanceof Boolean) {
+                return chosen;
+            }
+        } catch (e) {
+        }
+        return true;
+    }
+
     function isRing(property as String) as Boolean {
         return property.equals("LeftRing") || property.equals("RightRing");
     }
@@ -87,6 +99,9 @@ module PanelSettings {
         menu.addItem(panelItem(Rez.Strings.RightPanel, "RightPanel"));
         menu.addItem(panelItem(Rez.Strings.LeftRing, "LeftRing"));
         menu.addItem(panelItem(Rez.Strings.RightRing, "RightRing"));
+        menu.addItem(new WatchUi.ToggleMenuItem(
+            WatchUi.loadResource(Rez.Strings.Notifications) as String,
+            null, "Notifications", showsNotifications(), null));
         return menu;
     }
 
@@ -116,7 +131,7 @@ module PanelSettings {
     }
 }
 
-// Opens the list of readings for the chosen panel or side of the ring.
+// Opens the list of readings for the chosen panel or side of the ring, or saves a switch.
 class PanelMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function initialize() {
@@ -124,6 +139,10 @@ class PanelMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item as MenuItem) as Void {
+        if (item instanceof WatchUi.ToggleMenuItem) {
+            Application.Properties.setValue(item.getId() as String, item.isEnabled());
+            return;
+        }
         WatchUi.pushView(PanelSettings.fieldMenu(item), new FieldMenuDelegate(item),
             WatchUi.SLIDE_LEFT);
     }

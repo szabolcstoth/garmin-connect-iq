@@ -272,6 +272,26 @@ module Readings {
         return isAlert(FIELD_BATTERY, battery) && shown.indexOf(FIELD_BATTERY) == -1;
     }
 
+    // Notifications on the watch as text, or null if there are none.
+    function notificationText(count as Number) as String? {
+        if (count <= 0) {
+            return null;
+        }
+        return count > 99 ? "99+" : count.toString();
+    }
+
+    // Whether the watch looks for its phone and cannot find it.
+    function phoneIsAway() as Boolean {
+        var bluetooth = System.getDeviceSettings().connectionInfo[:bluetooth];
+        return bluetooth != null && isAway(bluetooth.state);
+    }
+
+    // CONNECTION_STATE_NOT_INITIALIZED means that Bluetooth is off or no phone was
+    // ever paired, which is no reason for a sign.
+    function isAway(state as System.ConnectionState) as Boolean {
+        return state == System.CONNECTION_STATE_NOT_CONNECTED;
+    }
+
     function halfOfDay(hour as Number) as String {
         return hour < 12 ? "AM" : "PM";
     }

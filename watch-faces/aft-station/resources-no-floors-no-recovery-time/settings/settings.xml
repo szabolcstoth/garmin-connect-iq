@@ -68,4 +68,7 @@
             <listEntry value="10">@Strings.RainChance</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.Notifications" title="@Strings.Notifications">
+        <settingConfig type="boolean" />
+    </setting>
 </settings>

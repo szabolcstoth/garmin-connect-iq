@@ -28,6 +28,9 @@ green readings in blue frames on black.
 - Battery and Body Battery turn red at 20 or below, and stress above 75. If the battery
   is not on the ring or in a panel, a red battery icon appears at the bottom at 20% or
   below.
+- The number of phone notifications at the top, under `MSG`. It is hidden when there are
+  none, and can be turned off in the settings.
+- A crossed-out phone at the bottom while the watch has no connection to the phone.
 - A dim always-on screen for AMOLED watches.
 
 ## Readings

@@ -7,6 +7,10 @@
 - New reading for the panels: the time of the next sunrise or sunset. It comes from the
   watch, so Aft Station does not need your position, but it asks for the permission to
   read complications.
+- The number of phone notifications appears at the top, under `MSG`. It can be turned off
+  in the settings.
+- A crossed-out phone appears at the bottom while the watch has no connection to the
+  phone.
 - The row of three panels is slightly wider, to make room for the time.
 - The labels above the readings are slightly larger, so they are easier to read.
 - Support for four more watch models: Forerunner 255S, 255S Music and 265S, and Venu 2S.
